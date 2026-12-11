@@ -16,14 +16,22 @@ import (
 
 // fakeReader stands in for the browser, which is a process boundary here.
 type fakeReader struct {
-	nodes []protocol.Node
-	err   error
-	calls []string
+	nodes  []protocol.Node
+	err    error
+	final  string // final URL after redirects; defaults to the requested one
+	errURL string // URL reported together with err
+	calls  []string
 }
 
-func (f *fakeReader) Outline(_ context.Context, url string) ([]protocol.Node, error) {
+func (f *fakeReader) Outline(_ context.Context, url string) (Result, error) {
 	f.calls = append(f.calls, url)
-	return f.nodes, f.err
+	if f.final != "" {
+		url = f.final
+	}
+	if f.err != nil {
+		return Result{URL: f.errURL}, f.err
+	}
+	return Result{URL: url, Nodes: f.nodes}, nil
 }
 
 func sockPath(t *testing.T) string {
@@ -145,6 +153,24 @@ func TestServeAnswersAPeerThatClosesWithoutSendingAnything(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := protocol.Response{V: 1, Status: "invalid_input", Reason: "empty_message", Message: "empty message"}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("\n got %+v\nwant %+v", got, want)
+	}
+}
+
+func TestServeReportsTheFinalURLAndTheReaderReasonOnFailure(t *testing.T) {
+	ok := startServer(t, &fakeReader{final: "https://a.com/landing", nodes: []protocol.Node{{Role: "main"}}})
+	got := send(t, ok, `{"v":1,"cmd":"read","mode":"outline","url":"https://a.com/old"}`)
+	want := protocol.Response{V: 1, Status: "ok", URL: "https://a.com/landing", Outline: []protocol.Node{{Role: "main"}}, Tokens: 4}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("\n got %+v\nwant %+v", got, want)
+	}
+	bad := startServer(t, &fakeReader{
+		err:    &protocol.Error{Reason: "http_404", Message: "main document answered HTTP 404"},
+		errURL: "https://a.com/gone",
+	})
+	got = send(t, bad, `{"v":1,"cmd":"read","mode":"outline","url":"https://a.com/old"}`)
+	want = protocol.Response{V: 1, Status: "failed", Reason: "http_404", Message: "main document answered HTTP 404", URL: "https://a.com/gone"}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("\n got %+v\nwant %+v", got, want)
 	}
