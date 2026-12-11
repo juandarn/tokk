@@ -60,6 +60,12 @@ func TestMain(m *testing.M) {
 
 func outlineOf(t *testing.T, pageURL string) []protocol.Node {
 	t.Helper()
+	nodes, _ := outlineWithUnnamed(t, pageURL)
+	return nodes
+}
+
+func outlineWithUnnamed(t *testing.T, pageURL string) ([]protocol.Node, int) {
+	t.Helper()
 	if browser == nil {
 		t.Skip("no Chrome/Chromium found")
 	}
@@ -74,11 +80,11 @@ func outlineOf(t *testing.T, pageURL string) []protocol.Node {
 	if err := p.WaitLoad(); err != nil {
 		t.Fatal(err)
 	}
-	nodes, err := Outline(p)
+	out, err := Outline(p)
 	if err != nil {
 		t.Fatal(err)
 	}
-	return nodes
+	return out.Nodes, out.Unnamed
 }
 
 func snippet(t *testing.T, html string) []protocol.Node {
@@ -279,6 +285,87 @@ func TestOutlineStructure(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			assertOutline(t, snippet(t, tt.html), tt.want)
 		})
+	}
+}
+
+func TestOutlineNamesLinksAndButtonsThatHaveNoText(t *testing.T) {
+	long := "https://example.com/" + strings.Repeat("segment/", 20)
+	tests := []struct {
+		name, html string
+		want       []protocol.Node
+	}{
+		{
+			"an image link without alt falls back to host and path",
+			`<a href="https://news.ycombinator.com/"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></a>`,
+			[]protocol.Node{n("link", "news.ycombinator.com/")},
+		},
+		{
+			"the url fallback drops the scheme, query and hash",
+			`<a href="https://a.test/p/q?x=1#top"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></a>`,
+			[]protocol.Node{n("link", "a.test/p/q")},
+		},
+		{
+			"a long url is shortened to the name budget",
+			`<a href="` + long + `"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></a>`,
+			[]protocol.Node{n("link", "example.com/"+strings.Repeat("segment/", 8)+"seg…")},
+		},
+		{
+			"the title of a descendant names an icon-only link",
+			`<a href="https://a.test/vote?id=1"><div title="upvote"></div></a>`,
+			[]protocol.Node{n("link", "upvote")},
+		},
+		{
+			"the link own title beats the url",
+			`<a href="https://a.test/x" title="Open the report"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></a>`,
+			[]protocol.Node{n("link", "Open the report")},
+		},
+		{
+			"an svg title names a button",
+			`<button><svg width="10" height="10"><title>Close dialog</title><path d="M0 0L10 10"/></svg></button>`,
+			[]protocol.Node{n("button", "Close dialog")},
+		},
+		{
+			"an svg title names a link before the url is used",
+			`<a href="https://a.test/settings"><svg width="10" height="10"><title>Settings</title></svg></a>`,
+			[]protocol.Node{n("link", "Settings")},
+		},
+		{
+			"an image alt names a button",
+			`<button><img alt="Search" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></button>`,
+			[]protocol.Node{n("button", "Search"), n("img", "Search")},
+		},
+		{
+			"text still wins over every fallback",
+			`<a href="https://a.test/x" title="T"><img alt="A" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">Read more</a>`,
+			[]protocol.Node{n("link", "A Read more"), n("img", "A")},
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, unnamed := outlineWithUnnamed(t, site.URL+"/snippet?h="+url.QueryEscape(tt.html))
+			assertOutline(t, got, tt.want)
+			if unnamed != 0 {
+				t.Fatalf("unnamed = %d, want 0", unnamed)
+			}
+		})
+	}
+}
+
+func TestOutlineDropsInteractiveElementsThatStayNamelessAndCountsThem(t *testing.T) {
+	html := `<h1>Page</h1>
+		<a href="javascript:void(0)"></a>
+		<a href="#"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></a>
+		<a href="#top"><span></span></a>
+		<button></button>
+		<input type="text">
+		<a href="https://a.test/keep">Keep</a>`
+	got, unnamed := outlineWithUnnamed(t, site.URL+"/snippet?h="+url.QueryEscape(html))
+	assertOutline(t, got, []protocol.Node{
+		{Role: "heading", Name: "Page", Level: 1},
+		n("link", "Keep"),
+	})
+	if unnamed != 5 {
+		t.Fatalf("unnamed = %d, want 5", unnamed)
 	}
 }
 

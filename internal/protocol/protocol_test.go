@@ -41,6 +41,11 @@ func TestEncodeExactWireFormat(t *testing.T) {
 			`{"v":1,"status":"invalid_input","reason":"unknown_flag","message":"bad"}` + "\n",
 		},
 		{
+			"unnamed count follows tokens and is omitted when zero",
+			Response{V: 1, Status: StatusOK, URL: "u", Outline: []Node{{Role: "main"}}, Tokens: 4, Unnamed: 3},
+			`{"v":1,"status":"ok","url":"u","outline":[{"role":"main"}],"tokens":4,"unnamed":3}` + "\n",
+		},
+		{
 			"first of several pages is truncated and points at the next one",
 			Response{V: 1, Status: StatusOK, URL: "u", Outline: []Node{{Role: "main"}}, Tokens: 4, Truncated: true, Page: 1, Pages: 3, NextPage: 2},
 			`{"v":1,"status":"ok","url":"u","outline":[{"role":"main"}],"tokens":4,"truncated":true,"page":1,"pages":3,"next_page":2}` + "\n",

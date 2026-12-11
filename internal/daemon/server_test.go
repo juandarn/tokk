@@ -19,11 +19,12 @@ import (
 
 // fakeReader stands in for the browser, which is a process boundary here.
 type fakeReader struct {
-	nodes  []protocol.Node
-	err    error
-	final  string // final URL after redirects; defaults to the requested one
-	errURL string // URL reported together with err
-	calls  []string
+	nodes   []protocol.Node
+	err     error
+	final   string // final URL after redirects; defaults to the requested one
+	errURL  string // URL reported together with err
+	unnamed int    // dropped nameless interactive elements
+	calls   []string
 }
 
 func (f *fakeReader) Outline(_ context.Context, url string) (Result, error) {
@@ -34,7 +35,7 @@ func (f *fakeReader) Outline(_ context.Context, url string) (Result, error) {
 	if f.err != nil {
 		return Result{URL: f.errURL}, f.err
 	}
-	return Result{URL: url, Nodes: f.nodes}, nil
+	return Result{URL: url, Nodes: f.nodes, Unnamed: f.unnamed}, nil
 }
 
 func sockPath(t *testing.T) string {
@@ -216,6 +217,16 @@ func TestServeCapsTheOutlineAtSixtyEntriesAndPaginates(t *testing.T) {
 				t.Fatalf("\n got %+v\nwant %+v", got, tt.want)
 			}
 		})
+	}
+}
+
+func TestServeReportsTheUnnamedCountOnEveryPage(t *testing.T) {
+	path := startServer(t, &fakeReader{nodes: links(1, 70), unnamed: 7})
+	for page, wantLen := range map[int]int{1: 60, 2: 10} {
+		got := send(t, path, fmt.Sprintf(`{"v":1,"cmd":"read","mode":"outline","url":"https://a.com","page":%d}`, page))
+		if got.Unnamed != 7 || len(got.Outline) != wantLen {
+			t.Fatalf("page %d: unnamed=%d len=%d", page, got.Unnamed, len(got.Outline))
+		}
 	}
 }
 

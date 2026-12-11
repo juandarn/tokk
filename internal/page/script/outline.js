@@ -3,6 +3,7 @@
   // headings, links, form controls and images, in document order.
   const MAX_NAME = 80;
   const out = [];
+  let unnamed = 0;
 
   const LANDMARKS = {
     nav: 'navigation', main: 'main', aside: 'complementary', footer: 'contentinfo',
@@ -103,7 +104,26 @@
       }
       return clean(el.getAttribute('title') || el.getAttribute('placeholder'));
     }
-    return textOf(el) || clean(el.getAttribute('title'));
+    return textOf(el) || clean(el.getAttribute('title')) || (role === 'link' || role === 'button' ? iconName(el, role) : '');
+  };
+
+  // Names for icon-only links and buttons: a titled descendant, an svg
+  // <title>, and for links the shortened host and path of the target.
+  const iconName = (el, role) => {
+    for (const d of el.querySelectorAll('[title]')) {
+      const t = subtreeHidden(d) ? '' : clean(d.getAttribute('title'));
+      if (t) return t;
+    }
+    for (const t of el.querySelectorAll('svg > title')) {
+      const s = clean(t.textContent);
+      if (s) return s;
+    }
+    if (role !== 'link') return '';
+    const href = el.getAttribute('href') || '';
+    if (!href || href[0] === '#') return '';
+    let u;
+    try { u = new URL(el.href); } catch (e) { return ''; }
+    return u.protocol === 'http:' || u.protocol === 'https:' ? clean(u.host + u.pathname) : '';
   };
 
   const visit = (el) => {
@@ -114,11 +134,15 @@
       const tag = el.tagName.toLowerCase();
       // Unnamed generic regions and forms are noise.
       if (!(NAMED_ONLY.has(tag) && !el.getAttribute('role') && !name)) {
-        const node = { role, name };
-        if (role === 'heading') {
-          node.level = /^h[1-6]$/.test(tag) ? Number(tag[1]) : Number(el.getAttribute('aria-level')) || 2;
+        if (INTERACTIVE_ROLES.has(role) && !name) {
+          unnamed++; // nothing an agent could target by name
+        } else {
+          const node = { role, name };
+          if (role === 'heading') {
+            node.level = /^h[1-6]$/.test(tag) ? Number(tag[1]) : Number(el.getAttribute('aria-level')) || 2;
+          }
+          out.push(node);
         }
-        out.push(node);
       }
     }
     if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE') return;
@@ -127,5 +151,5 @@
   };
 
   visit(document.documentElement);
-  return out;
+  return { nodes: out, unnamed };
 })()

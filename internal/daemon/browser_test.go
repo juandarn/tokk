@@ -157,6 +157,16 @@ func TestReadOutlineEmptyPageIsAnEmptyArray(t *testing.T) {
 	}
 }
 
+func TestReadOutlineNamesIconLinksAndCountsTheDroppedOnes(t *testing.T) {
+	target := snippetURL(`<a href="https://news.ycombinator.com/"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></a>` +
+		`<a href="javascript:void(0)"></a><button></button><a href="https://a.test/x">Go</a>`)
+	exit, stdout, stderr := readOutline(t, target)
+	want := `{"v":1,"status":"ok","url":"` + target + `","outline":[{"role":"link","name":"news.ycombinator.com/"},{"role":"link","name":"Go"}],"tokens":19,"unnamed":2}` + "\n"
+	if exit != 0 || stdout != want || stderr != "" {
+		t.Fatalf("exit=%d\n stdout=%s\nwant   =%s\n stderr=%q", exit, stdout, want, stderr)
+	}
+}
+
 func TestReadOutlineDoesNotShareCookiesBetweenRequests(t *testing.T) {
 	// The page prints document.cookie into a heading, then sets a cookie. A
 	// second read must still see none: each request has its own context.
