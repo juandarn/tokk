@@ -5,6 +5,7 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"os"
@@ -135,17 +136,26 @@ func summary(o siteOutcome) string {
 }
 
 func process(br *rod.Browser, ua string, s corpus.Site, spec corpus.SiteSpec, settle time.Duration) siteOutcome {
-	out := siteOutcome{site: s}
-	c, err := capture(br, ua, s, settle)
+	use := func(c *captured) siteOutcome { return classify(c, s, spec) }
+	out, err := capture(br, ua, s, settle, use)
 	if err != nil { // one retry: the network is the flaky part, not the page
-		c, err = capture(br, ua, s, settle)
+		out, err = capture(br, ua, s, settle, use)
 	}
 	if err != nil {
-		out.failure = err.Error()
-		return out
+		return siteOutcome{site: s, failure: err.Error()}
 	}
+	return out
+}
+
+// classify runs while the page is still open, because clickable() queries the DOM.
+func classify(c *captured, s corpus.Site, spec corpus.SiteSpec) siteOutcome {
+	out := siteOutcome{site: s}
+	var err error
 	live := 0
 	for _, n := range c.nodes {
+		if os.Getenv("GT_DEBUG") != "" && n.Name != "" {
+			fmt.Fprintf(os.Stderr, "  %+v clickable=%v\n", n, c.clicks(n))
+		}
 		if !n.Ignored {
 			live++
 		}
@@ -212,26 +222,26 @@ func process(br *rod.Browser, ua string, s corpus.Site, spec corpus.SiteSpec, se
 	return out
 }
 
-func capture(br *rod.Browser, ua string, s corpus.Site, settle time.Duration) (*captured, error) {
-	ctx, cancel := context.WithTimeout(context.Background(), 75*time.Second)
+func capture(br *rod.Browser, ua string, s corpus.Site, settle time.Duration, use func(*captured) siteOutcome) (siteOutcome, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), 120*time.Second)
 	defer cancel()
 	inc, err := br.Context(ctx).Incognito()
 	if err != nil {
-		return nil, err
+		return siteOutcome{}, err
 	}
 	defer inc.Close()
 	p, err := inc.Page(proto.TargetCreateTarget{})
 	if err != nil {
-		return nil, err
+		return siteOutcome{}, err
 	}
 	if err := (proto.EmulationSetUserAgentOverride{UserAgent: ua, AcceptLanguage: "en-US,en"}).Call(p); err != nil {
-		return nil, err
+		return siteOutcome{}, err
 	}
 	if err := p.SetViewport(&proto.EmulationSetDeviceMetricsOverride{Width: viewW, Height: viewH, DeviceScaleFactor: 1}); err != nil {
-		return nil, err
+		return siteOutcome{}, err
 	}
 	if err := (proto.NetworkEnable{}).Call(p); err != nil {
-		return nil, err
+		return siteOutcome{}, err
 	}
 	var mu sync.Mutex
 	status := 0
@@ -244,10 +254,13 @@ func capture(br *rod.Browser, ua string, s corpus.Site, settle time.Duration) (*
 	})()
 	navErr := p.Navigate(s.URL)
 	if navErr == nil {
-		navErr = p.WaitLoad()
+		// A slow load event is not a ground-truth failure: take what has rendered after 45s.
+		if err := p.Timeout(45 * time.Second).WaitLoad(); err != nil && !errors.Is(err, context.DeadlineExceeded) {
+			navErr = err
+		}
 	}
 	if navErr != nil && !strings.Contains(navErr.Error(), "ERR_HTTP_RESPONSE_CODE_FAILURE") {
-		return nil, fmt.Errorf("navigate: %w", navErr)
+		return siteOutcome{}, fmt.Errorf("navigate: %w", navErr)
 	}
 	time.Sleep(settle)
 
@@ -263,12 +276,12 @@ func capture(br *rod.Browser, ua string, s corpus.Site, settle time.Duration) (*
 		Clip:   &proto.PageViewport{X: 0, Y: 0, Width: viewW, Height: viewH, Scale: shotScale},
 	})
 	if err != nil {
-		return nil, fmt.Errorf("screenshot: %w", err)
+		return siteOutcome{}, fmt.Errorf("screenshot: %w", err)
 	}
 	c.png = png
 	tree, err := proto.AccessibilityGetFullAXTree{}.Call(p)
 	if err != nil {
-		return nil, fmt.Errorf("ax tree: %w", err)
+		return siteOutcome{}, fmt.Errorf("ax tree: %w", err)
 	}
 	backend := map[string]proto.DOMBackendNodeID{}
 	parent := map[string]string{}
@@ -287,8 +300,21 @@ func capture(br *rod.Browser, ua string, s corpus.Site, settle time.Duration) (*
 		c.nodes = append(c.nodes, node)
 		backend[id] = n.BackendDOMNodeID
 	}
-	c.clicks = func(n corpus.AXNode) bool { return clickable(p, backend[n.ID]) }
-	return c, nil
+	byID := make(map[string]corpus.AXNode, len(c.nodes))
+	for _, n := range c.nodes {
+		byID[n.ID] = n
+	}
+	// Text nodes often cannot be resolved to a DOM element, so walk up the AX tree.
+	c.clicks = func(n corpus.AXNode) bool {
+		for i := 0; i < 3 && n.ID != ""; i++ {
+			if clickable(p, backend[n.ID]) {
+				return true
+			}
+			n = byID[n.ParentID]
+		}
+		return false
+	}
+	return use(c), nil
 }
 
 func axStr(v *proto.AccessibilityAXValue) string {
@@ -307,6 +333,9 @@ func clickable(p *rod.Page, id proto.DOMBackendNodeID) bool {
 	}
 	r, err := proto.DOMResolveNode{BackendNodeID: id}.Call(p)
 	if err != nil || r.Object == nil {
+		if os.Getenv("GT_DEBUG") != "" {
+			fmt.Fprintf(os.Stderr, "    resolve %d: %v\n", id, err)
+		}
 		return false
 	}
 	res, err := proto.RuntimeCallFunctionOn{

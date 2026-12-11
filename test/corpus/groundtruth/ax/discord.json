@@ -1,0 +1,348 @@
+[
+  {
+    "id": "216",
+    "parent": "211",
+    "role": "banner"
+  },
+  {
+    "id": "107",
+    "parent": "211",
+    "role": "main"
+  },
+  {
+    "id": "220",
+    "parent": "219",
+    "role": "link",
+    "name": "Skip to main content"
+  },
+  {
+    "id": "223",
+    "parent": "219",
+    "role": "link",
+    "name": "Home"
+  },
+  {
+    "id": "93",
+    "parent": "552",
+    "role": "link",
+    "name": "Log In"
+  },
+  {
+    "id": "230",
+    "parent": "229",
+    "role": "link",
+    "name": "Download 1 of 9"
+  },
+  {
+    "id": "234",
+    "parent": "54",
+    "role": "link",
+    "name": "Nitro 2 of 9"
+  },
+  {
+    "id": "56",
+    "parent": "238",
+    "role": "button",
+    "name": "Discover 3 of 9"
+  },
+  {
+    "id": "85",
+    "parent": "272",
+    "role": "button",
+    "name": "Safety 4 of 9"
+  },
+  {
+    "id": "87",
+    "parent": "346",
+    "role": "button",
+    "name": "Quests 5 of 9"
+  },
+  {
+    "id": "89",
+    "parent": "381",
+    "role": "button",
+    "name": "Support 6 of 9"
+  },
+  {
+    "id": "60",
+    "parent": "414",
+    "role": "button",
+    "name": "Blog 7 of 9"
+  },
+  {
+    "id": "64",
+    "parent": "462",
+    "role": "button",
+    "name": "Developers 8 of 9"
+  },
+  {
+    "id": "548",
+    "parent": "67",
+    "role": "link",
+    "name": "Careers 9 of 9"
+  },
+  {
+    "id": "1415",
+    "parent": "1414",
+    "role": "link",
+    "name": "Download for Mac"
+  },
+  {
+    "id": "1624",
+    "parent": "188",
+    "role": "link",
+    "name": "Discord Home"
+  },
+  {
+    "id": "251",
+    "parent": "56",
+    "role": "link"
+  },
+  {
+    "id": "286",
+    "parent": "85",
+    "role": "link"
+  },
+  {
+    "id": "360",
+    "parent": "87",
+    "role": "link"
+  },
+  {
+    "id": "394",
+    "parent": "89",
+    "role": "link"
+  },
+  {
+    "id": "426",
+    "parent": "60",
+    "role": "link"
+  },
+  {
+    "id": "474",
+    "parent": "64",
+    "role": "link"
+  },
+  {
+    "id": "831",
+    "parent": "830",
+    "role": "link",
+    "name": "Download for Mac"
+  },
+  {
+    "id": "837",
+    "parent": "830",
+    "role": "button",
+    "name": "Open Discord in your browser"
+  },
+  {
+    "id": "189",
+    "parent": "1628",
+    "role": "button",
+    "name": "English"
+  },
+  {
+    "id": "1729",
+    "parent": "1728",
+    "role": "link",
+    "name": "Twitter"
+  },
+  {
+    "id": "1730",
+    "parent": "1728",
+    "role": "link",
+    "name": "Instagram"
+  },
+  {
+    "id": "1731",
+    "parent": "1728",
+    "role": "link",
+    "name": "Facebook"
+  },
+  {
+    "id": "1732",
+    "parent": "1728",
+    "role": "link",
+    "name": "Youtube"
+  },
+  {
+    "id": "1733",
+    "parent": "1728",
+    "role": "link",
+    "name": "Tiktok"
+  },
+  {
+    "id": "193",
+    "parent": "1738",
+    "role": "navigation",
+    "name": "Product"
+  },
+  {
+    "id": "196",
+    "parent": "1755",
+    "role": "navigation",
+    "name": "Company"
+  },
+  {
+    "id": "199",
+    "parent": "1770",
+    "role": "navigation",
+    "name": "Resources"
+  },
+  {
+    "id": "202",
+    "parent": "1795",
+    "role": "navigation",
+    "name": "Policies"
+  },
+  {
+    "id": "1743",
+    "parent": "193",
+    "role": "link",
+    "name": "Download"
+  },
+  {
+    "id": "1745",
+    "parent": "193",
+    "role": "link",
+    "name": "Nitro"
+  },
+  {
+    "id": "1747",
+    "parent": "193",
+    "role": "link",
+    "name": "Status"
+  },
+  {
+    "id": "1749",
+    "parent": "193",
+    "role": "link",
+    "name": "App Directory"
+  },
+  {
+    "id": "1751",
+    "parent": "193",
+    "role": "link",
+    "name": "Gift Cards"
+  },
+  {
+    "id": "1760",
+    "parent": "196",
+    "role": "link",
+    "name": "About"
+  },
+  {
+    "id": "1762",
+    "parent": "196",
+    "role": "link",
+    "name": "Jobs"
+  },
+  {
+    "id": "1764",
+    "parent": "196",
+    "role": "link",
+    "name": "Brand"
+  },
+  {
+    "id": "1766",
+    "parent": "196",
+    "role": "link",
+    "name": "Newsroom"
+  },
+  {
+    "id": "1775",
+    "parent": "199",
+    "role": "link",
+    "name": "Support"
+  },
+  {
+    "id": "1777",
+    "parent": "199",
+    "role": "link",
+    "name": "Safety"
+  },
+  {
+    "id": "1779",
+    "parent": "199",
+    "role": "link",
+    "name": "Blog"
+  },
+  {
+    "id": "1781",
+    "parent": "199",
+    "role": "link",
+    "name": "Creators"
+  },
+  {
+    "id": "1783",
+    "parent": "199",
+    "role": "link",
+    "name": "Community"
+  },
+  {
+    "id": "1785",
+    "parent": "199",
+    "role": "link",
+    "name": "Developers"
+  },
+  {
+    "id": "1787",
+    "parent": "199",
+    "role": "link",
+    "name": "Quests"
+  },
+  {
+    "id": "1789",
+    "parent": "199",
+    "role": "link",
+    "name": "Official 3rd Party Merch"
+  },
+  {
+    "id": "1791",
+    "parent": "199",
+    "role": "link",
+    "name": "Feedback"
+  },
+  {
+    "id": "1800",
+    "parent": "202",
+    "role": "link",
+    "name": "Terms"
+  },
+  {
+    "id": "1802",
+    "parent": "202",
+    "role": "link",
+    "name": "Privacy"
+  },
+  {
+    "id": "1804",
+    "parent": "202",
+    "role": "link",
+    "name": "Cookie Settings"
+  },
+  {
+    "id": "1806",
+    "parent": "202",
+    "role": "link",
+    "name": "Guidelines"
+  },
+  {
+    "id": "1808",
+    "parent": "202",
+    "role": "link",
+    "name": "Acknowledgements"
+  },
+  {
+    "id": "1810",
+    "parent": "202",
+    "role": "link",
+    "name": "Licenses"
+  },
+  {
+    "id": "1812",
+    "parent": "202",
+    "role": "link",
+    "name": "Company Information"
+  }
+]

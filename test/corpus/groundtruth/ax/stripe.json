@@ -1,0 +1,1211 @@
+[
+  {
+    "id": "282",
+    "parent": "280",
+    "role": "banner"
+  },
+  {
+    "id": "136",
+    "parent": "280",
+    "role": "main"
+  },
+  {
+    "id": "131",
+    "parent": "283",
+    "role": "navigation"
+  },
+  {
+    "id": "3158",
+    "parent": "3155",
+    "role": "link",
+    "name": "Pricing"
+  },
+  {
+    "id": "3160",
+    "parent": "3155",
+    "role": "link",
+    "name": "Atlas"
+  },
+  {
+    "id": "3162",
+    "parent": "3155",
+    "role": "link",
+    "name": "Authorization Boost"
+  },
+  {
+    "id": "3164",
+    "parent": "3155",
+    "role": "link",
+    "name": "Billing"
+  },
+  {
+    "id": "3166",
+    "parent": "3155",
+    "role": "link",
+    "name": "Capital"
+  },
+  {
+    "id": "3168",
+    "parent": "3155",
+    "role": "link",
+    "name": "Capital for platforms"
+  },
+  {
+    "id": "3170",
+    "parent": "3155",
+    "role": "link",
+    "name": "Checkout"
+  },
+  {
+    "id": "3172",
+    "parent": "3155",
+    "role": "link",
+    "name": "Climate"
+  },
+  {
+    "id": "3174",
+    "parent": "3155",
+    "role": "link",
+    "name": "Connect"
+  },
+  {
+    "id": "3176",
+    "parent": "3155",
+    "role": "link",
+    "name": "Crypto"
+  },
+  {
+    "id": "3178",
+    "parent": "3155",
+    "role": "link",
+    "name": "Crypto Onramp"
+  },
+  {
+    "id": "3180",
+    "parent": "3155",
+    "role": "link",
+    "name": "Data Pipeline"
+  },
+  {
+    "id": "3182",
+    "parent": "3155",
+    "role": "link",
+    "name": "Financial Connections"
+  },
+  {
+    "id": "3184",
+    "parent": "3155",
+    "role": "link",
+    "name": "Global Payouts"
+  },
+  {
+    "id": "3186",
+    "parent": "3155",
+    "role": "link",
+    "name": "Identity"
+  },
+  {
+    "id": "3188",
+    "parent": "3155",
+    "role": "link",
+    "name": "Invoicing"
+  },
+  {
+    "id": "3190",
+    "parent": "3155",
+    "role": "link",
+    "name": "Issuing"
+  },
+  {
+    "id": "3192",
+    "parent": "3155",
+    "role": "link",
+    "name": "Link"
+  },
+  {
+    "id": "3194",
+    "parent": "3155",
+    "role": "link",
+    "name": "Managed Payments"
+  },
+  {
+    "id": "3196",
+    "parent": "3155",
+    "role": "link",
+    "name": "Payment links"
+  },
+  {
+    "id": "3198",
+    "parent": "3155",
+    "role": "link",
+    "name": "Payment methods"
+  },
+  {
+    "id": "3200",
+    "parent": "3155",
+    "role": "link",
+    "name": "Payments"
+  },
+  {
+    "id": "3202",
+    "parent": "3155",
+    "role": "link",
+    "name": "Radar"
+  },
+  {
+    "id": "3204",
+    "parent": "3155",
+    "role": "link",
+    "name": "Revenue Recognition"
+  },
+  {
+    "id": "3206",
+    "parent": "3155",
+    "role": "link",
+    "name": "Stripe Sigma"
+  },
+  {
+    "id": "3208",
+    "parent": "3155",
+    "role": "link",
+    "name": "Subscriptions"
+  },
+  {
+    "id": "3210",
+    "parent": "3155",
+    "role": "link",
+    "name": "Tax"
+  },
+  {
+    "id": "3212",
+    "parent": "3155",
+    "role": "link",
+    "name": "Terminal"
+  },
+  {
+    "id": "3214",
+    "parent": "3155",
+    "role": "link",
+    "name": "Treasury"
+  },
+  {
+    "id": "3216",
+    "parent": "3155",
+    "role": "link",
+    "name": "Treasury for platforms"
+  },
+  {
+    "id": "3218",
+    "parent": "3155",
+    "role": "link",
+    "name": "Usage-based billing"
+  },
+  {
+    "id": "3224",
+    "parent": "3221",
+    "role": "link",
+    "name": "Enterprises"
+  },
+  {
+    "id": "3226",
+    "parent": "3221",
+    "role": "link",
+    "name": "Startups"
+  },
+  {
+    "id": "3228",
+    "parent": "3221",
+    "role": "link",
+    "name": "Agentic commerce"
+  },
+  {
+    "id": "3230",
+    "parent": "3221",
+    "role": "link",
+    "name": "Crypto"
+  },
+  {
+    "id": "3232",
+    "parent": "3221",
+    "role": "link",
+    "name": "Ecommerce"
+  },
+  {
+    "id": "3234",
+    "parent": "3221",
+    "role": "link",
+    "name": "Embedded finance"
+  },
+  {
+    "id": "3236",
+    "parent": "3221",
+    "role": "link",
+    "name": "Finance automation"
+  },
+  {
+    "id": "3238",
+    "parent": "3221",
+    "role": "link",
+    "name": "Global businesses"
+  },
+  {
+    "id": "3240",
+    "parent": "3221",
+    "role": "link",
+    "name": "In-app payments"
+  },
+  {
+    "id": "3242",
+    "parent": "3221",
+    "role": "link",
+    "name": "Marketplaces"
+  },
+  {
+    "id": "3244",
+    "parent": "3221",
+    "role": "link",
+    "name": "Money management"
+  },
+  {
+    "id": "3246",
+    "parent": "3221",
+    "role": "link",
+    "name": "Platforms"
+  },
+  {
+    "id": "3248",
+    "parent": "3221",
+    "role": "link",
+    "name": "SaaS"
+  },
+  {
+    "id": "3250",
+    "parent": "3221",
+    "role": "link",
+    "name": "AI companies"
+  },
+  {
+    "id": "3252",
+    "parent": "3221",
+    "role": "link",
+    "name": "Creator economy"
+  },
+  {
+    "id": "3254",
+    "parent": "3221",
+    "role": "link",
+    "name": "Fintech"
+  },
+  {
+    "id": "3256",
+    "parent": "3221",
+    "role": "link",
+    "name": "Gaming"
+  },
+  {
+    "id": "3258",
+    "parent": "3221",
+    "role": "link",
+    "name": "Hospitality, travel, and leisure"
+  },
+  {
+    "id": "3260",
+    "parent": "3221",
+    "role": "link",
+    "name": "Insurance"
+  },
+  {
+    "id": "3262",
+    "parent": "3221",
+    "role": "link",
+    "name": "Media and entertainment"
+  },
+  {
+    "id": "3264",
+    "parent": "3221",
+    "role": "link",
+    "name": "Nonprofits"
+  },
+  {
+    "id": "3266",
+    "parent": "3221",
+    "role": "link",
+    "name": "Professional services"
+  },
+  {
+    "id": "3268",
+    "parent": "3221",
+    "role": "link",
+    "name": "Public sector"
+  },
+  {
+    "id": "3270",
+    "parent": "3221",
+    "role": "link",
+    "name": "Retail"
+  },
+  {
+    "id": "3275",
+    "parent": "3272",
+    "role": "link",
+    "name": "Documentation"
+  },
+  {
+    "id": "3277",
+    "parent": "3272",
+    "role": "link",
+    "name": "API reference"
+  },
+  {
+    "id": "3279",
+    "parent": "3272",
+    "role": "link",
+    "name": "API status"
+  },
+  {
+    "id": "3281",
+    "parent": "3272",
+    "role": "link",
+    "name": "API changelog"
+  },
+  {
+    "id": "3283",
+    "parent": "3272",
+    "role": "link",
+    "name": "Libraries and SDKs"
+  },
+  {
+    "id": "3285",
+    "parent": "3272",
+    "role": "link",
+    "name": "Stripe Projects"
+  },
+  {
+    "id": "3287",
+    "parent": "3272",
+    "role": "link",
+    "name": "Developer blog"
+  },
+  {
+    "id": "3293",
+    "parent": "3290",
+    "role": "link",
+    "name": "Stripe App Marketplace"
+  },
+  {
+    "id": "3295",
+    "parent": "3290",
+    "role": "link",
+    "name": "Stripe Partner ecosystem"
+  },
+  {
+    "id": "3297",
+    "parent": "3290",
+    "role": "link",
+    "name": "Professional services"
+  },
+  {
+    "id": "3302",
+    "parent": "3299",
+    "role": "link",
+    "name": "Product roadmap"
+  },
+  {
+    "id": "3304",
+    "parent": "3299",
+    "role": "link",
+    "name": "Guides"
+  },
+  {
+    "id": "3306",
+    "parent": "3299",
+    "role": "link",
+    "name": "Customer stories"
+  },
+  {
+    "id": "3308",
+    "parent": "3299",
+    "role": "link",
+    "name": "Blog"
+  },
+  {
+    "id": "3310",
+    "parent": "3299",
+    "role": "link",
+    "name": "Community"
+  },
+  {
+    "id": "3312",
+    "parent": "3299",
+    "role": "link",
+    "name": "Sessions annual conference"
+  },
+  {
+    "id": "3314",
+    "parent": "3299",
+    "role": "link",
+    "name": "Privacy and terms"
+  },
+  {
+    "id": "3316",
+    "parent": "3299",
+    "role": "link",
+    "name": "Prohibited and restricted businesses"
+  },
+  {
+    "id": "3318",
+    "parent": "3299",
+    "role": "link",
+    "name": "Licenses"
+  },
+  {
+    "id": "3320",
+    "parent": "3299",
+    "role": "link",
+    "name": "Sitemap"
+  },
+  {
+    "id": "3322",
+    "parent": "3299",
+    "role": "link",
+    "name": "Cookie settings"
+  },
+  {
+    "id": "3324",
+    "parent": "3299",
+    "role": "link",
+    "name": "Your privacy choices"
+  },
+  {
+    "id": "3326",
+    "parent": "3299",
+    "role": "link",
+    "name": "More resources"
+  },
+  {
+    "id": "3332",
+    "parent": "3329",
+    "role": "link",
+    "name": "About"
+  },
+  {
+    "id": "3334",
+    "parent": "3329",
+    "role": "link",
+    "name": "Careers"
+  },
+  {
+    "id": "3336",
+    "parent": "3329",
+    "role": "link",
+    "name": "Newsroom"
+  },
+  {
+    "id": "3338",
+    "parent": "3329",
+    "role": "link",
+    "name": "Stripe Press"
+  },
+  {
+    "id": "3340",
+    "parent": "3329",
+    "role": "link",
+    "name": "Public Goods at Stripe"
+  },
+  {
+    "id": "3342",
+    "parent": "3329",
+    "role": "link",
+    "name": "Contact sales"
+  },
+  {
+    "id": "3347",
+    "parent": "3344",
+    "role": "link",
+    "name": "Get support"
+  },
+  {
+    "id": "3349",
+    "parent": "3344",
+    "role": "link",
+    "name": "Managed support plans"
+  },
+  {
+    "id": "3354",
+    "parent": "3353",
+    "role": "link",
+    "name": "Sign in⁠⁠"
+  },
+  {
+    "id": "3429",
+    "parent": "3428",
+    "role": "combobox",
+    "name": "United States. Choose your country"
+  },
+  {
+    "id": "284",
+    "parent": "131",
+    "role": "link",
+    "name": "Stripe homepage"
+  },
+  {
+    "id": "427",
+    "parent": "35",
+    "role": "link",
+    "name": "Get started ⁠"
+  },
+  {
+    "id": "36",
+    "parent": "35",
+    "role": "link",
+    "name": "Sign up with Google"
+  },
+  {
+    "id": "3421",
+    "parent": "3419",
+    "role": "link",
+    "name": "unsubscribe"
+  },
+  {
+    "id": "3424",
+    "parent": "3419",
+    "role": "link",
+    "name": "Privacy Policy"
+  },
+  {
+    "id": "3458",
+    "parent": "3457",
+    "role": "button",
+    "name": "Accept all"
+  },
+  {
+    "id": "3460",
+    "parent": "3457",
+    "role": "button",
+    "name": "Reject all"
+  },
+  {
+    "id": "138",
+    "parent": "762",
+    "role": "button",
+    "name": "Accept and optimize payments globally—online, in person, and through agents"
+  },
+  {
+    "id": "140",
+    "parent": "762",
+    "role": "button",
+    "name": "Enable any billing model"
+  },
+  {
+    "id": "142",
+    "parent": "762",
+    "role": "button",
+    "name": "Stop fraud without stopping growth"
+  },
+  {
+    "id": "152",
+    "parent": "762",
+    "role": "button",
+    "name": "Create a card issuing program"
+  },
+  {
+    "id": "154",
+    "parent": "762",
+    "role": "button",
+    "name": "Access borderless money movement with stablecoins and crypto"
+  },
+  {
+    "id": "156",
+    "parent": "762",
+    "role": "button",
+    "name": "Embed payments in your platform"
+  },
+  {
+    "id": "159",
+    "parent": "1624",
+    "role": "button",
+    "name": "135+"
+  },
+  {
+    "id": "162",
+    "parent": "1627",
+    "role": "button",
+    "name": "$1.9T"
+  },
+  {
+    "id": "165",
+    "parent": "1630",
+    "role": "button",
+    "name": "99.999%"
+  },
+  {
+    "id": "168",
+    "parent": "1634",
+    "role": "button",
+    "name": "200M+"
+  },
+  {
+    "id": "2232",
+    "parent": "2231",
+    "role": "link",
+    "name": "Stripe Startups program. Access financial benefits, a focused community, and expert resources to hel"
+  },
+  {
+    "id": "2261",
+    "parent": "2231",
+    "role": "link",
+    "name": "Stripe Atlas. Incorporate and get everything you need to fundraise, bank, and accept payments in two"
+  },
+  {
+    "id": "2512",
+    "parent": "2511",
+    "role": "button",
+    "name": "Show testimonial from Mindbody"
+  },
+  {
+    "id": "2517",
+    "parent": "2511",
+    "role": "button",
+    "name": "Show testimonial from Jobber"
+  },
+  {
+    "id": "2522",
+    "parent": "2511",
+    "role": "button",
+    "name": "Show testimonial from Substack"
+  },
+  {
+    "id": "2528",
+    "parent": "2511",
+    "role": "button",
+    "name": "Show testimonial from Lightspeed"
+  },
+  {
+    "id": "2544",
+    "parent": "2543",
+    "role": "link",
+    "name": "View developer docs ⁠"
+  },
+  {
+    "id": "2555",
+    "parent": "2543",
+    "role": "link",
+    "name": "View Stripe’s GitHub"
+  },
+  {
+    "id": "2611",
+    "parent": "2610",
+    "role": "link",
+    "name": "Explore no-code⁠⁠"
+  },
+  {
+    "id": "2634",
+    "parent": "2633",
+    "role": "link",
+    "name": "See directory⁠⁠"
+  },
+  {
+    "id": "2657",
+    "parent": "2656",
+    "role": "link",
+    "name": "Get started⁠⁠"
+  },
+  {
+    "id": "3063",
+    "parent": "3062",
+    "role": "link",
+    "name": "Start now ⁠"
+  },
+  {
+    "id": "3074",
+    "parent": "3062",
+    "role": "link",
+    "name": "Contact sales"
+  },
+  {
+    "id": "3095",
+    "parent": "3094",
+    "role": "link",
+    "name": "Pricing details⁠⁠"
+  },
+  {
+    "id": "3125",
+    "parent": "3124",
+    "role": "link",
+    "name": "Integration options⁠⁠"
+  },
+  {
+    "id": "3147",
+    "parent": "3143",
+    "role": "link",
+    "name": "product terms"
+  },
+  {
+    "id": "3407",
+    "parent": "3386",
+    "role": "button",
+    "name": "Continue ⁠"
+  },
+  {
+    "id": "3451",
+    "parent": "3449",
+    "role": "link",
+    "name": "cookie policy"
+  },
+  {
+    "id": "3454",
+    "parent": "3449",
+    "role": "link",
+    "name": "manage cookies"
+  },
+  {
+    "id": "290",
+    "parent": "289",
+    "role": "button",
+    "name": "Products"
+  },
+  {
+    "id": "296",
+    "parent": "295",
+    "role": "button",
+    "name": "Solutions"
+  },
+  {
+    "id": "302",
+    "parent": "301",
+    "role": "button",
+    "name": "Developers"
+  },
+  {
+    "id": "308",
+    "parent": "307",
+    "role": "button",
+    "name": "Resources"
+  },
+  {
+    "id": "314",
+    "parent": "313",
+    "role": "link",
+    "name": "Pricing"
+  },
+  {
+    "id": "353",
+    "parent": "352",
+    "role": "link",
+    "name": "Sign in"
+  },
+  {
+    "id": "364",
+    "parent": "363",
+    "role": "link",
+    "name": "Contact sales ⁠"
+  },
+  {
+    "id": "1574",
+    "parent": "1568",
+    "role": "link",
+    "name": "Register now ⁠"
+  },
+  {
+    "id": "28",
+    "parent": "167",
+    "role": "link",
+    "name": "historical uptime"
+  },
+  {
+    "id": "1909",
+    "parent": "1908",
+    "role": "link",
+    "name": "View services⁠⁠"
+  },
+  {
+    "id": "1939",
+    "parent": "1938",
+    "role": "link",
+    "name": "View partners⁠⁠"
+  },
+  {
+    "id": "1969",
+    "parent": "1968",
+    "role": "link",
+    "name": "View plans⁠⁠"
+  },
+  {
+    "id": "2342",
+    "parent": "2341",
+    "role": "link",
+    "name": "Read the guide⁠⁠"
+  },
+  {
+    "id": "2370",
+    "parent": "2369",
+    "role": "link",
+    "name": "Read the guide⁠⁠"
+  },
+  {
+    "id": "2398",
+    "parent": "2397",
+    "role": "link",
+    "name": "Read the guide⁠⁠"
+  },
+  {
+    "id": "2424",
+    "parent": "10",
+    "role": "link",
+    "name": "Read the story⁠⁠"
+  },
+  {
+    "id": "2447",
+    "parent": "11",
+    "role": "link",
+    "name": "Read the story⁠⁠"
+  },
+  {
+    "id": "2470",
+    "parent": "12",
+    "role": "link",
+    "name": "Read the story⁠⁠"
+  },
+  {
+    "id": "2493",
+    "parent": "13",
+    "role": "link",
+    "name": "Read the story⁠⁠"
+  },
+  {
+    "id": "2695",
+    "parent": "2688",
+    "role": "link",
+    "name": "Read the letter ⁠"
+  },
+  {
+    "id": "3038",
+    "parent": "3037",
+    "role": "link",
+    "name": "Stripe Press"
+  },
+  {
+    "id": "3048",
+    "parent": "3037",
+    "role": "link",
+    "name": "Works in Progress"
+  },
+  {
+    "id": "38",
+    "parent": "3382",
+    "role": "textbox",
+    "name": "Enter work email"
+  },
+  {
+    "id": "1665",
+    "parent": "1664",
+    "role": "link",
+    "name": "Stripe for enterprises ⁠"
+  },
+  {
+    "id": "173",
+    "parent": "1679",
+    "role": "button",
+    "name": "Hertz unifies commerce with Stripe."
+  },
+  {
+    "id": "180",
+    "parent": "1733",
+    "role": "button",
+    "name": "URBN consolidates $5 billion in online and in-store revenue onto Stripe."
+  },
+  {
+    "id": "187",
+    "parent": "1783",
+    "role": "button",
+    "name": "Instacart powers online grocery delivery with Stripe."
+  },
+  {
+    "id": "194",
+    "parent": "1834",
+    "role": "button",
+    "name": "Le Monde improves local and international payments with Stripe."
+  },
+  {
+    "id": "1989",
+    "parent": "1988",
+    "role": "link",
+    "name": "Stripe for startups ⁠"
+  },
+  {
+    "id": "2004",
+    "parent": "2003",
+    "role": "button",
+    "name": "Previous customer story"
+  },
+  {
+    "id": "2007",
+    "parent": "2003",
+    "role": "button",
+    "name": "Next customer story"
+  },
+  {
+    "id": "2305",
+    "parent": "2304",
+    "role": "link",
+    "name": "Stripe for platforms ⁠"
+  },
+  {
+    "id": "2679",
+    "parent": "2678",
+    "role": "button",
+    "name": "Previous slide"
+  },
+  {
+    "id": "2682",
+    "parent": "2678",
+    "role": "button",
+    "name": "Next slide"
+  },
+  {
+    "id": "461",
+    "parent": "460",
+    "role": "link",
+    "name": "OpenAI"
+  },
+  {
+    "id": "467",
+    "parent": "466",
+    "role": "link",
+    "name": "Amazon"
+  },
+  {
+    "id": "475",
+    "parent": "474",
+    "role": "link",
+    "name": "Nvidia"
+  },
+  {
+    "id": "485",
+    "parent": "484",
+    "role": "link",
+    "name": "Ford"
+  },
+  {
+    "id": "499",
+    "parent": "498",
+    "role": "link",
+    "name": "Google"
+  },
+  {
+    "id": "509",
+    "parent": "508",
+    "role": "link",
+    "name": "Shopify"
+  },
+  {
+    "id": "518",
+    "parent": "517",
+    "role": "link",
+    "name": "Mindbody"
+  },
+  {
+    "id": "532",
+    "parent": "531",
+    "role": "link",
+    "name": "Ramp"
+  },
+  {
+    "id": "545",
+    "parent": "544",
+    "role": "link",
+    "name": "Figma"
+  },
+  {
+    "id": "551",
+    "parent": "550",
+    "role": "link",
+    "name": "WooCommerce"
+  },
+  {
+    "id": "557",
+    "parent": "556",
+    "role": "link",
+    "name": "Vercel"
+  },
+  {
+    "id": "563",
+    "parent": "562",
+    "role": "link",
+    "name": "Uber"
+  },
+  {
+    "id": "569",
+    "parent": "568",
+    "role": "link",
+    "name": "Anthropic"
+  },
+  {
+    "id": "580",
+    "parent": "579",
+    "role": "link",
+    "name": "Brightwheel"
+  },
+  {
+    "id": "594",
+    "parent": "593",
+    "role": "link",
+    "name": "Cursor"
+  },
+  {
+    "id": "605",
+    "parent": "604",
+    "role": "link",
+    "name": "OpenAI"
+  },
+  {
+    "id": "611",
+    "parent": "610",
+    "role": "link",
+    "name": "Amazon"
+  },
+  {
+    "id": "619",
+    "parent": "618",
+    "role": "link",
+    "name": "Nvidia"
+  },
+  {
+    "id": "629",
+    "parent": "628",
+    "role": "link",
+    "name": "Ford"
+  },
+  {
+    "id": "643",
+    "parent": "642",
+    "role": "link",
+    "name": "Google"
+  },
+  {
+    "id": "653",
+    "parent": "652",
+    "role": "link",
+    "name": "Shopify"
+  },
+  {
+    "id": "662",
+    "parent": "661",
+    "role": "link",
+    "name": "Mindbody"
+  },
+  {
+    "id": "676",
+    "parent": "675",
+    "role": "link",
+    "name": "Ramp"
+  },
+  {
+    "id": "689",
+    "parent": "688",
+    "role": "link",
+    "name": "Figma"
+  },
+  {
+    "id": "695",
+    "parent": "694",
+    "role": "link",
+    "name": "WooCommerce"
+  },
+  {
+    "id": "701",
+    "parent": "700",
+    "role": "link",
+    "name": "Vercel"
+  },
+  {
+    "id": "707",
+    "parent": "706",
+    "role": "link",
+    "name": "Uber"
+  },
+  {
+    "id": "713",
+    "parent": "712",
+    "role": "link",
+    "name": "Anthropic"
+  },
+  {
+    "id": "724",
+    "parent": "723",
+    "role": "link",
+    "name": "Brightwheel"
+  },
+  {
+    "id": "738",
+    "parent": "737",
+    "role": "link",
+    "name": "Cursor"
+  },
+  {
+    "id": "1687",
+    "parent": "1686",
+    "role": "link",
+    "name": "Read Hertz's story"
+  },
+  {
+    "id": "65",
+    "parent": "1739",
+    "role": "link",
+    "name": "Read URBN's story"
+  },
+  {
+    "id": "68",
+    "parent": "1790",
+    "role": "link",
+    "name": "Read Instacart's story"
+  },
+  {
+    "id": "71",
+    "parent": "1843",
+    "role": "link",
+    "name": "Read LeMonde's story"
+  },
+  {
+    "id": "2012",
+    "parent": "2011",
+    "role": "link",
+    "name": "Lovable logo Lovable grows into a vibe-coding juggernaut with Stripe. Read Lovable’s story⁠⁠"
+  },
+  {
+    "id": "2064",
+    "parent": "2063",
+    "role": "link",
+    "name": "Gamma logo Gamma expands to $100M ARR and 70 million users with Stripe. Read Gamma’s story⁠⁠"
+  },
+  {
+    "id": "2092",
+    "parent": "2091",
+    "role": "link",
+    "name": "Runway logo Runway protects developer time with no-code solutions from Stripe. Read Runway’s story"
+  },
+  {
+    "id": "2121",
+    "parent": "2120",
+    "role": "link",
+    "name": "Supabase logo Supabase delivers its backend-as-a-service to 150 countries with Stripe. Read Supabase"
+  },
+  {
+    "id": "2159",
+    "parent": "2158",
+    "role": "link",
+    "name": "Linear logo Linear partners with Stripe to handle billing and payments. Read Linear’s story⁠⁠"
+  },
+  {
+    "id": "27",
+    "parent": "2182",
+    "role": "link",
+    "name": "ElevenLabs logo ElevenLabs grows into a $3B AI audio leader with Stripe. Watch the video⁠⁠"
+  },
+  {
+    "id": "2208",
+    "parent": "2207",
+    "role": "link",
+    "name": "Browserbase logo Browserbase offers usage-based billing for an AI agent browser with Stripe. Read Br"
+  }
+]

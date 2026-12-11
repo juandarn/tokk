@@ -1,0 +1,678 @@
+[
+  {
+    "id": "95",
+    "parent": "92",
+    "role": "banner"
+  },
+  {
+    "id": "54",
+    "parent": "202",
+    "role": "main"
+  },
+  {
+    "id": "85",
+    "parent": "92",
+    "role": "dialog",
+    "name": "We use cookies"
+  },
+  {
+    "id": "996",
+    "parent": "995",
+    "role": "link",
+    "name": "X (opens in a new window)"
+  },
+  {
+    "id": "1002",
+    "parent": "995",
+    "role": "link",
+    "name": "YouTube (opens in a new window)"
+  },
+  {
+    "id": "1008",
+    "parent": "995",
+    "role": "link",
+    "name": "LinkedIn (opens in a new window)"
+  },
+  {
+    "id": "1014",
+    "parent": "995",
+    "role": "link",
+    "name": "GitHub (opens in a new window)"
+  },
+  {
+    "id": "1020",
+    "parent": "995",
+    "role": "link",
+    "name": "Instagram (opens in a new window)"
+  },
+  {
+    "id": "1028",
+    "parent": "995",
+    "role": "link",
+    "name": "TikTok (opens in a new window)"
+  },
+  {
+    "id": "1034",
+    "parent": "995",
+    "role": "link",
+    "name": "Discord (opens in a new window)"
+  },
+  {
+    "id": "1042",
+    "parent": "1039",
+    "role": "button",
+    "name": "Manage Cookies"
+  },
+  {
+    "id": "1072",
+    "parent": "1071",
+    "role": "button",
+    "name": "Manage Cookies"
+  },
+  {
+    "id": "1074",
+    "parent": "1071",
+    "role": "button",
+    "name": "Reject non-essential"
+  },
+  {
+    "id": "1076",
+    "parent": "1071",
+    "role": "button",
+    "name": "Accept all"
+  },
+  {
+    "id": "97",
+    "parent": "96",
+    "role": "link",
+    "name": "Skip to main content"
+  },
+  {
+    "id": "466",
+    "parent": "462",
+    "role": "link",
+    "name": "View more"
+  },
+  {
+    "id": "582",
+    "parent": "578",
+    "role": "link",
+    "name": "View all"
+  },
+  {
+    "id": "632",
+    "parent": "628",
+    "role": "link",
+    "name": "View all"
+  },
+  {
+    "id": "690",
+    "parent": "686",
+    "role": "link",
+    "name": "View all"
+  },
+  {
+    "id": "82",
+    "parent": "1044",
+    "role": "button",
+    "name": "Change language"
+  },
+  {
+    "id": "1065",
+    "parent": "87",
+    "role": "button",
+    "name": "Manage Cookies"
+  },
+  {
+    "id": "1068",
+    "parent": "87",
+    "role": "link",
+    "name": "Cookie Policy"
+  },
+  {
+    "id": "101",
+    "parent": "100",
+    "role": "link",
+    "name": "OpenAI Home"
+  },
+  {
+    "id": "108",
+    "parent": "107",
+    "role": "navigation",
+    "name": "Main Navigation"
+  },
+  {
+    "id": "23",
+    "parent": "22",
+    "role": "button",
+    "name": "Open Search"
+  },
+  {
+    "id": "48",
+    "parent": "155",
+    "role": "button",
+    "name": "Log in"
+  },
+  {
+    "id": "159",
+    "parent": "155",
+    "role": "link",
+    "name": "Talk to us"
+  },
+  {
+    "id": "161",
+    "parent": "155",
+    "role": "link",
+    "name": "Try ChatGPT (opens in a new window)"
+  },
+  {
+    "id": "61",
+    "parent": "470",
+    "role": "link",
+    "name": "How we measure alignment - Safety and Alignment - Dec 3, 2026"
+  },
+  {
+    "id": "62",
+    "parent": "488",
+    "role": "link",
+    "name": "OpenAI and AWS expand partnership at re:Invent - Company - Dec 1, 2026"
+  },
+  {
+    "id": "63",
+    "parent": "506",
+    "role": "link",
+    "name": "People must remain in control of the future - Company - Nov 30, 2026"
+  },
+  {
+    "id": "64",
+    "parent": "524",
+    "role": "link",
+    "name": "GPT-6 models demonstrate intrinsic protein-design capabilities - Science - Nov 24, 2026"
+  },
+  {
+    "id": "65",
+    "parent": "542",
+    "role": "link",
+    "name": "Searching for distant planets with Astra - Science - Nov 24, 2026"
+  },
+  {
+    "id": "66",
+    "parent": "560",
+    "role": "link",
+    "name": "Perplexity and Intelligence - Research - Nov 22, 2026"
+  },
+  {
+    "id": "750",
+    "parent": "749",
+    "role": "link",
+    "name": "Research Index"
+  },
+  {
+    "id": "753",
+    "parent": "752",
+    "role": "link",
+    "name": "Research Overview"
+  },
+  {
+    "id": "756",
+    "parent": "755",
+    "role": "link",
+    "name": "Economic Research"
+  },
+  {
+    "id": "763",
+    "parent": "762",
+    "role": "link",
+    "name": "GPT-6.2"
+  },
+  {
+    "id": "766",
+    "parent": "765",
+    "role": "link",
+    "name": "GPT-6.1 Sol"
+  },
+  {
+    "id": "769",
+    "parent": "768",
+    "role": "link",
+    "name": "GPT-6 Astra"
+  },
+  {
+    "id": "772",
+    "parent": "771",
+    "role": "link",
+    "name": "GPT-5.6"
+  },
+  {
+    "id": "779",
+    "parent": "778",
+    "role": "link",
+    "name": "Deployment Safety (opens in a new window)"
+  },
+  {
+    "id": "786",
+    "parent": "785",
+    "role": "link",
+    "name": "Security \u0026 Privacy"
+  },
+  {
+    "id": "789",
+    "parent": "788",
+    "role": "link",
+    "name": "Trust \u0026 Transparency"
+  },
+  {
+    "id": "797",
+    "parent": "796",
+    "role": "link",
+    "name": "ChatGPT (opens in a new window)"
+  },
+  {
+    "id": "804",
+    "parent": "803",
+    "role": "link",
+    "name": "ChatGPT Business (opens in a new window)"
+  },
+  {
+    "id": "811",
+    "parent": "810",
+    "role": "link",
+    "name": "ChatGPT Enterprise (opens in a new window)"
+  },
+  {
+    "id": "818",
+    "parent": "817",
+    "role": "link",
+    "name": "ChatGPT for Education (opens in a new window)"
+  },
+  {
+    "id": "825",
+    "parent": "824",
+    "role": "link",
+    "name": "Codex"
+  },
+  {
+    "id": "828",
+    "parent": "827",
+    "role": "link",
+    "name": "Dots (opens in a new window)"
+  },
+  {
+    "id": "835",
+    "parent": "834",
+    "role": "link",
+    "name": "Release Notes"
+  },
+  {
+    "id": "842",
+    "parent": "841",
+    "role": "link",
+    "name": "Overview"
+  },
+  {
+    "id": "845",
+    "parent": "844",
+    "role": "link",
+    "name": "API Log In (opens in a new window)"
+  },
+  {
+    "id": "852",
+    "parent": "851",
+    "role": "link",
+    "name": "Docs (opens in a new window)"
+  },
+  {
+    "id": "864",
+    "parent": "863",
+    "role": "link",
+    "name": "Overview"
+  },
+  {
+    "id": "867",
+    "parent": "866",
+    "role": "link",
+    "name": "Solutions"
+  },
+  {
+    "id": "870",
+    "parent": "869",
+    "role": "link",
+    "name": "Resources"
+  },
+  {
+    "id": "873",
+    "parent": "872",
+    "role": "link",
+    "name": "Plugins"
+  },
+  {
+    "id": "876",
+    "parent": "875",
+    "role": "link",
+    "name": "Customer Stories"
+  },
+  {
+    "id": "879",
+    "parent": "878",
+    "role": "link",
+    "name": "Partner Network"
+  },
+  {
+    "id": "882",
+    "parent": "881",
+    "role": "link",
+    "name": "Contact Sales"
+  },
+  {
+    "id": "889",
+    "parent": "888",
+    "role": "link",
+    "name": "Plugins (opens in a new window)"
+  },
+  {
+    "id": "896",
+    "parent": "895",
+    "role": "link",
+    "name": "Models (opens in a new window)"
+  },
+  {
+    "id": "903",
+    "parent": "902",
+    "role": "link",
+    "name": "Docs (opens in a new window)"
+  },
+  {
+    "id": "910",
+    "parent": "909",
+    "role": "link",
+    "name": "Resources (opens in a new window)"
+  },
+  {
+    "id": "917",
+    "parent": "916",
+    "role": "link",
+    "name": "Developer Forum (opens in a new window)"
+  },
+  {
+    "id": "929",
+    "parent": "928",
+    "role": "link",
+    "name": "About Us"
+  },
+  {
+    "id": "932",
+    "parent": "931",
+    "role": "link",
+    "name": "Our Charter"
+  },
+  {
+    "id": "935",
+    "parent": "934",
+    "role": "link",
+    "name": "Careers"
+  },
+  {
+    "id": "938",
+    "parent": "937",
+    "role": "link",
+    "name": "News"
+  },
+  {
+    "id": "945",
+    "parent": "944",
+    "role": "link",
+    "name": "Help Center (opens in a new window)"
+  },
+  {
+    "id": "952",
+    "parent": "951",
+    "role": "link",
+    "name": "OpenAI Status (opens in a new window)"
+  },
+  {
+    "id": "964",
+    "parent": "963",
+    "role": "link",
+    "name": "Stories"
+  },
+  {
+    "id": "967",
+    "parent": "966",
+    "role": "link",
+    "name": "Academy"
+  },
+  {
+    "id": "970",
+    "parent": "969",
+    "role": "link",
+    "name": "Supply Co."
+  },
+  {
+    "id": "973",
+    "parent": "972",
+    "role": "link",
+    "name": "Livestreams"
+  },
+  {
+    "id": "976",
+    "parent": "975",
+    "role": "link",
+    "name": "Podcast"
+  },
+  {
+    "id": "979",
+    "parent": "978",
+    "role": "link",
+    "name": "RSS"
+  },
+  {
+    "id": "986",
+    "parent": "985",
+    "role": "link",
+    "name": "Terms of Use"
+  },
+  {
+    "id": "989",
+    "parent": "988",
+    "role": "link",
+    "name": "Privacy Policy"
+  },
+  {
+    "id": "992",
+    "parent": "991",
+    "role": "link",
+    "name": "Other Policies"
+  },
+  {
+    "id": "339",
+    "parent": "338",
+    "role": "link",
+    "name": "Try ChatGPT (opens in a new window)"
+  },
+  {
+    "id": "344",
+    "parent": "338",
+    "role": "link",
+    "name": "Research"
+  },
+  {
+    "id": "347",
+    "parent": "338",
+    "role": "link",
+    "name": "API Platform"
+  },
+  {
+    "id": "350",
+    "parent": "338",
+    "role": "link",
+    "name": "Business"
+  },
+  {
+    "id": "353",
+    "parent": "338",
+    "role": "button",
+    "name": "More"
+  },
+  {
+    "id": "58",
+    "parent": "405",
+    "role": "link",
+    "name": "Our latest Daybreak announcements - Event - Nov 12, 2026"
+  },
+  {
+    "id": "59",
+    "parent": "427",
+    "role": "link",
+    "name": "Introducing Images 2.6 - Product - Nov 4, 2026"
+  },
+  {
+    "id": "60",
+    "parent": "444",
+    "role": "link",
+    "name": "Measuring AI progress on the tasks that matter in everyday life - Research - Nov 2, 2026"
+  },
+  {
+    "id": "67",
+    "parent": "587",
+    "role": "link",
+    "name": "Using ChatGPT to detect wildfires early - Sep 14, 2026"
+  },
+  {
+    "id": "68",
+    "parent": "599",
+    "role": "link",
+    "name": "Using ChatGPT to accelerate a charity’s growth - ChatGPT - Nov 12, 2026"
+  },
+  {
+    "id": "69",
+    "parent": "613",
+    "role": "link",
+    "name": "Chip Ganassi Racing × OpenAI - API - Oct 7, 2026"
+  },
+  {
+    "id": "70",
+    "parent": "637",
+    "role": "link",
+    "name": "An OpenAI model proposes a solution to the Navier–Stokes problem - Research - Sep 8, 2026"
+  },
+  {
+    "id": "71",
+    "parent": "653",
+    "role": "link",
+    "name": "Research acceleration: The view inside OpenAI - Research - Sep 6, 2026"
+  },
+  {
+    "id": "72",
+    "parent": "669",
+    "role": "link",
+    "name": "Ten advances in mathematics and theoretical computer science - Publication - Aug 1, 2026"
+  },
+  {
+    "id": "73",
+    "parent": "695",
+    "role": "link",
+    "name": "How Revolut raises ambition without lowering the bar - Nov 16, 2026"
+  },
+  {
+    "id": "74",
+    "parent": "707",
+    "role": "link",
+    "name": "At Holiday Extras, dots get to work before anyone asks - Nov 16, 2026"
+  },
+  {
+    "id": "75",
+    "parent": "719",
+    "role": "link",
+    "name": "Shield helps technicians hand off legacy portal work with OpenAI - Nov 13, 2026"
+  },
+  {
+    "id": "739",
+    "parent": "738",
+    "role": "link",
+    "name": "Download"
+  },
+  {
+    "id": "57",
+    "parent": "382",
+    "role": "link",
+    "name": "Introducing GPT-6.2 Astra and Sol - Product - Nov 17, 2026"
+  },
+  {
+    "id": "111",
+    "parent": "110",
+    "role": "link",
+    "name": "Research"
+  },
+  {
+    "id": "42",
+    "parent": "110",
+    "role": "button",
+    "name": "Research menu"
+  },
+  {
+    "id": "119",
+    "parent": "118",
+    "role": "button",
+    "name": "Products"
+  },
+  {
+    "id": "43",
+    "parent": "118",
+    "role": "button",
+    "name": "Products menu"
+  },
+  {
+    "id": "127",
+    "parent": "126",
+    "role": "link",
+    "name": "Business"
+  },
+  {
+    "id": "44",
+    "parent": "126",
+    "role": "button",
+    "name": "Business menu"
+  },
+  {
+    "id": "135",
+    "parent": "134",
+    "role": "link",
+    "name": "Developers"
+  },
+  {
+    "id": "45",
+    "parent": "134",
+    "role": "button",
+    "name": "Developers menu"
+  },
+  {
+    "id": "142",
+    "parent": "16",
+    "role": "link",
+    "name": "Company"
+  },
+  {
+    "id": "46",
+    "parent": "16",
+    "role": "button",
+    "name": "Company menu"
+  },
+  {
+    "id": "148",
+    "parent": "19",
+    "role": "link",
+    "name": "Foundation (opens in a new window)"
+  },
+  {
+    "id": "13",
+    "parent": "218",
+    "role": "textbox",
+    "name": "Message ChatGPT Quiz me on vocabulary Plan a surf trip to Costa Rica in August India stock market to"
+  },
+  {
+    "id": "334",
+    "parent": "333",
+    "role": "button",
+    "name": "Send prompt to ChatGPT"
+  }
+]

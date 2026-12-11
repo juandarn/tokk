@@ -1,0 +1,924 @@
+[
+  {
+    "id": "259",
+    "parent": "257",
+    "role": "banner"
+  },
+  {
+    "id": "180",
+    "parent": "334",
+    "role": "main"
+  },
+  {
+    "id": "250",
+    "parent": "257",
+    "role": "dialog",
+    "name": "SP Consent Message"
+  },
+  {
+    "id": "269",
+    "parent": "268",
+    "role": "link",
+    "name": "The Weather Company"
+  },
+  {
+    "id": "287",
+    "parent": "286",
+    "role": "button",
+    "name": "Settings"
+  },
+  {
+    "id": "295",
+    "parent": "286",
+    "role": "link",
+    "name": "Sign in"
+  },
+  {
+    "id": "336",
+    "parent": "335",
+    "role": "navigation",
+    "name": "Site Navigation Links"
+  },
+  {
+    "id": "82",
+    "parent": "554",
+    "role": "button",
+    "name": "Improve location precision"
+  },
+  {
+    "id": "571",
+    "parent": "570",
+    "role": "link",
+    "name": "Current Conditions"
+  },
+  {
+    "id": "1562",
+    "parent": "546",
+    "role": "navigation",
+    "name": "Trending:"
+  },
+  {
+    "id": "1800",
+    "parent": "1799",
+    "role": "link",
+    "name": "Tonight Partly Cloudy Night 13% 78° 93°"
+  },
+  {
+    "id": "1828",
+    "parent": "1827",
+    "role": "link",
+    "name": "Fri 11 Partly Cloudy Day 14% 78° 91°"
+  },
+  {
+    "id": "1856",
+    "parent": "1855",
+    "role": "link",
+    "name": "Sat 12 Partly Cloudy Day 2% 79° 93°"
+  },
+  {
+    "id": "1884",
+    "parent": "1883",
+    "role": "link",
+    "name": "Sun 13 Partly Cloudy Day 1% 78° 95°"
+  },
+  {
+    "id": "1912",
+    "parent": "1911",
+    "role": "link",
+    "name": "Mon 14 Sunny 1% 78° 95°"
+  },
+  {
+    "id": "1939",
+    "parent": "1938",
+    "role": "link",
+    "name": "Tue 15 Sunny 2% 78° 94°"
+  },
+  {
+    "id": "1966",
+    "parent": "1965",
+    "role": "link",
+    "name": "Wed 16 Partly Cloudy Day 3% 78° 94°"
+  },
+  {
+    "id": "78",
+    "parent": "2359",
+    "role": "link",
+    "name": "Radar map"
+  },
+  {
+    "id": "279",
+    "parent": "278",
+    "role": "button",
+    "name": "Cartagena"
+  },
+  {
+    "id": "461",
+    "parent": "457",
+    "role": "button",
+    "name": "Dismiss notice"
+  },
+  {
+    "id": "123",
+    "parent": "1064",
+    "role": "button",
+    "name": "Chevron Left"
+  },
+  {
+    "id": "1553",
+    "parent": "1064",
+    "role": "button",
+    "name": "Chevron Right"
+  },
+  {
+    "id": "1994",
+    "parent": "1993",
+    "role": "link",
+    "name": "Next 10 Days"
+  },
+  {
+    "id": "2021",
+    "parent": "2020",
+    "role": "link",
+    "name": "Temperature 78° 93° Temperature 78° – 93°"
+  },
+  {
+    "id": "2058",
+    "parent": "2057",
+    "role": "link",
+    "name": "Feels Like 89°"
+  },
+  {
+    "id": "2078",
+    "parent": "2077",
+    "role": "link",
+    "name": "Wind Wind direction icon 1 mph N"
+  },
+  {
+    "id": "2112",
+    "parent": "2111",
+    "role": "link",
+    "name": "Humidity 86 86% Very High"
+  },
+  {
+    "id": "2134",
+    "parent": "2133",
+    "role": "link",
+    "name": "UV Index 0 0 Low"
+  },
+  {
+    "id": "2162",
+    "parent": "2161",
+    "role": "link",
+    "name": "Air Quality 86 86 Moderate"
+  },
+  {
+    "id": "2180",
+    "parent": "2179",
+    "role": "link",
+    "name": "Dew Point 76° Dew Point 76° 30 80"
+  },
+  {
+    "id": "2209",
+    "parent": "2208",
+    "role": "link",
+    "name": "Pressure 50.8 Pressure rising 29.77   in"
+  },
+  {
+    "id": "2235",
+    "parent": "2234",
+    "role": "link",
+    "name": "Visibility 6 mi Visibility 6 of 10"
+  },
+  {
+    "id": "2263",
+    "parent": "2262",
+    "role": "link",
+    "name": "Sunrise · Sunset Sunrise 6:08 am Sunset 5:40 pm"
+  },
+  {
+    "id": "2298",
+    "parent": "2297",
+    "role": "link",
+    "name": "Moonrise · Moonset Moonrise 7:27 am Moonset 7:07 pm"
+  },
+  {
+    "id": "2333",
+    "parent": "2332",
+    "role": "link",
+    "name": "Moon Phase Waxing Crescent"
+  },
+  {
+    "id": "2377",
+    "parent": "2376",
+    "role": "link",
+    "name": "NASA's Voyager 1 stops sending data near historic light-day mark"
+  },
+  {
+    "id": "2387",
+    "parent": "2386",
+    "role": "link",
+    "name": "Strong storm system to bring rain, flooding to South this weekend 0:44"
+  },
+  {
+    "id": "2407",
+    "parent": "2406",
+    "role": "link",
+    "name": "Dozens rescued as surfers brave ‘historic’ 50-foot Oahu swells 0:27"
+  },
+  {
+    "id": "2427",
+    "parent": "2426",
+    "role": "link",
+    "name": "Near record long wait for first freeze in New York, Philly and DC"
+  },
+  {
+    "id": "2621",
+    "parent": "2620",
+    "role": "link",
+    "name": "Super El Niño may reach modern-era record by January, NOAA says 3m read"
+  },
+  {
+    "id": "2641",
+    "parent": "2640",
+    "role": "link",
+    "name": "East Coast weekend plans? This day is less likely to be rained out 37s watch"
+  },
+  {
+    "id": "2680",
+    "parent": "2679",
+    "role": "link",
+    "name": "Florida's record wet streak to continue as El Niño steers in more rain Melbourne, Daytona Beach and"
+  },
+  {
+    "id": "2707",
+    "parent": "2706",
+    "role": "link",
+    "name": "Last-minute gift ideas: Unique picks that can still arrive on time"
+  },
+  {
+    "id": "2714",
+    "parent": "2713",
+    "role": "link",
+    "name": "7 home and tech essentials to prep for your holiday guests"
+  },
+  {
+    "id": "2721",
+    "parent": "2720",
+    "role": "link",
+    "name": "Chilly hands, great gifts: 16 warm and cozy finds for the holidays"
+  },
+  {
+    "id": "468",
+    "parent": "466",
+    "role": "link",
+    "name": "Terms"
+  },
+  {
+    "id": "471",
+    "parent": "466",
+    "role": "link",
+    "name": "Privacy Policy"
+  },
+  {
+    "id": "485",
+    "parent": "484",
+    "role": "link",
+    "name": "Cartagena weather"
+  },
+  {
+    "id": "1568",
+    "parent": "1567",
+    "role": "link",
+    "name": "El Niño"
+  },
+  {
+    "id": "1570",
+    "parent": "1567",
+    "role": "link",
+    "name": "Travel"
+  },
+  {
+    "id": "1572",
+    "parent": "1567",
+    "role": "link",
+    "name": "Skiing"
+  },
+  {
+    "id": "1574",
+    "parent": "1567",
+    "role": "link",
+    "name": "Severe Weather"
+  },
+  {
+    "id": "1576",
+    "parent": "1567",
+    "role": "link",
+    "name": "Tornadoes"
+  },
+  {
+    "id": "1578",
+    "parent": "1567",
+    "role": "link",
+    "name": "Winter Outlook"
+  },
+  {
+    "id": "1580",
+    "parent": "1567",
+    "role": "link",
+    "name": "Health \u0026 Wellness"
+  },
+  {
+    "id": "1582",
+    "parent": "1567",
+    "role": "link",
+    "name": "Home \u0026 Garden"
+  },
+  {
+    "id": "1584",
+    "parent": "1567",
+    "role": "link",
+    "name": "Hurricanes"
+  },
+  {
+    "id": "1609",
+    "parent": "1608",
+    "role": "link",
+    "name": "Super El Niño may reach modern-era record by January, NOAA says Super El Niño may reach modern-era"
+  },
+  {
+    "id": "1626",
+    "parent": "1625",
+    "role": "link",
+    "name": "East Coast weekend plans? This day is less likely to be rained out East Coast weekend plans? This da"
+  },
+  {
+    "id": "1643",
+    "parent": "1642",
+    "role": "link",
+    "name": "At 75-plus, world's oldest known wild bird returns to nest At 75-plus, world's oldest known wild bir"
+  },
+  {
+    "id": "1660",
+    "parent": "1659",
+    "role": "link",
+    "name": "Icy hill sends car sliding back down 7 times in a row Icy hill sends car sliding back down 7 times i"
+  },
+  {
+    "id": "1677",
+    "parent": "1676",
+    "role": "link",
+    "name": "Storms kill at least 11 in Paraguay, cut power in Asunción Storms kill at least 11 in Paraguay, cut"
+  },
+  {
+    "id": "1694",
+    "parent": "1693",
+    "role": "link",
+    "name": "Voyager 1 goes quiet, and every fix takes 2 days Voyager 1 goes quiet, and every fix takes 2 days 55"
+  },
+  {
+    "id": "1711",
+    "parent": "1710",
+    "role": "link",
+    "name": "Could we refreeze the Arctic? One startup is looking into it Could we refreeze the Arctic? One start"
+  },
+  {
+    "id": "1728",
+    "parent": "1727",
+    "role": "link",
+    "name": "Rescuers haul 9 bison out of thick, muddy swamp Rescuers haul 9 bison out of thick, muddy swamp 28s "
+  },
+  {
+    "id": "1745",
+    "parent": "1744",
+    "role": "link",
+    "name": "Dozens rescued as surfers brave ‘historic’ 50-foot Oahu swells Dozens rescued as surfers brave \ufffd"
+  },
+  {
+    "id": "1762",
+    "parent": "1761",
+    "role": "link",
+    "name": "NASA's newest space images could fill half a million TVs NASA's newest space images could fill half "
+  },
+  {
+    "id": "2732",
+    "parent": "2731",
+    "role": "link",
+    "name": "The Weather Company"
+  },
+  {
+    "id": "2734",
+    "parent": "2733",
+    "role": "link",
+    "name": "The Weather Channel"
+  },
+  {
+    "id": "2736",
+    "parent": "2735",
+    "role": "link",
+    "name": "Weather Underground"
+  },
+  {
+    "id": "2738",
+    "parent": "2737",
+    "role": "link",
+    "name": "Storm Radar"
+  },
+  {
+    "id": "2740",
+    "parent": "2739",
+    "role": "link",
+    "name": "SnowCast"
+  },
+  {
+    "id": "2752",
+    "parent": "2751",
+    "role": "link",
+    "name": "Trust Center External Link"
+  },
+  {
+    "id": "2762",
+    "parent": "2761",
+    "role": "link",
+    "name": "Terms of Use"
+  },
+  {
+    "id": "2767",
+    "parent": "2766",
+    "role": "link",
+    "name": "Privacy Policy"
+  },
+  {
+    "id": "2772",
+    "parent": "2771",
+    "role": "link",
+    "name": "Data Rights"
+  },
+  {
+    "id": "2777",
+    "parent": "2776",
+    "role": "link",
+    "name": "Privacy Settings"
+  },
+  {
+    "id": "2782",
+    "parent": "2781",
+    "role": "link",
+    "name": "Cookie Notice External Link"
+  },
+  {
+    "id": "2792",
+    "parent": "2791",
+    "role": "link",
+    "name": "Data Vendors"
+  },
+  {
+    "id": "2797",
+    "parent": "2796",
+    "role": "link",
+    "name": "Accessibility Statement"
+  },
+  {
+    "id": "2802",
+    "parent": "2801",
+    "role": "button",
+    "name": "Cookie Settings"
+  },
+  {
+    "id": "2813",
+    "parent": "2812",
+    "role": "link",
+    "name": "Mission"
+  },
+  {
+    "id": "2818",
+    "parent": "2817",
+    "role": "link",
+    "name": "Bios"
+  },
+  {
+    "id": "2823",
+    "parent": "2822",
+    "role": "link",
+    "name": "Newsletter Sign Up"
+  },
+  {
+    "id": "2828",
+    "parent": "2827",
+    "role": "link",
+    "name": "Feedback External Link"
+  },
+  {
+    "id": "2838",
+    "parent": "2837",
+    "role": "link",
+    "name": "Careers External Link"
+  },
+  {
+    "id": "2848",
+    "parent": "2847",
+    "role": "link",
+    "name": "News Room External Link"
+  },
+  {
+    "id": "2858",
+    "parent": "2857",
+    "role": "link",
+    "name": "Advertise With Us External Link"
+  },
+  {
+    "id": "2868",
+    "parent": "2867",
+    "role": "link",
+    "name": "TV External Link"
+  },
+  {
+    "id": "2878",
+    "parent": "2877",
+    "role": "link",
+    "name": "Weather Data APIs External Link"
+  },
+  {
+    "id": "2888",
+    "parent": "2887",
+    "role": "link",
+    "name": "Alexa Skill External Link"
+  },
+  {
+    "id": "52",
+    "parent": "2897",
+    "role": "link",
+    "name": "Weather Labs External Link"
+  },
+  {
+    "id": "2907",
+    "parent": "2906",
+    "role": "link",
+    "name": "Atmosphere"
+  },
+  {
+    "id": "2912",
+    "parent": "2911",
+    "role": "link",
+    "name": "Community"
+  },
+  {
+    "id": "2917",
+    "parent": "2916",
+    "role": "link",
+    "name": "Sitemap"
+  },
+  {
+    "id": "2922",
+    "parent": "2921",
+    "role": "link",
+    "name": "AI Instructions"
+  },
+  {
+    "id": "2931",
+    "parent": "2930",
+    "role": "link",
+    "name": "Facebook"
+  },
+  {
+    "id": "2940",
+    "parent": "2939",
+    "role": "link",
+    "name": "X"
+  },
+  {
+    "id": "2946",
+    "parent": "2945",
+    "role": "link",
+    "name": "Instagram"
+  },
+  {
+    "id": "2956",
+    "parent": "2955",
+    "role": "link",
+    "name": "Youtube"
+  },
+  {
+    "id": "2968",
+    "parent": "2967",
+    "role": "link",
+    "name": "Level Access"
+  },
+  {
+    "id": "342",
+    "parent": "341",
+    "role": "link",
+    "name": "Today"
+  },
+  {
+    "id": "351",
+    "parent": "350",
+    "role": "link",
+    "name": "Hourly"
+  },
+  {
+    "id": "361",
+    "parent": "360",
+    "role": "link",
+    "name": "10 Day"
+  },
+  {
+    "id": "370",
+    "parent": "369",
+    "role": "link",
+    "name": "Monthly"
+  },
+  {
+    "id": "380",
+    "parent": "379",
+    "role": "link",
+    "name": "Allergies"
+  },
+  {
+    "id": "390",
+    "parent": "389",
+    "role": "link",
+    "name": "Air Quality"
+  },
+  {
+    "id": "399",
+    "parent": "398",
+    "role": "link",
+    "name": "Cold \u0026 Flu"
+  },
+  {
+    "id": "414",
+    "parent": "413",
+    "role": "link",
+    "name": "Radar"
+  },
+  {
+    "id": "427",
+    "parent": "426",
+    "role": "link",
+    "name": "Top Stories"
+  },
+  {
+    "id": "436",
+    "parent": "435",
+    "role": "link",
+    "name": "Severe Weather"
+  },
+  {
+    "id": "446",
+    "parent": "445",
+    "role": "link",
+    "name": "Health \u0026 Wellness"
+  },
+  {
+    "id": "1435",
+    "parent": "1070",
+    "role": "link",
+    "name": "Now, 81°"
+  },
+  {
+    "id": "1447",
+    "parent": "1070",
+    "role": "link",
+    "name": "12 am, 81°"
+  },
+  {
+    "id": "1459",
+    "parent": "1070",
+    "role": "link",
+    "name": "1 am, 80°"
+  },
+  {
+    "id": "1471",
+    "parent": "1070",
+    "role": "link",
+    "name": "2 am, 80°"
+  },
+  {
+    "id": "1483",
+    "parent": "1070",
+    "role": "link",
+    "name": "3 am, 80°"
+  },
+  {
+    "id": "1495",
+    "parent": "1070",
+    "role": "link",
+    "name": "4 am, 80°"
+  },
+  {
+    "id": "1507",
+    "parent": "1070",
+    "role": "link",
+    "name": "5 am, 79°"
+  },
+  {
+    "id": "1519",
+    "parent": "1070",
+    "role": "link",
+    "name": "6 am, 79°"
+  },
+  {
+    "id": "1531",
+    "parent": "1070",
+    "role": "link",
+    "name": "7 am, 80°"
+  },
+  {
+    "id": "1543",
+    "parent": "1070",
+    "role": "link",
+    "name": "More : Today's Outlook"
+  },
+  {
+    "id": "2470",
+    "parent": "2469",
+    "role": "link",
+    "name": "Image for Taboola Advertising Unit"
+  },
+  {
+    "id": "2474",
+    "parent": "2469",
+    "role": "link",
+    "name": "CFD de Bancolombia: Una inversión podría darte un salario extra. Towuie in Taboola advertising sec"
+  },
+  {
+    "id": "2485",
+    "parent": "2484",
+    "role": "link",
+    "name": "Image for Taboola Advertising Unit"
+  },
+  {
+    "id": "2489",
+    "parent": "2484",
+    "role": "link",
+    "name": "I Copied a Trillionaire's Daily Habit for 30 Days. I Wasn't Ready for This. Blinkist Magazine in Tab"
+  },
+  {
+    "id": "2500",
+    "parent": "2499",
+    "role": "link",
+    "name": "Image for Taboola Advertising Unit"
+  },
+  {
+    "id": "2504",
+    "parent": "2499",
+    "role": "link",
+    "name": "CFD de Bancolombia: Invierte hoy y consigue un ingreso adicional. Towuie in Taboola advertising sect"
+  },
+  {
+    "id": "2520",
+    "parent": "2519",
+    "role": "link",
+    "name": "Image for Taboola Advertising Unit"
+  },
+  {
+    "id": "2524",
+    "parent": "2519",
+    "role": "link",
+    "name": "Gana un ingreso extra con acciones de Bancolombia cfd Bolender in Taboola advertising section"
+  },
+  {
+    "id": "2535",
+    "parent": "2534",
+    "role": "link",
+    "name": "Image for Taboola Advertising Unit"
+  },
+  {
+    "id": "2539",
+    "parent": "2534",
+    "role": "link",
+    "name": "The Secret Habit of the World's Richest Person – I Tried It for a Month Blinkist Magazine in Taboo"
+  },
+  {
+    "id": "2555",
+    "parent": "2554",
+    "role": "link",
+    "name": "Image for Taboola Advertising Unit"
+  },
+  {
+    "id": "2559",
+    "parent": "2554",
+    "role": "link",
+    "name": "¿Cuánto ganarás con Bancolombia CFD? [Calcula] TradeLG in Taboola advertising section"
+  },
+  {
+    "id": "2570",
+    "parent": "2569",
+    "role": "link",
+    "name": "Image for Taboola Advertising Unit"
+  },
+  {
+    "id": "2574",
+    "parent": "2569",
+    "role": "link",
+    "name": "Invertir $100 en CFD con IA podría devolverte un segundo salario Cutting Edge Bolt in Taboola adver"
+  },
+  {
+    "id": "2585",
+    "parent": "2584",
+    "role": "link",
+    "name": "Image for Taboola Advertising Unit"
+  },
+  {
+    "id": "2589",
+    "parent": "2584",
+    "role": "link",
+    "name": "Tenis negros con suela tractor: pagas cuando te llegan TodoHogar in Taboola advertising section"
+  },
+  {
+    "id": "2476",
+    "parent": "2475",
+    "role": "link",
+    "name": "CFD de Bancolombia: Una inversión podría darte un salario extra."
+  },
+  {
+    "id": "2478",
+    "parent": "2475",
+    "role": "link",
+    "name": "Towuie in Taboola advertising section"
+  },
+  {
+    "id": "2491",
+    "parent": "2490",
+    "role": "link",
+    "name": "I Copied a Trillionaire's Daily Habit for 30 Days. I Wasn't Ready for This."
+  },
+  {
+    "id": "2493",
+    "parent": "2490",
+    "role": "link",
+    "name": "Blinkist Magazine in Taboola advertising section"
+  },
+  {
+    "id": "2506",
+    "parent": "2505",
+    "role": "link",
+    "name": "CFD de Bancolombia: Invierte hoy y consigue un ingreso adicional."
+  },
+  {
+    "id": "2508",
+    "parent": "2505",
+    "role": "link",
+    "name": "Towuie in Taboola advertising section"
+  },
+  {
+    "id": "2526",
+    "parent": "2525",
+    "role": "link",
+    "name": "Gana un ingreso extra con acciones de Bancolombia cfd"
+  },
+  {
+    "id": "2528",
+    "parent": "2525",
+    "role": "link",
+    "name": "Bolender in Taboola advertising section"
+  },
+  {
+    "id": "2541",
+    "parent": "2540",
+    "role": "link",
+    "name": "The Secret Habit of the World's Richest Person – I Tried It for a Month"
+  },
+  {
+    "id": "2543",
+    "parent": "2540",
+    "role": "link",
+    "name": "Blinkist Magazine in Taboola advertising section"
+  },
+  {
+    "id": "2561",
+    "parent": "2560",
+    "role": "link",
+    "name": "¿Cuánto ganarás con Bancolombia CFD? [Calcula]"
+  },
+  {
+    "id": "2563",
+    "parent": "2560",
+    "role": "link",
+    "name": "TradeLG in Taboola advertising section"
+  },
+  {
+    "id": "2576",
+    "parent": "2575",
+    "role": "link",
+    "name": "Invertir $100 en CFD con IA podría devolverte un segundo salario"
+  },
+  {
+    "id": "2578",
+    "parent": "2575",
+    "role": "link",
+    "name": "Cutting Edge Bolt in Taboola advertising section"
+  },
+  {
+    "id": "2591",
+    "parent": "2590",
+    "role": "link",
+    "name": "Tenis negros con suela tractor: pagas cuando te llegan"
+  },
+  {
+    "id": "2593",
+    "parent": "2590",
+    "role": "link",
+    "name": "TodoHogar in Taboola advertising section"
+  }
+]

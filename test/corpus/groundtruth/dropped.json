@@ -1,0 +1,160 @@
+{
+  "adobe": [
+    {
+      "type": "login",
+      "reason": "not present in the AX tree and no clickable text matched"
+    },
+    {
+      "type": "main_nav",
+      "reason": "only 0 links under navigation/banner landmarks"
+    },
+    {
+      "type": "search_input",
+      "reason": "not present in the AX tree and no clickable text matched"
+    }
+  ],
+  "archive-org": [
+    {
+      "type": "search_input",
+      "reason": "not present in the AX tree and no clickable text matched"
+    }
+  ],
+  "avianca": [
+    {
+      "type": "login",
+      "reason": "not present in the AX tree and no clickable text matched"
+    },
+    {
+      "type": "language_or_region",
+      "reason": "not present in the AX tree and no clickable text matched"
+    },
+    {
+      "type": "main_nav",
+      "reason": "only 0 links under navigation/banner landmarks"
+    }
+  ],
+  "baidu": [
+    {
+      "type": "main_nav",
+      "reason": "only 0 links under navigation/banner landmarks"
+    }
+  ],
+  "bancolombia": [
+    {
+      "type": "login",
+      "reason": "not present in the AX tree and no clickable text matched"
+    },
+    {
+      "type": "search_input",
+      "reason": "not present in the AX tree and no clickable text matched"
+    },
+    {
+      "type": "main_nav",
+      "reason": "only 0 links under navigation/banner landmarks"
+    }
+  ],
+  "bing": [
+    {
+      "type": "search_submit",
+      "reason": "not present in the AX tree and no clickable text matched"
+    }
+  ],
+  "falabella-co": [
+    {
+      "type": "cart",
+      "reason": "not present in the AX tree and no clickable text matched"
+    }
+  ],
+  "globo": [
+    {
+      "type": "search_input",
+      "reason": "not present in the AX tree and no clickable text matched"
+    }
+  ],
+  "google": [
+    {
+      "type": "search_submit",
+      "reason": "not present in the AX tree and no clickable text matched"
+    }
+  ],
+  "indeed": [
+    {
+      "type": "search_submit",
+      "reason": "not present in the AX tree and no clickable text matched"
+    }
+  ],
+  "intuit": [
+    {
+      "type": "search_input",
+      "reason": "not present in the AX tree and no clickable text matched"
+    }
+  ],
+  "medium": [
+    {
+      "type": "search_input",
+      "reason": "not present in the AX tree and no clickable text matched"
+    }
+  ],
+  "microsoft": [
+    {
+      "type": "cart",
+      "reason": "not present in the AX tree and no clickable text matched"
+    }
+  ],
+  "mozilla": [
+    {
+      "type": "primary_cta",
+      "reason": "not present in the AX tree and no clickable text matched"
+    },
+    {
+      "type": "search_input",
+      "reason": "not present in the AX tree and no clickable text matched"
+    }
+  ],
+  "msn": [
+    {
+      "type": "login",
+      "reason": "not present in the AX tree and no clickable text matched"
+    },
+    {
+      "type": "main_nav",
+      "reason": "only 1 links under navigation/banner landmarks"
+    }
+  ],
+  "nike": [
+    {
+      "type": "cart",
+      "reason": "not present in the AX tree and no clickable text matched"
+    }
+  ],
+  "nvidia": [
+    {
+      "type": "search_input",
+      "reason": "not present in the AX tree and no clickable text matched"
+    }
+  ],
+  "roblox": [
+    {
+      "type": "main_nav",
+      "reason": "only 0 links under navigation/banner landmarks"
+    }
+  ],
+  "theguardian": [
+    {
+      "type": "primary_cta",
+      "reason": "not present in the AX tree and no clickable text matched"
+    }
+  ],
+  "weather": [
+    {
+      "type": "search_input",
+      "reason": "not present in the AX tree and no clickable text matched"
+    }
+  ],
+  "yahoo": [
+    {
+      "type": "search_submit",
+      "reason": "not present in the AX tree and no clickable text matched"
+    }
+  ]
+}

@@ -1,0 +1,970 @@
+[
+  {
+    "id": "187",
+    "parent": "186",
+    "role": "banner"
+  },
+  {
+    "id": "123",
+    "parent": "669",
+    "role": "button",
+    "name": "Iniciar sesión"
+  },
+  {
+    "id": "124",
+    "parent": "669",
+    "role": "button",
+    "name": "Crear Cuenta"
+  },
+  {
+    "id": "234",
+    "parent": "47",
+    "role": "navigation"
+  },
+  {
+    "id": "360",
+    "parent": "359",
+    "role": "link"
+  },
+  {
+    "id": "367",
+    "parent": "366",
+    "role": "link"
+  },
+  {
+    "id": "373",
+    "parent": "372",
+    "role": "link"
+  },
+  {
+    "id": "381",
+    "parent": "77",
+    "role": "link"
+  },
+  {
+    "id": "388",
+    "parent": "78",
+    "role": "link"
+  },
+  {
+    "id": "395",
+    "parent": "79",
+    "role": "link"
+  },
+  {
+    "id": "402",
+    "parent": "80",
+    "role": "link"
+  },
+  {
+    "id": "412",
+    "parent": "82",
+    "role": "link"
+  },
+  {
+    "id": "419",
+    "parent": "83",
+    "role": "link"
+  },
+  {
+    "id": "426",
+    "parent": "84",
+    "role": "link"
+  },
+  {
+    "id": "433",
+    "parent": "85",
+    "role": "link"
+  },
+  {
+    "id": "443",
+    "parent": "87",
+    "role": "link"
+  },
+  {
+    "id": "450",
+    "parent": "88",
+    "role": "link"
+  },
+  {
+    "id": "457",
+    "parent": "89",
+    "role": "link"
+  },
+  {
+    "id": "464",
+    "parent": "90",
+    "role": "link"
+  },
+  {
+    "id": "474",
+    "parent": "92",
+    "role": "link"
+  },
+  {
+    "id": "481",
+    "parent": "93",
+    "role": "link"
+  },
+  {
+    "id": "488",
+    "parent": "94",
+    "role": "link"
+  },
+  {
+    "id": "495",
+    "parent": "95",
+    "role": "link"
+  },
+  {
+    "id": "505",
+    "parent": "97",
+    "role": "link"
+  },
+  {
+    "id": "512",
+    "parent": "98",
+    "role": "link"
+  },
+  {
+    "id": "519",
+    "parent": "99",
+    "role": "link"
+  },
+  {
+    "id": "526",
+    "parent": "100",
+    "role": "link"
+  },
+  {
+    "id": "536",
+    "parent": "102",
+    "role": "link"
+  },
+  {
+    "id": "543",
+    "parent": "103",
+    "role": "link"
+  },
+  {
+    "id": "550",
+    "parent": "104",
+    "role": "link"
+  },
+  {
+    "id": "557",
+    "parent": "105",
+    "role": "link"
+  },
+  {
+    "id": "565",
+    "parent": "564",
+    "role": "link"
+  },
+  {
+    "id": "573",
+    "parent": "108",
+    "role": "link",
+    "name": "ON"
+  },
+  {
+    "id": "580",
+    "parent": "109",
+    "role": "link",
+    "name": "OURA"
+  },
+  {
+    "id": "587",
+    "parent": "110",
+    "role": "link",
+    "name": "La Martina"
+  },
+  {
+    "id": "594",
+    "parent": "111",
+    "role": "link",
+    "name": "Dior"
+  },
+  {
+    "id": "604",
+    "parent": "113",
+    "role": "link",
+    "name": "Shark"
+  },
+  {
+    "id": "611",
+    "parent": "114",
+    "role": "link",
+    "name": "Barbie"
+  },
+  {
+    "id": "618",
+    "parent": "115",
+    "role": "link",
+    "name": "NIKE"
+  },
+  {
+    "id": "625",
+    "parent": "116",
+    "role": "link",
+    "name": "Chevignon"
+  },
+  {
+    "id": "635",
+    "parent": "118",
+    "role": "link",
+    "name": "Valentino"
+  },
+  {
+    "id": "642",
+    "parent": "119",
+    "role": "link",
+    "name": "ADIDAS"
+  },
+  {
+    "id": "649",
+    "parent": "120",
+    "role": "link",
+    "name": "Stanley"
+  },
+  {
+    "id": "656",
+    "parent": "121",
+    "role": "link",
+    "name": "Tissot"
+  },
+  {
+    "id": "673",
+    "parent": "672",
+    "role": "link"
+  },
+  {
+    "id": "679",
+    "parent": "678",
+    "role": "link"
+  },
+  {
+    "id": "685",
+    "parent": "684",
+    "role": "link"
+  },
+  {
+    "id": "691",
+    "parent": "690",
+    "role": "link"
+  },
+  {
+    "id": "697",
+    "parent": "696",
+    "role": "link"
+  },
+  {
+    "id": "705",
+    "parent": "131",
+    "role": "link",
+    "name": "closets"
+  },
+  {
+    "id": "712",
+    "parent": "132",
+    "role": "link",
+    "name": "sala de estar"
+  },
+  {
+    "id": "719",
+    "parent": "133",
+    "role": "link",
+    "name": "herramientas"
+  },
+  {
+    "id": "726",
+    "parent": "134",
+    "role": "link",
+    "name": "tv y audio"
+  },
+  {
+    "id": "140",
+    "parent": "758",
+    "role": "link",
+    "name": "Abre tu CMR"
+  },
+  {
+    "id": "141",
+    "parent": "765",
+    "role": "link",
+    "name": "Conoce más"
+  },
+  {
+    "id": "142",
+    "parent": "772",
+    "role": "link",
+    "name": "Oportunidades Únicas"
+  },
+  {
+    "id": "143",
+    "parent": "779",
+    "role": "link",
+    "name": "Acumula CMR Puntos"
+  },
+  {
+    "id": "145",
+    "parent": "1043",
+    "role": "navigation"
+  },
+  {
+    "id": "160",
+    "parent": "1080",
+    "role": "navigation"
+  },
+  {
+    "id": "166",
+    "parent": "1099",
+    "role": "navigation"
+  },
+  {
+    "id": "172",
+    "parent": "1118",
+    "role": "navigation"
+  },
+  {
+    "id": "1147",
+    "parent": "1146",
+    "role": "link",
+    "name": "Términos y condiciones"
+  },
+  {
+    "id": "1149",
+    "parent": "1146",
+    "role": "link",
+    "name": "Política de cookies"
+  },
+  {
+    "id": "1151",
+    "parent": "1146",
+    "role": "link",
+    "name": "Política de privacidad"
+  },
+  {
+    "id": "1163",
+    "parent": "1162",
+    "role": "link"
+  },
+  {
+    "id": "33",
+    "parent": "191",
+    "role": "link"
+  },
+  {
+    "id": "34",
+    "parent": "193",
+    "role": "link"
+  },
+  {
+    "id": "36",
+    "parent": "196",
+    "role": "link"
+  },
+  {
+    "id": "37",
+    "parent": "198",
+    "role": "button",
+    "name": "Menú"
+  },
+  {
+    "id": "38",
+    "parent": "195",
+    "role": "button",
+    "name": "Search Bar"
+  },
+  {
+    "id": "51",
+    "parent": "245",
+    "role": "link",
+    "name": "Vende en falabella.com"
+  },
+  {
+    "id": "53",
+    "parent": "245",
+    "role": "link",
+    "name": "Novios"
+  },
+  {
+    "id": "341",
+    "parent": "282",
+    "role": "button"
+  },
+  {
+    "id": "347",
+    "parent": "282",
+    "role": "button"
+  },
+  {
+    "id": "39",
+    "parent": "206",
+    "role": "textbox",
+    "name": "Search Bar"
+  },
+  {
+    "id": "23",
+    "parent": "205",
+    "role": "button"
+  },
+  {
+    "id": "252",
+    "parent": "18",
+    "role": "menuitem"
+  },
+  {
+    "id": "259",
+    "parent": "54",
+    "role": "menuitem"
+  },
+  {
+    "id": "276",
+    "parent": "19",
+    "role": "link",
+    "name": "Regalables"
+  },
+  {
+    "id": "277",
+    "parent": "21",
+    "role": "link",
+    "name": "0% interés"
+  },
+  {
+    "id": "279",
+    "parent": "278",
+    "role": "link",
+    "name": "Compra con puntos"
+  },
+  {
+    "id": "1142",
+    "parent": "180",
+    "role": "link"
+  },
+  {
+    "id": "1144",
+    "parent": "181",
+    "role": "link"
+  },
+  {
+    "id": "43",
+    "parent": "220",
+    "role": "link",
+    "name": "Mi cuenta"
+  },
+  {
+    "id": "44",
+    "parent": "226",
+    "role": "link",
+    "name": "Mis listas"
+  },
+  {
+    "id": "807",
+    "parent": "805",
+    "role": "link",
+    "name": "Accesorios"
+  },
+  {
+    "id": "811",
+    "parent": "809",
+    "role": "link",
+    "name": "Bicicletas"
+  },
+  {
+    "id": "815",
+    "parent": "813",
+    "role": "link",
+    "name": "Televisores"
+  },
+  {
+    "id": "819",
+    "parent": "817",
+    "role": "link",
+    "name": "Celulares"
+  },
+  {
+    "id": "823",
+    "parent": "821",
+    "role": "link",
+    "name": "Colchones"
+  },
+  {
+    "id": "827",
+    "parent": "825",
+    "role": "link",
+    "name": "Computadores"
+  },
+  {
+    "id": "831",
+    "parent": "829",
+    "role": "link",
+    "name": "Electrodomésticos"
+  },
+  {
+    "id": "835",
+    "parent": "833",
+    "role": "link",
+    "name": "Infantil"
+  },
+  {
+    "id": "839",
+    "parent": "837",
+    "role": "link",
+    "name": "Juguetes"
+  },
+  {
+    "id": "843",
+    "parent": "841",
+    "role": "link",
+    "name": "Perfumes"
+  },
+  {
+    "id": "847",
+    "parent": "845",
+    "role": "link",
+    "name": "Relojes"
+  },
+  {
+    "id": "851",
+    "parent": "849",
+    "role": "link",
+    "name": "Gafas"
+  },
+  {
+    "id": "855",
+    "parent": "853",
+    "role": "link",
+    "name": "Tenis"
+  },
+  {
+    "id": "866",
+    "parent": "864",
+    "role": "link",
+    "name": "iPhone 18"
+  },
+  {
+    "id": "870",
+    "parent": "868",
+    "role": "link",
+    "name": "iPhone 18 Pro Max"
+  },
+  {
+    "id": "874",
+    "parent": "872",
+    "role": "link",
+    "name": "iPhone 18 Pro"
+  },
+  {
+    "id": "878",
+    "parent": "876",
+    "role": "link",
+    "name": "iPhone Duo"
+  },
+  {
+    "id": "882",
+    "parent": "880",
+    "role": "link",
+    "name": "Apple Watch Ultra 3"
+  },
+  {
+    "id": "886",
+    "parent": "884",
+    "role": "link",
+    "name": "Apple Watch Serie 12"
+  },
+  {
+    "id": "890",
+    "parent": "888",
+    "role": "link",
+    "name": "Airpods 5"
+  },
+  {
+    "id": "894",
+    "parent": "892",
+    "role": "link",
+    "name": "Samsung S26"
+  },
+  {
+    "id": "898",
+    "parent": "896",
+    "role": "link",
+    "name": "Playstation 5"
+  },
+  {
+    "id": "902",
+    "parent": "900",
+    "role": "link",
+    "name": "Tenis Mujer"
+  },
+  {
+    "id": "906",
+    "parent": "904",
+    "role": "link",
+    "name": "Tenis Hombre"
+  },
+  {
+    "id": "910",
+    "parent": "908",
+    "role": "link",
+    "name": "Ropa para Mujer"
+  },
+  {
+    "id": "914",
+    "parent": "912",
+    "role": "link",
+    "name": "Ropa para Hombre"
+  },
+  {
+    "id": "925",
+    "parent": "923",
+    "role": "link",
+    "name": "Muebles y Organización"
+  },
+  {
+    "id": "929",
+    "parent": "927",
+    "role": "link",
+    "name": "Maquillaje"
+  },
+  {
+    "id": "933",
+    "parent": "931",
+    "role": "link",
+    "name": "Skincare Coreano"
+  },
+  {
+    "id": "937",
+    "parent": "935",
+    "role": "link",
+    "name": "Ropa Deportiva"
+  },
+  {
+    "id": "941",
+    "parent": "939",
+    "role": "link",
+    "name": "Jeans"
+  },
+  {
+    "id": "945",
+    "parent": "943",
+    "role": "link",
+    "name": "Freidoras de Aire"
+  },
+  {
+    "id": "949",
+    "parent": "947",
+    "role": "link",
+    "name": "Aniversario Falabella"
+  },
+  {
+    "id": "953",
+    "parent": "951",
+    "role": "link",
+    "name": "Cyber Day"
+  },
+  {
+    "id": "957",
+    "parent": "955",
+    "role": "link",
+    "name": "Hot Sale"
+  },
+  {
+    "id": "961",
+    "parent": "959",
+    "role": "link",
+    "name": "Black Friday"
+  },
+  {
+    "id": "965",
+    "parent": "963",
+    "role": "link",
+    "name": "Regalos Amor y Amistad"
+  },
+  {
+    "id": "969",
+    "parent": "967",
+    "role": "link",
+    "name": "Regalos de Navidad"
+  },
+  {
+    "id": "973",
+    "parent": "971",
+    "role": "link",
+    "name": "Ofertas"
+  },
+  {
+    "id": "984",
+    "parent": "982",
+    "role": "link",
+    "name": "Atmos"
+  },
+  {
+    "id": "988",
+    "parent": "986",
+    "role": "link",
+    "name": "Baby Fresh"
+  },
+  {
+    "id": "992",
+    "parent": "990",
+    "role": "link",
+    "name": "Calvin Klein"
+  },
+  {
+    "id": "996",
+    "parent": "994",
+    "role": "link",
+    "name": "Koaj"
+  },
+  {
+    "id": "1000",
+    "parent": "998",
+    "role": "link",
+    "name": "La Martina"
+  },
+  {
+    "id": "1004",
+    "parent": "1002",
+    "role": "link",
+    "name": "Leonisa"
+  },
+  {
+    "id": "1008",
+    "parent": "1006",
+    "role": "link",
+    "name": "Adidas"
+  },
+  {
+    "id": "1012",
+    "parent": "1010",
+    "role": "link",
+    "name": "Asics"
+  },
+  {
+    "id": "1016",
+    "parent": "1014",
+    "role": "link",
+    "name": "New Balance"
+  },
+  {
+    "id": "1020",
+    "parent": "1018",
+    "role": "link",
+    "name": "Reebok"
+  },
+  {
+    "id": "1024",
+    "parent": "1022",
+    "role": "link",
+    "name": "Apple"
+  },
+  {
+    "id": "9",
+    "parent": "1026",
+    "role": "link",
+    "name": "Bose"
+  },
+  {
+    "id": "1031",
+    "parent": "1029",
+    "role": "link",
+    "name": "Oura"
+  },
+  {
+    "id": "1052",
+    "parent": "146",
+    "role": "link",
+    "name": "Venta telefónica"
+  },
+  {
+    "id": "1054",
+    "parent": "147",
+    "role": "link",
+    "name": "Centro de ayuda"
+  },
+  {
+    "id": "1056",
+    "parent": "148",
+    "role": "link",
+    "name": "Devoluciones y cambios"
+  },
+  {
+    "id": "1058",
+    "parent": "149",
+    "role": "link",
+    "name": "Información legal"
+  },
+  {
+    "id": "1060",
+    "parent": "150",
+    "role": "link",
+    "name": "Facturas"
+  },
+  {
+    "id": "1062",
+    "parent": "151",
+    "role": "link",
+    "name": "Estado de mi pedido"
+  },
+  {
+    "id": "1064",
+    "parent": "152",
+    "role": "link",
+    "name": "Formulario de reclamos"
+  },
+  {
+    "id": "1066",
+    "parent": "153",
+    "role": "link",
+    "name": "Canal de integridad"
+  },
+  {
+    "id": "1068",
+    "parent": "154",
+    "role": "link",
+    "name": "Defensoría Vendedores y Proveedores"
+  },
+  {
+    "id": "1070",
+    "parent": "155",
+    "role": "link",
+    "name": "Cómo cuidamos tus datos"
+  },
+  {
+    "id": "1072",
+    "parent": "156",
+    "role": "link",
+    "name": "Peticiones, quejas y reclamos"
+  },
+  {
+    "id": "1074",
+    "parent": "157",
+    "role": "link",
+    "name": "https://www.sic.gov.co/"
+  },
+  {
+    "id": "1076",
+    "parent": "158",
+    "role": "link",
+    "name": "Propiedad industrial"
+  },
+  {
+    "id": "1078",
+    "parent": "159",
+    "role": "link",
+    "name": "Gift Card"
+  },
+  {
+    "id": "1089",
+    "parent": "161",
+    "role": "link",
+    "name": "Vende en falabella.com"
+  },
+  {
+    "id": "1091",
+    "parent": "162",
+    "role": "link",
+    "name": "Nuestros inversionistas"
+  },
+  {
+    "id": "1093",
+    "parent": "163",
+    "role": "link",
+    "name": "Trabaja en grupo Falabella"
+  },
+  {
+    "id": "1095",
+    "parent": "164",
+    "role": "link",
+    "name": "Venta Empresa"
+  },
+  {
+    "id": "1097",
+    "parent": "165",
+    "role": "link",
+    "name": "Proveedores"
+  },
+  {
+    "id": "1108",
+    "parent": "167",
+    "role": "link",
+    "name": "CMR Puntos"
+  },
+  {
+    "id": "1110",
+    "parent": "168",
+    "role": "link",
+    "name": "Novios Falabella"
+  },
+  {
+    "id": "1112",
+    "parent": "169",
+    "role": "link",
+    "name": "Club Bebé"
+  },
+  {
+    "id": "1114",
+    "parent": "170",
+    "role": "link",
+    "name": "Club Hogar"
+  },
+  {
+    "id": "1116",
+    "parent": "171",
+    "role": "link",
+    "name": "Fashion Club"
+  },
+  {
+    "id": "1127",
+    "parent": "173",
+    "role": "link",
+    "name": "falabella.com"
+  },
+  {
+    "id": "1129",
+    "parent": "174",
+    "role": "link",
+    "name": "Falabella"
+  },
+  {
+    "id": "1131",
+    "parent": "175",
+    "role": "link",
+    "name": "Linio"
+  },
+  {
+    "id": "1133",
+    "parent": "176",
+    "role": "link",
+    "name": "Homecenter"
+  },
+  {
+    "id": "1135",
+    "parent": "177",
+    "role": "link",
+    "name": "Banco Falabella"
+  },
+  {
+    "id": "1137",
+    "parent": "178",
+    "role": "link",
+    "name": "Seguros Falabella"
+  },
+  {
+    "id": "42",
+    "parent": "41",
+    "role": "button",
+    "name": "Mi Cuenta"
+  },
+  {
+    "id": "46",
+    "parent": "228",
+    "role": "link"
+  },
+  {
+    "id": "10",
+    "parent": "298",
+    "role": "link"
+  }
+]

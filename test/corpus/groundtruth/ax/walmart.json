@@ -1,0 +1,221 @@
+[
+  {
+    "id": "377",
+    "parent": "376",
+    "role": "link"
+  },
+  {
+    "id": "378",
+    "parent": "376",
+    "role": "banner"
+  },
+  {
+    "id": "471",
+    "parent": "470",
+    "role": "navigation",
+    "name": "Primary"
+  },
+  {
+    "id": "379",
+    "parent": "378",
+    "role": "link",
+    "name": "Skip to Main Content"
+  },
+  {
+    "id": "387",
+    "parent": "378",
+    "role": "link",
+    "name": "Walmart Homepage"
+  },
+  {
+    "id": "212",
+    "parent": "378",
+    "role": "search",
+    "name": "Walmart Site-Wide"
+  },
+  {
+    "id": "405",
+    "parent": "378",
+    "role": "navigation",
+    "name": "Account and Cart"
+  },
+  {
+    "id": "213",
+    "parent": "395",
+    "role": "combobox",
+    "name": "Search"
+  },
+  {
+    "id": "400",
+    "parent": "395",
+    "role": "button",
+    "name": "Search"
+  },
+  {
+    "id": "230",
+    "parent": "229",
+    "role": "main"
+  },
+  {
+    "id": "408",
+    "parent": "407",
+    "role": "button",
+    "name": "EN"
+  },
+  {
+    "id": "413",
+    "parent": "412",
+    "role": "button",
+    "name": "Reorder My Items"
+  },
+  {
+    "id": "434",
+    "parent": "433",
+    "role": "button",
+    "name": "Sign In Account"
+  },
+  {
+    "id": "227",
+    "parent": "464",
+    "role": "button",
+    "name": "Cart contains 0 items Total Amount $0.00"
+  },
+  {
+    "id": "477",
+    "parent": "476",
+    "role": "button",
+    "name": "Departments "
+  },
+  {
+    "id": "487",
+    "parent": "486",
+    "role": "button",
+    "name": "Services "
+  },
+  {
+    "id": "513",
+    "parent": "512",
+    "role": "navigation",
+    "name": "carousel controls"
+  },
+  {
+    "id": "516",
+    "parent": "515",
+    "role": "button",
+    "name": "Pause carousel"
+  },
+  {
+    "id": "519",
+    "parent": "518",
+    "role": "button",
+    "name": "Next carousel card"
+  },
+  {
+    "id": "523",
+    "parent": "522",
+    "role": "button",
+    "name": "Previous carousel card"
+  },
+  {
+    "id": "1054",
+    "parent": "933",
+    "role": "button",
+    "name": "Next slide for prismVisualNav list"
+  },
+  {
+    "id": "940",
+    "parent": "939",
+    "role": "link",
+    "name": "Grocery"
+  },
+  {
+    "id": "949",
+    "parent": "948",
+    "role": "link",
+    "name": "Household"
+  },
+  {
+    "id": "958",
+    "parent": "957",
+    "role": "link",
+    "name": "Fashion"
+  },
+  {
+    "id": "967",
+    "parent": "966",
+    "role": "link",
+    "name": "Beauty"
+  },
+  {
+    "id": "976",
+    "parent": "975",
+    "role": "link",
+    "name": "Home"
+  },
+  {
+    "id": "985",
+    "parent": "984",
+    "role": "link",
+    "name": "Personal Care"
+  },
+  {
+    "id": "994",
+    "parent": "993",
+    "role": "link",
+    "name": "Tech"
+  },
+  {
+    "id": "1003",
+    "parent": "1002",
+    "role": "link",
+    "name": "Toys"
+  },
+  {
+    "id": "1012",
+    "parent": "1011",
+    "role": "link",
+    "name": "Wellness"
+  },
+  {
+    "id": "1021",
+    "parent": "1020",
+    "role": "link",
+    "name": "Auto"
+  },
+  {
+    "id": "1030",
+    "parent": "1029",
+    "role": "link",
+    "name": "Baby"
+  },
+  {
+    "id": "1039",
+    "parent": "1038",
+    "role": "link",
+    "name": "Pets"
+  },
+  {
+    "id": "1048",
+    "parent": "1047",
+    "role": "link",
+    "name": "Arts \u0026 Crafts"
+  },
+  {
+    "id": "246",
+    "parent": "568",
+    "role": "link",
+    "name": "Shop now Seasonal touches for your home"
+  },
+  {
+    "id": "250",
+    "parent": "580",
+    "role": "link",
+    "name": "Shop now Your holiday hosting HQ"
+  },
+  {
+    "id": "254",
+    "parent": "592",
+    "role": "link",
+    "name": "Shop now Explore The Toy Shop"
+  }
+]

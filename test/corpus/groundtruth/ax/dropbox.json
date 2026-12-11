@@ -1,0 +1,606 @@
+[
+  {
+    "id": "114",
+    "parent": "113",
+    "role": "link",
+    "name": "Skip to main content"
+  },
+  {
+    "id": "125",
+    "parent": "47",
+    "role": "navigation"
+  },
+  {
+    "id": "68",
+    "parent": "47",
+    "role": "main"
+  },
+  {
+    "id": "118",
+    "parent": "117",
+    "role": "link",
+    "name": "Tigris joins Dropbox: fast storage built for AI apps."
+  },
+  {
+    "id": "128",
+    "parent": "127",
+    "role": "link",
+    "name": "Dropbox"
+  },
+  {
+    "id": "418",
+    "parent": "417",
+    "role": "link",
+    "name": "Get started"
+  },
+  {
+    "id": "57",
+    "parent": "409",
+    "role": "link",
+    "name": "Sign up"
+  },
+  {
+    "id": "58",
+    "parent": "413",
+    "role": "link",
+    "name": "Log in"
+  },
+  {
+    "id": "981",
+    "parent": "980",
+    "role": "link",
+    "name": "See all integrations"
+  },
+  {
+    "id": "79",
+    "parent": "1210",
+    "role": "link",
+    "name": "Learn more"
+  },
+  {
+    "id": "1218",
+    "parent": "1210",
+    "role": "link",
+    "name": "Try Dropbox free"
+  },
+  {
+    "id": "85",
+    "parent": "1288",
+    "role": "link",
+    "name": "Learn more"
+  },
+  {
+    "id": "1296",
+    "parent": "1288",
+    "role": "link",
+    "name": "Try Dropbox free"
+  },
+  {
+    "id": "91",
+    "parent": "1365",
+    "role": "link",
+    "name": "Try Dropbox free"
+  },
+  {
+    "id": "48",
+    "parent": "144",
+    "role": "button",
+    "name": "Products"
+  },
+  {
+    "id": "50",
+    "parent": "235",
+    "role": "button",
+    "name": "Solutions"
+  },
+  {
+    "id": "52",
+    "parent": "365",
+    "role": "link",
+    "name": "Business"
+  },
+  {
+    "id": "53",
+    "parent": "27",
+    "role": "link",
+    "name": "Pricing"
+  },
+  {
+    "id": "374",
+    "parent": "373",
+    "role": "button",
+    "name": "Select a language"
+  },
+  {
+    "id": "54",
+    "parent": "381",
+    "role": "link",
+    "name": "Contact sales"
+  },
+  {
+    "id": "55",
+    "parent": "385",
+    "role": "button",
+    "name": "Get app"
+  },
+  {
+    "id": "26",
+    "parent": "707",
+    "role": "link",
+    "name": "Try Dropbox free, see plans"
+  },
+  {
+    "id": "96",
+    "parent": "1438",
+    "role": "link",
+    "name": "Try Dropbox free"
+  },
+  {
+    "id": "1446",
+    "parent": "1438",
+    "role": "link",
+    "name": "Learn more"
+  },
+  {
+    "id": "1813",
+    "parent": "1812",
+    "role": "link",
+    "name": "View more resources"
+  },
+  {
+    "id": "1010",
+    "parent": "1008",
+    "role": "link",
+    "name": "ChatGPT"
+  },
+  {
+    "id": "1014",
+    "parent": "1013",
+    "role": "link",
+    "name": "Connect now"
+  },
+  {
+    "id": "1040",
+    "parent": "1039",
+    "role": "link",
+    "name": "Connect now"
+  },
+  {
+    "id": "1066",
+    "parent": "1064",
+    "role": "link",
+    "name": "Gemini"
+  },
+  {
+    "id": "1070",
+    "parent": "1069",
+    "role": "link",
+    "name": "Connect now"
+  },
+  {
+    "id": "1095",
+    "parent": "1093",
+    "role": "link",
+    "name": "SpaceXAI"
+  },
+  {
+    "id": "1099",
+    "parent": "1098",
+    "role": "link",
+    "name": "Connect now"
+  },
+  {
+    "id": "1124",
+    "parent": "1122",
+    "role": "link",
+    "name": "Muse agent"
+  },
+  {
+    "id": "1128",
+    "parent": "1127",
+    "role": "link",
+    "name": "Learn more"
+  },
+  {
+    "id": "1153",
+    "parent": "1151",
+    "role": "link",
+    "name": "Microsoft Copilot"
+  },
+  {
+    "id": "1157",
+    "parent": "1156",
+    "role": "link",
+    "name": "Learn more"
+  },
+  {
+    "id": "1182",
+    "parent": "1180",
+    "role": "link",
+    "name": "Slack"
+  },
+  {
+    "id": "1186",
+    "parent": "1185",
+    "role": "link",
+    "name": "Connect now"
+  },
+  {
+    "id": "1834",
+    "parent": "1833",
+    "role": "link",
+    "name": "Desktop app"
+  },
+  {
+    "id": "1837",
+    "parent": "1836",
+    "role": "link",
+    "name": "Mobile app"
+  },
+  {
+    "id": "1840",
+    "parent": "1839",
+    "role": "link",
+    "name": "Integrations"
+  },
+  {
+    "id": "1843",
+    "parent": "1842",
+    "role": "link",
+    "name": "Features"
+  },
+  {
+    "id": "1846",
+    "parent": "1845",
+    "role": "link",
+    "name": "Solutions"
+  },
+  {
+    "id": "1849",
+    "parent": "1848",
+    "role": "link",
+    "name": "Security"
+  },
+  {
+    "id": "1852",
+    "parent": "1851",
+    "role": "link",
+    "name": "Early access"
+  },
+  {
+    "id": "1855",
+    "parent": "1854",
+    "role": "link",
+    "name": "Templates"
+  },
+  {
+    "id": "1858",
+    "parent": "1857",
+    "role": "link",
+    "name": "Free tools"
+  },
+  {
+    "id": "1868",
+    "parent": "1867",
+    "role": "link",
+    "name": "Plus"
+  },
+  {
+    "id": "1871",
+    "parent": "1870",
+    "role": "link",
+    "name": "Business"
+  },
+  {
+    "id": "1874",
+    "parent": "1873",
+    "role": "link",
+    "name": "Enterprise"
+  },
+  {
+    "id": "1877",
+    "parent": "1876",
+    "role": "link",
+    "name": "DocSend"
+  },
+  {
+    "id": "1880",
+    "parent": "1879",
+    "role": "link",
+    "name": "Dropbox Sign"
+  },
+  {
+    "id": "1883",
+    "parent": "1882",
+    "role": "link",
+    "name": "Reclaim.ai"
+  },
+  {
+    "id": "1886",
+    "parent": "1885",
+    "role": "link",
+    "name": "Dropbox Fax"
+  },
+  {
+    "id": "1889",
+    "parent": "1888",
+    "role": "link",
+    "name": "Plans"
+  },
+  {
+    "id": "1892",
+    "parent": "1891",
+    "role": "link",
+    "name": "Release notes"
+  },
+  {
+    "id": "1902",
+    "parent": "1901",
+    "role": "link",
+    "name": "Send large files"
+  },
+  {
+    "id": "1905",
+    "parent": "1904",
+    "role": "link",
+    "name": "Send long videos"
+  },
+  {
+    "id": "1908",
+    "parent": "1907",
+    "role": "link",
+    "name": "Cloud photo storage"
+  },
+  {
+    "id": "1911",
+    "parent": "1910",
+    "role": "link",
+    "name": "Secure file transfer"
+  },
+  {
+    "id": "1914",
+    "parent": "1913",
+    "role": "link",
+    "name": "Cloud backup"
+  },
+  {
+    "id": "1917",
+    "parent": "1916",
+    "role": "link",
+    "name": "Edit PDFs"
+  },
+  {
+    "id": "1920",
+    "parent": "1919",
+    "role": "link",
+    "name": "Electronic signatures"
+  },
+  {
+    "id": "1923",
+    "parent": "1922",
+    "role": "link",
+    "name": "Convert to PDF"
+  },
+  {
+    "id": "1933",
+    "parent": "1932",
+    "role": "link",
+    "name": "Help center"
+  },
+  {
+    "id": "1936",
+    "parent": "1935",
+    "role": "link",
+    "name": "Contact us"
+  },
+  {
+    "id": "1939",
+    "parent": "1938",
+    "role": "link",
+    "name": "Privacy \u0026 terms"
+  },
+  {
+    "id": "1942",
+    "parent": "1941",
+    "role": "link",
+    "name": "Cookie policy"
+  },
+  {
+    "id": "1945",
+    "parent": "1944",
+    "role": "link",
+    "name": "Cookies \u0026 CCPA preferences"
+  },
+  {
+    "id": "1948",
+    "parent": "1947",
+    "role": "link",
+    "name": "AI principles"
+  },
+  {
+    "id": "1951",
+    "parent": "1950",
+    "role": "link",
+    "name": "Sitemap"
+  },
+  {
+    "id": "1954",
+    "parent": "1953",
+    "role": "link",
+    "name": "Learning resources"
+  },
+  {
+    "id": "1964",
+    "parent": "1963",
+    "role": "link",
+    "name": "Blog"
+  },
+  {
+    "id": "1967",
+    "parent": "1966",
+    "role": "link",
+    "name": "Events"
+  },
+  {
+    "id": "1970",
+    "parent": "1969",
+    "role": "link",
+    "name": "Customer stories"
+  },
+  {
+    "id": "1973",
+    "parent": "1972",
+    "role": "link",
+    "name": "Resources library"
+  },
+  {
+    "id": "1976",
+    "parent": "1975",
+    "role": "link",
+    "name": "Developers"
+  },
+  {
+    "id": "1979",
+    "parent": "1978",
+    "role": "link",
+    "name": "Community forums"
+  },
+  {
+    "id": "1982",
+    "parent": "1981",
+    "role": "link",
+    "name": "Referrals"
+  },
+  {
+    "id": "1985",
+    "parent": "1984",
+    "role": "link",
+    "name": "Reseller partners"
+  },
+  {
+    "id": "1988",
+    "parent": "1987",
+    "role": "link",
+    "name": "Integration partners"
+  },
+  {
+    "id": "1991",
+    "parent": "1990",
+    "role": "link",
+    "name": "Find a partner"
+  },
+  {
+    "id": "2001",
+    "parent": "2000",
+    "role": "link",
+    "name": "About us"
+  },
+  {
+    "id": "2004",
+    "parent": "2003",
+    "role": "link",
+    "name": "Jobs"
+  },
+  {
+    "id": "2007",
+    "parent": "2006",
+    "role": "link",
+    "name": "Investor relations"
+  },
+  {
+    "id": "2010",
+    "parent": "2009",
+    "role": "link",
+    "name": "Corporate responsibility"
+  },
+  {
+    "id": "2015",
+    "parent": "2014",
+    "role": "link",
+    "name": "Twitter"
+  },
+  {
+    "id": "2020",
+    "parent": "2019",
+    "role": "link",
+    "name": "Facebook"
+  },
+  {
+    "id": "2025",
+    "parent": "2024",
+    "role": "link",
+    "name": "Youtube"
+  },
+  {
+    "id": "98",
+    "parent": "1489",
+    "role": "button",
+    "name": "Watch testimonial from Customer Bryan Chandler"
+  },
+  {
+    "id": "100",
+    "parent": "1510",
+    "role": "button",
+    "name": "Watch testimonial from tech influencer Justin Tse"
+  },
+  {
+    "id": "102",
+    "parent": "1531",
+    "role": "button",
+    "name": "Watch security webinar"
+  },
+  {
+    "id": "1569",
+    "parent": "1568",
+    "role": "link",
+    "name": "Learn more"
+  },
+  {
+    "id": "1596",
+    "parent": "1595",
+    "role": "link",
+    "name": "Learn more"
+  },
+  {
+    "id": "1623",
+    "parent": "1622",
+    "role": "link",
+    "name": "Learn more"
+  },
+  {
+    "id": "1650",
+    "parent": "1649",
+    "role": "link",
+    "name": "Learn more"
+  },
+  {
+    "id": "1677",
+    "parent": "1676",
+    "role": "link",
+    "name": "Learn more"
+  },
+  {
+    "id": "1704",
+    "parent": "1703",
+    "role": "link",
+    "name": "Learn more"
+  },
+  {
+    "id": "1747",
+    "parent": "1746",
+    "role": "link",
+    "name": "Read article"
+  },
+  {
+    "id": "1775",
+    "parent": "1774",
+    "role": "link",
+    "name": "Read article"
+  },
+  {
+    "id": "1803",
+    "parent": "1802",
+    "role": "link",
+    "name": "Read article"
+  }
+]

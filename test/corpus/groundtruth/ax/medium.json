@@ -1,0 +1,121 @@
+[
+  {
+    "id": "146",
+    "parent": "145",
+    "role": "button",
+    "name": "Personal Data preferences"
+  },
+  {
+    "id": "113",
+    "parent": "112",
+    "role": "link",
+    "name": "Help"
+  },
+  {
+    "id": "116",
+    "parent": "115",
+    "role": "link",
+    "name": "Status"
+  },
+  {
+    "id": "119",
+    "parent": "118",
+    "role": "link",
+    "name": "About"
+  },
+  {
+    "id": "122",
+    "parent": "121",
+    "role": "link",
+    "name": "Careers"
+  },
+  {
+    "id": "125",
+    "parent": "124",
+    "role": "link",
+    "name": "Press"
+  },
+  {
+    "id": "128",
+    "parent": "127",
+    "role": "link",
+    "name": "Blog"
+  },
+  {
+    "id": "131",
+    "parent": "130",
+    "role": "link",
+    "name": "Store"
+  },
+  {
+    "id": "134",
+    "parent": "133",
+    "role": "link",
+    "name": "Privacy"
+  },
+  {
+    "id": "137",
+    "parent": "136",
+    "role": "link",
+    "name": "Rules"
+  },
+  {
+    "id": "140",
+    "parent": "139",
+    "role": "link",
+    "name": "Terms"
+  },
+  {
+    "id": "143",
+    "parent": "142",
+    "role": "link",
+    "name": "Text to speech"
+  },
+  {
+    "id": "38",
+    "parent": "37",
+    "role": "link"
+  },
+  {
+    "id": "47",
+    "parent": "46",
+    "role": "link",
+    "name": "Our story"
+  },
+  {
+    "id": "52",
+    "parent": "51",
+    "role": "link",
+    "name": "Membership"
+  },
+  {
+    "id": "58",
+    "parent": "56",
+    "role": "link",
+    "name": "Write"
+  },
+  {
+    "id": "64",
+    "parent": "62",
+    "role": "link",
+    "name": "Sign in"
+  },
+  {
+    "id": "68",
+    "parent": "66",
+    "role": "link",
+    "name": "Get started"
+  },
+  {
+    "id": "7",
+    "parent": "90",
+    "role": "button",
+    "name": "Start reading"
+  },
+  {
+    "id": "69",
+    "parent": "68",
+    "role": "button",
+    "name": "Get started"
+  }
+]

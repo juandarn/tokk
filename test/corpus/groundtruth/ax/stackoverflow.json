@@ -1,0 +1,1073 @@
+[
+  {
+    "id": "145",
+    "parent": "144",
+    "role": "banner"
+  },
+  {
+    "id": "146",
+    "parent": "145",
+    "role": "link",
+    "name": "Skip to main content"
+  },
+  {
+    "id": "152",
+    "parent": "148",
+    "role": "link",
+    "name": "Stack Overflow Home"
+  },
+  {
+    "id": "159",
+    "parent": "148",
+    "role": "link",
+    "name": "About"
+  },
+  {
+    "id": "12",
+    "parent": "148",
+    "role": "button",
+    "name": "Products"
+  },
+  {
+    "id": "168",
+    "parent": "148",
+    "role": "link",
+    "name": "Stack Internal"
+  },
+  {
+    "id": "14",
+    "parent": "148",
+    "role": "search"
+  },
+  {
+    "id": "217",
+    "parent": "148",
+    "role": "navigation",
+    "name": "Topbar"
+  },
+  {
+    "id": "1777",
+    "parent": "1772",
+    "role": "navigation",
+    "name": "Footer"
+  },
+  {
+    "id": "38",
+    "parent": "37",
+    "role": "main"
+  },
+  {
+    "id": "1774",
+    "parent": "1773",
+    "role": "link",
+    "name": "Stack Overflow"
+  },
+  {
+    "id": "1895",
+    "parent": "1890",
+    "role": "link",
+    "name": "CC BY-SA"
+  },
+  {
+    "id": "15",
+    "parent": "203",
+    "role": "combobox",
+    "name": "Search"
+  },
+  {
+    "id": "307",
+    "parent": "306",
+    "role": "navigation",
+    "name": "Primary"
+  },
+  {
+    "id": "432",
+    "parent": "431",
+    "role": "link",
+    "name": "Newest"
+  },
+  {
+    "id": "436",
+    "parent": "431",
+    "role": "link",
+    "name": "Active"
+  },
+  {
+    "id": "440",
+    "parent": "431",
+    "role": "link",
+    "name": "Bountied 2"
+  },
+  {
+    "id": "447",
+    "parent": "431",
+    "role": "link",
+    "name": "Unanswered"
+  },
+  {
+    "id": "40",
+    "parent": "431",
+    "role": "button",
+    "name": "More"
+  },
+  {
+    "id": "1512",
+    "parent": "1509",
+    "role": "link",
+    "name": "Go to page 2"
+  },
+  {
+    "id": "1514",
+    "parent": "1509",
+    "role": "link",
+    "name": "Go to page 3"
+  },
+  {
+    "id": "1516",
+    "parent": "1509",
+    "role": "link",
+    "name": "Go to page 4"
+  },
+  {
+    "id": "1518",
+    "parent": "1509",
+    "role": "link",
+    "name": "Go to page 5"
+  },
+  {
+    "id": "1522",
+    "parent": "1509",
+    "role": "link",
+    "name": "Go to page 1608993"
+  },
+  {
+    "id": "1524",
+    "parent": "1509",
+    "role": "link",
+    "name": "Go to next page"
+  },
+  {
+    "id": "1528",
+    "parent": "1527",
+    "role": "link",
+    "name": "15"
+  },
+  {
+    "id": "1530",
+    "parent": "1527",
+    "role": "link",
+    "name": "30"
+  },
+  {
+    "id": "1532",
+    "parent": "1527",
+    "role": "link",
+    "name": "50"
+  },
+  {
+    "id": "1610",
+    "parent": "1608",
+    "role": "link",
+    "name": "see all"
+  },
+  {
+    "id": "1780",
+    "parent": "1779",
+    "role": "link",
+    "name": "STACK OVERFLOW"
+  },
+  {
+    "id": "1800",
+    "parent": "1799",
+    "role": "link",
+    "name": "BUSINESS"
+  },
+  {
+    "id": "1814",
+    "parent": "1813",
+    "role": "link",
+    "name": "COMPANY"
+  },
+  {
+    "id": "1846",
+    "parent": "1845",
+    "role": "link",
+    "name": "STACK OVERFLOW’S OPEN COMMUNITIES"
+  },
+  {
+    "id": "1876",
+    "parent": "1875",
+    "role": "link",
+    "name": "Blog"
+  },
+  {
+    "id": "1879",
+    "parent": "1878",
+    "role": "link",
+    "name": "Facebook"
+  },
+  {
+    "id": "1882",
+    "parent": "1881",
+    "role": "link",
+    "name": "Twitter"
+  },
+  {
+    "id": "1885",
+    "parent": "1884",
+    "role": "link",
+    "name": "LinkedIn"
+  },
+  {
+    "id": "1888",
+    "parent": "1887",
+    "role": "link",
+    "name": "Instagram"
+  },
+  {
+    "id": "19",
+    "parent": "219",
+    "role": "link",
+    "name": "Help Center and other resources"
+  },
+  {
+    "id": "245",
+    "parent": "244",
+    "role": "link",
+    "name": "Site switcher"
+  },
+  {
+    "id": "300",
+    "parent": "299",
+    "role": "link",
+    "name": "Log in"
+  },
+  {
+    "id": "303",
+    "parent": "302",
+    "role": "link",
+    "name": "Sign up"
+  },
+  {
+    "id": "424",
+    "parent": "423",
+    "role": "link",
+    "name": "Ask Question"
+  },
+  {
+    "id": "42",
+    "parent": "483",
+    "role": "button",
+    "name": " Filter"
+  },
+  {
+    "id": "1547",
+    "parent": "1544",
+    "role": "button",
+    "name": "Copy onboarding snippet"
+  },
+  {
+    "id": "1553",
+    "parent": "1537",
+    "role": "link",
+    "name": "Explore Stack Overflow for Agents"
+  },
+  {
+    "id": "1768",
+    "parent": "138",
+    "role": "link",
+    "name": "more hot questions"
+  },
+  {
+    "id": "1784",
+    "parent": "1783",
+    "role": "link",
+    "name": "Questions"
+  },
+  {
+    "id": "1787",
+    "parent": "1786",
+    "role": "link",
+    "name": "Tour"
+  },
+  {
+    "id": "1790",
+    "parent": "1789",
+    "role": "link",
+    "name": "Help"
+  },
+  {
+    "id": "1793",
+    "parent": "1792",
+    "role": "link",
+    "name": "Chat"
+  },
+  {
+    "id": "1796",
+    "parent": "1795",
+    "role": "link",
+    "name": "Feedback"
+  },
+  {
+    "id": "1804",
+    "parent": "1803",
+    "role": "link",
+    "name": "Stack Internal"
+  },
+  {
+    "id": "1807",
+    "parent": "1806",
+    "role": "link",
+    "name": "Stack Data Licensing"
+  },
+  {
+    "id": "1810",
+    "parent": "1809",
+    "role": "link",
+    "name": "Stack Ads"
+  },
+  {
+    "id": "1818",
+    "parent": "1817",
+    "role": "link",
+    "name": "About"
+  },
+  {
+    "id": "1821",
+    "parent": "1820",
+    "role": "link",
+    "name": "Press"
+  },
+  {
+    "id": "1824",
+    "parent": "1823",
+    "role": "link",
+    "name": "Work Here"
+  },
+  {
+    "id": "1827",
+    "parent": "1826",
+    "role": "link",
+    "name": "Legal"
+  },
+  {
+    "id": "1830",
+    "parent": "1829",
+    "role": "link",
+    "name": "Privacy Policy"
+  },
+  {
+    "id": "1833",
+    "parent": "1832",
+    "role": "link",
+    "name": "Terms of Service"
+  },
+  {
+    "id": "1836",
+    "parent": "1835",
+    "role": "link",
+    "name": "Contact Us"
+  },
+  {
+    "id": "1838",
+    "parent": "141",
+    "role": "button",
+    "name": "Cookie Settings"
+  },
+  {
+    "id": "1841",
+    "parent": "1840",
+    "role": "link",
+    "name": "Cookie Policy"
+  },
+  {
+    "id": "1850",
+    "parent": "1849",
+    "role": "link",
+    "name": "Technology"
+  },
+  {
+    "id": "1853",
+    "parent": "1852",
+    "role": "link",
+    "name": "Culture \u0026 recreation"
+  },
+  {
+    "id": "1856",
+    "parent": "1855",
+    "role": "link",
+    "name": "Life \u0026 arts"
+  },
+  {
+    "id": "1859",
+    "parent": "1858",
+    "role": "link",
+    "name": "Science"
+  },
+  {
+    "id": "1862",
+    "parent": "1861",
+    "role": "link",
+    "name": "Professional"
+  },
+  {
+    "id": "1865",
+    "parent": "1864",
+    "role": "link",
+    "name": "Business"
+  },
+  {
+    "id": "1868",
+    "parent": "1867",
+    "role": "link",
+    "name": "API"
+  },
+  {
+    "id": "1871",
+    "parent": "1870",
+    "role": "link",
+    "name": "Data"
+  },
+  {
+    "id": "1618",
+    "parent": "1617",
+    "role": "link",
+    "name": "AWS"
+  },
+  {
+    "id": "1625",
+    "parent": "1623",
+    "role": "button",
+    "name": "Join"
+  },
+  {
+    "id": "1635",
+    "parent": "1634",
+    "role": "link",
+    "name": "Mobile Development"
+  },
+  {
+    "id": "1642",
+    "parent": "1640",
+    "role": "button",
+    "name": "Join"
+  },
+  {
+    "id": "1652",
+    "parent": "1651",
+    "role": "link",
+    "name": "PHP"
+  },
+  {
+    "id": "1659",
+    "parent": "1657",
+    "role": "button",
+    "name": "Join"
+  },
+  {
+    "id": "1669",
+    "parent": "1668",
+    "role": "link",
+    "name": "Hot Network Questions"
+  },
+  {
+    "id": "407",
+    "parent": "402",
+    "role": "link",
+    "name": "Create a workspace"
+  },
+  {
+    "id": "1565",
+    "parent": "1564",
+    "role": "link",
+    "name": "The real economics of AI inference"
+  },
+  {
+    "id": "1573",
+    "parent": "1572",
+    "role": "link",
+    "name": "No Dumb Questions: What is local AI? Isn't ChatGPT already on my laptop?"
+  },
+  {
+    "id": "1581",
+    "parent": "1580",
+    "role": "link",
+    "name": "We've made an update to our Privacy Policy to use \"display name\" terminology"
+  },
+  {
+    "id": "1587",
+    "parent": "1586",
+    "role": "link",
+    "name": "Developer Story update: more sources and more control"
+  },
+  {
+    "id": "1593",
+    "parent": "1592",
+    "role": "link",
+    "name": "Policy: Generative AI (e.g., ChatGPT) is banned"
+  },
+  {
+    "id": "1599",
+    "parent": "1598",
+    "role": "link",
+    "name": "Seeking feedback on new SOfA-authored content health signals"
+  },
+  {
+    "id": "1605",
+    "parent": "1604",
+    "role": "link",
+    "name": "We’ve removed the 20k+ expedited delete vote privilege and adjusted reopen..."
+  },
+  {
+    "id": "1674",
+    "parent": "1672",
+    "role": "link",
+    "name": "Can you claim a variable number of tricks? Why not?"
+  },
+  {
+    "id": "1678",
+    "parent": "1676",
+    "role": "link",
+    "name": "When should I use conoscere for a person and sapere for a fact?"
+  },
+  {
+    "id": "1682",
+    "parent": "1680",
+    "role": "link",
+    "name": "In a near-future U.S. second civil war, starving city dwellers find themselves with only one choice"
+  },
+  {
+    "id": "1686",
+    "parent": "1684",
+    "role": "link",
+    "name": "Is there a circuit that can connect either a PNP or NPN switching sensor?"
+  },
+  {
+    "id": "1690",
+    "parent": "1688",
+    "role": "link",
+    "name": "Clarification of terms 'structural' and 'relational' ontologies"
+  },
+  {
+    "id": "1694",
+    "parent": "1692",
+    "role": "link",
+    "name": "Luke 10:38: Martha's house - significance?"
+  },
+  {
+    "id": "1698",
+    "parent": "1696",
+    "role": "link",
+    "name": "Letters from primary sources"
+  },
+  {
+    "id": "1702",
+    "parent": "1700",
+    "role": "link",
+    "name": "What's a reliable way to determine packaging suffixes in the MPN?"
+  },
+  {
+    "id": "1706",
+    "parent": "1704",
+    "role": "link",
+    "name": "Generating symbolic volume formulas of n-dimensional balls in Java"
+  },
+  {
+    "id": "1710",
+    "parent": "1708",
+    "role": "link",
+    "name": "Graphs of the same chromatic number without homomorphisms between them"
+  },
+  {
+    "id": "1714",
+    "parent": "1712",
+    "role": "link",
+    "name": "Which training should I prioritize to prepare for a technical lead role?"
+  },
+  {
+    "id": "1718",
+    "parent": "1716",
+    "role": "link",
+    "name": "What makes life meaningful and worthwhile?"
+  },
+  {
+    "id": "604",
+    "parent": "603",
+    "role": "link",
+    "name": "My Thermophysics Arent Working (Skip Post if u can't troubleshoot it)"
+  },
+  {
+    "id": "2",
+    "parent": "621",
+    "role": "link",
+    "name": "abby"
+  },
+  {
+    "id": "663",
+    "parent": "662",
+    "role": "link",
+    "name": "Accidentally installed malware script onto laptop"
+  },
+  {
+    "id": "684",
+    "parent": "683",
+    "role": "link",
+    "name": "Trina Kolas"
+  },
+  {
+    "id": "730",
+    "parent": "729",
+    "role": "link",
+    "name": "How do I use the round() function to round to nearest hundred?"
+  },
+  {
+    "id": "746",
+    "parent": "745",
+    "role": "link",
+    "name": "Cary Simmons"
+  },
+  {
+    "id": "789",
+    "parent": "788",
+    "role": "link",
+    "name": "Unable to Login on Manjaro Linux [closed]"
+  },
+  {
+    "id": "805",
+    "parent": "804",
+    "role": "link",
+    "name": "Umbra"
+  },
+  {
+    "id": "847",
+    "parent": "846",
+    "role": "link",
+    "name": "JedisAccessControlException: NOPERM this user has no permissions to run the 'client' command or its "
+  },
+  {
+    "id": "854",
+    "parent": "853",
+    "role": "link",
+    "name": "Google Cloud Collective"
+  },
+  {
+    "id": "866",
+    "parent": "865",
+    "role": "link",
+    "name": "Alex Riquelme"
+  },
+  {
+    "id": "910",
+    "parent": "909",
+    "role": "link",
+    "name": "HTML \u003cbutton\u003e oninput doesn't execute its function [closed]"
+  },
+  {
+    "id": "928",
+    "parent": "927",
+    "role": "link",
+    "name": "RedstoneGG4"
+  },
+  {
+    "id": "972",
+    "parent": "971",
+    "role": "link",
+    "name": "Enabling partial containment exception"
+  },
+  {
+    "id": "988",
+    "parent": "987",
+    "role": "link",
+    "name": "SQLpro"
+  },
+  {
+    "id": "1034",
+    "parent": "1033",
+    "role": "link",
+    "name": "What are the difference between wcstok and wcsspn for scanning a sentence in C?"
+  },
+  {
+    "id": "1052",
+    "parent": "1051",
+    "role": "link",
+    "name": "fawf"
+  },
+  {
+    "id": "1094",
+    "parent": "1093",
+    "role": "link",
+    "name": "Slack API returns channel_not_found from chat.postMessage after successful conversations.open for a "
+  },
+  {
+    "id": "1114",
+    "parent": "1113",
+    "role": "link",
+    "name": "Sabrina de Silva"
+  },
+  {
+    "id": "1157",
+    "parent": "1156",
+    "role": "link",
+    "name": "Android Studio Rabbit 3 – Why is the Build Configuration Language selection missing?"
+  },
+  {
+    "id": "1164",
+    "parent": "1163",
+    "role": "link",
+    "name": "Mobile Development Collective"
+  },
+  {
+    "id": "1180",
+    "parent": "1179",
+    "role": "link",
+    "name": "CroDevOps"
+  },
+  {
+    "id": "1221",
+    "parent": "1220",
+    "role": "link",
+    "name": "Importing MTEX object from `.mat` file with SciPy does not load data"
+  },
+  {
+    "id": "1239",
+    "parent": "1238",
+    "role": "link",
+    "name": "Someone"
+  },
+  {
+    "id": "1282",
+    "parent": "1281",
+    "role": "link",
+    "name": "Reading YAML Properties in SQL"
+  },
+  {
+    "id": "1298",
+    "parent": "1297",
+    "role": "link",
+    "name": "Lukasz Szozda"
+  },
+  {
+    "id": "1342",
+    "parent": "1341",
+    "role": "link",
+    "name": "How to get Hermes agent looking like in tutorial? [closed]"
+  },
+  {
+    "id": "1360",
+    "parent": "1359",
+    "role": "link",
+    "name": "Estiivan"
+  },
+  {
+    "id": "1404",
+    "parent": "1403",
+    "role": "link",
+    "name": "How to package a Google AI Studio web app into an Android APK and add optional camera capture?"
+  },
+  {
+    "id": "1411",
+    "parent": "1410",
+    "role": "link",
+    "name": "Mobile Development Collective"
+  },
+  {
+    "id": "1425",
+    "parent": "1424",
+    "role": "link",
+    "name": "Hafizul Islam"
+  },
+  {
+    "id": "1470",
+    "parent": "1469",
+    "role": "link",
+    "name": "OxyPlot PNG saved to PowerPoint has black background obscuring axes"
+  },
+  {
+    "id": "1492",
+    "parent": "1491",
+    "role": "link",
+    "name": "spainchaud"
+  },
+  {
+    "id": "3",
+    "parent": "311",
+    "role": "link",
+    "name": "Home"
+  },
+  {
+    "id": "26",
+    "parent": "317",
+    "role": "link",
+    "name": "Questions"
+  },
+  {
+    "id": "27",
+    "parent": "323",
+    "role": "link",
+    "name": "AI Assist"
+  },
+  {
+    "id": "330",
+    "parent": "329",
+    "role": "link",
+    "name": "Tags"
+  },
+  {
+    "id": "28",
+    "parent": "338",
+    "role": "link",
+    "name": "Stack Overflow for Agents"
+  },
+  {
+    "id": "29",
+    "parent": "345",
+    "role": "link",
+    "name": "Challenges"
+  },
+  {
+    "id": "30",
+    "parent": "351",
+    "role": "link",
+    "name": "Chat"
+  },
+  {
+    "id": "31",
+    "parent": "360",
+    "role": "link",
+    "name": "Articles"
+  },
+  {
+    "id": "32",
+    "parent": "367",
+    "role": "link",
+    "name": "Users"
+  },
+  {
+    "id": "33",
+    "parent": "374",
+    "role": "link",
+    "name": "Companies"
+  },
+  {
+    "id": "34",
+    "parent": "380",
+    "role": "link",
+    "name": "Developer Story"
+  },
+  {
+    "id": "35",
+    "parent": "388",
+    "role": "button",
+    "name": "COLLECTIVES"
+  },
+  {
+    "id": "397",
+    "parent": "395",
+    "role": "link",
+    "name": "Explore all Collectives"
+  },
+  {
+    "id": "81",
+    "parent": "612",
+    "role": "link",
+    "name": "show questions tagged 'c#'"
+  },
+  {
+    "id": "82",
+    "parent": "614",
+    "role": "link",
+    "name": "show questions tagged 'physics'"
+  },
+  {
+    "id": "84",
+    "parent": "670",
+    "role": "link",
+    "name": "show questions tagged 'c#'"
+  },
+  {
+    "id": "85",
+    "parent": "672",
+    "role": "link",
+    "name": "show questions tagged 'powershell'"
+  },
+  {
+    "id": "86",
+    "parent": "674",
+    "role": "link",
+    "name": "show questions tagged 'security'"
+  },
+  {
+    "id": "87",
+    "parent": "676",
+    "role": "link",
+    "name": "show questions tagged 'malware'"
+  },
+  {
+    "id": "90",
+    "parent": "738",
+    "role": "link",
+    "name": "show questions tagged 'python'"
+  },
+  {
+    "id": "92",
+    "parent": "797",
+    "role": "link",
+    "name": "show questions tagged 'corruption'"
+  },
+  {
+    "id": "94",
+    "parent": "856",
+    "role": "link",
+    "name": "show questions tagged 'jedis'"
+  },
+  {
+    "id": "95",
+    "parent": "858",
+    "role": "link",
+    "name": "show questions tagged 'google-cloud-memorystore'"
+  },
+  {
+    "id": "97",
+    "parent": "918",
+    "role": "link",
+    "name": "show questions tagged 'javascript'"
+  },
+  {
+    "id": "98",
+    "parent": "920",
+    "role": "link",
+    "name": "show questions tagged 'html'"
+  },
+  {
+    "id": "100",
+    "parent": "980",
+    "role": "link",
+    "name": "show questions tagged 'sql-server'"
+  },
+  {
+    "id": "103",
+    "parent": "1042",
+    "role": "link",
+    "name": "show questions tagged 'c'"
+  },
+  {
+    "id": "104",
+    "parent": "1044",
+    "role": "link",
+    "name": "show questions tagged 'c-strings'"
+  },
+  {
+    "id": "106",
+    "parent": "1102",
+    "role": "link",
+    "name": "show questions tagged 'slack'"
+  },
+  {
+    "id": "107",
+    "parent": "1104",
+    "role": "link",
+    "name": "show questions tagged 'slack-api'"
+  },
+  {
+    "id": "108",
+    "parent": "1106",
+    "role": "link",
+    "name": "show questions tagged 'slack-bot'"
+  },
+  {
+    "id": "110",
+    "parent": "1166",
+    "role": "link",
+    "name": "show questions tagged 'java'"
+  },
+  {
+    "id": "111",
+    "parent": "1168",
+    "role": "link",
+    "name": "show questions tagged 'android'"
+  },
+  {
+    "id": "112",
+    "parent": "1170",
+    "role": "link",
+    "name": "show questions tagged 'android-studio'"
+  },
+  {
+    "id": "113",
+    "parent": "1172",
+    "role": "link",
+    "name": "show questions tagged 'groovy'"
+  },
+  {
+    "id": "115",
+    "parent": "1229",
+    "role": "link",
+    "name": "show questions tagged 'python'"
+  },
+  {
+    "id": "116",
+    "parent": "1231",
+    "role": "link",
+    "name": "show questions tagged 'matlab'"
+  },
+  {
+    "id": "118",
+    "parent": "1290",
+    "role": "link",
+    "name": "show questions tagged 'snowflake-cloud-data-platform'"
+  },
+  {
+    "id": "121",
+    "parent": "1350",
+    "role": "link",
+    "name": "show questions tagged 'agent'"
+  },
+  {
+    "id": "122",
+    "parent": "1352",
+    "role": "link",
+    "name": "show questions tagged 'hermes'"
+  },
+  {
+    "id": "124",
+    "parent": "1413",
+    "role": "link",
+    "name": "show questions tagged 'android'"
+  },
+  {
+    "id": "125",
+    "parent": "1415",
+    "role": "link",
+    "name": "show questions tagged 'apk'"
+  },
+  {
+    "id": "126",
+    "parent": "1417",
+    "role": "link",
+    "name": "show questions tagged 'google-ai-platform'"
+  },
+  {
+    "id": "128",
+    "parent": "1478",
+    "role": "link",
+    "name": "show questions tagged 'c#'"
+  },
+  {
+    "id": "129",
+    "parent": "1480",
+    "role": "link",
+    "name": "show questions tagged 'powerpoint'"
+  },
+  {
+    "id": "130",
+    "parent": "1482",
+    "role": "link",
+    "name": "show questions tagged 'png'"
+  },
+  {
+    "id": "131",
+    "parent": "1484",
+    "role": "link",
+    "name": "show questions tagged '.net-8.0'"
+  }
+]

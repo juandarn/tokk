@@ -1,0 +1,1187 @@
+[
+  {
+    "id": "530",
+    "parent": "701",
+    "role": "banner"
+  },
+  {
+    "id": "967",
+    "parent": "699",
+    "role": "link",
+    "name": "Últimos dias para financiar o seu carro comboas taxas!Corre aqui!"
+  },
+  {
+    "id": "975",
+    "parent": "699",
+    "role": "navigation",
+    "name": "Categorias"
+  },
+  {
+    "id": "544",
+    "parent": "699",
+    "role": "main"
+  },
+  {
+    "id": "702",
+    "parent": "530",
+    "role": "navigation",
+    "name": "Menu principal"
+  },
+  {
+    "id": "4145",
+    "parent": "4144",
+    "role": "navigation",
+    "name": "Links comuns"
+  },
+  {
+    "id": "4172",
+    "parent": "4168",
+    "role": "navigation"
+  },
+  {
+    "id": "520",
+    "parent": "4223",
+    "role": "dialog",
+    "name": "Controle sua privacidade"
+  },
+  {
+    "id": "543",
+    "parent": "1033",
+    "role": "button",
+    "name": "Próximo item"
+  },
+  {
+    "id": "4147",
+    "parent": "4146",
+    "role": "link",
+    "name": "Ajuda"
+  },
+  {
+    "id": "4149",
+    "parent": "4146",
+    "role": "link",
+    "name": "Dicas de segurança"
+  },
+  {
+    "id": "4151",
+    "parent": "4146",
+    "role": "link",
+    "name": "Termos de uso"
+  },
+  {
+    "id": "4153",
+    "parent": "4146",
+    "role": "link",
+    "name": "Política de privacidade"
+  },
+  {
+    "id": "4155",
+    "parent": "4146",
+    "role": "link",
+    "name": "Propriedade intelectual"
+  },
+  {
+    "id": "4157",
+    "parent": "4146",
+    "role": "link",
+    "name": "Mapa do site"
+  },
+  {
+    "id": "4159",
+    "parent": "4146",
+    "role": "link",
+    "name": "Trabalhe conosco"
+  },
+  {
+    "id": "4161",
+    "parent": "4146",
+    "role": "link",
+    "name": "Grupo OLX"
+  },
+  {
+    "id": "4163",
+    "parent": "4146",
+    "role": "link",
+    "name": "ZAP imóveis"
+  },
+  {
+    "id": "4165",
+    "parent": "4146",
+    "role": "link",
+    "name": "Viva Real"
+  },
+  {
+    "id": "4173",
+    "parent": "4172",
+    "role": "link",
+    "name": "Ferramenta de Libras"
+  },
+  {
+    "id": "4182",
+    "parent": "4172",
+    "role": "link",
+    "name": "Facebook"
+  },
+  {
+    "id": "4188",
+    "parent": "4172",
+    "role": "link",
+    "name": "Youtube"
+  },
+  {
+    "id": "4194",
+    "parent": "4172",
+    "role": "link",
+    "name": "TikTok"
+  },
+  {
+    "id": "4200",
+    "parent": "4172",
+    "role": "link",
+    "name": "Instagram"
+  },
+  {
+    "id": "4206",
+    "parent": "4172",
+    "role": "link",
+    "name": "Twitter"
+  },
+  {
+    "id": "4215",
+    "parent": "4172",
+    "role": "link",
+    "name": "LinkedIn"
+  },
+  {
+    "id": "4241",
+    "parent": "4240",
+    "role": "link",
+    "name": "AdOpt"
+  },
+  {
+    "id": "4247",
+    "parent": "4243",
+    "role": "link",
+    "name": "Política de Privacidade"
+  },
+  {
+    "id": "4252",
+    "parent": "4243",
+    "role": "link",
+    "name": "Política de Cookies"
+  },
+  {
+    "id": "4257",
+    "parent": "4243",
+    "role": "link",
+    "name": "Termos de uso"
+  },
+  {
+    "id": "693",
+    "parent": "4263",
+    "role": "button",
+    "name": "Customizar"
+  },
+  {
+    "id": "695",
+    "parent": "4263",
+    "role": "button",
+    "name": "Aceitar"
+  },
+  {
+    "id": "712",
+    "parent": "704",
+    "role": "link",
+    "name": "Página inicial"
+  },
+  {
+    "id": "545",
+    "parent": "1073",
+    "role": "button",
+    "name": "Banner anterior"
+  },
+  {
+    "id": "546",
+    "parent": "1073",
+    "role": "button",
+    "name": "Próximo banner"
+  },
+  {
+    "id": "569",
+    "parent": "550",
+    "role": "button",
+    "name": "Ir para o próximo slide"
+  },
+  {
+    "id": "589",
+    "parent": "570",
+    "role": "button",
+    "name": "Ir para o próximo slide"
+  },
+  {
+    "id": "608",
+    "parent": "590",
+    "role": "button",
+    "name": "Ir para o próximo slide"
+  },
+  {
+    "id": "628",
+    "parent": "609",
+    "role": "button",
+    "name": "Ir para o próximo slide"
+  },
+  {
+    "id": "637",
+    "parent": "3393",
+    "role": "button",
+    "name": "Próximo item"
+  },
+  {
+    "id": "639",
+    "parent": "3467",
+    "role": "button",
+    "name": "Próximo item"
+  },
+  {
+    "id": "641",
+    "parent": "3548",
+    "role": "button",
+    "name": "Próximo item"
+  },
+  {
+    "id": "643",
+    "parent": "3628",
+    "role": "button",
+    "name": "Próximo item"
+  },
+  {
+    "id": "665",
+    "parent": "3773",
+    "role": "button",
+    "name": "Próximo item"
+  },
+  {
+    "id": "667",
+    "parent": "3877",
+    "role": "tab",
+    "name": "Categorias Principais"
+  },
+  {
+    "id": "668",
+    "parent": "3877",
+    "role": "tab",
+    "name": "Pesquisas Populares"
+  },
+  {
+    "id": "669",
+    "parent": "3877",
+    "role": "tab",
+    "name": "Links úteis"
+  },
+  {
+    "id": "706",
+    "parent": "705",
+    "role": "link",
+    "name": "Ir para o menu principal"
+  },
+  {
+    "id": "708",
+    "parent": "705",
+    "role": "link",
+    "name": "Ir para o conteúdo da página"
+  },
+  {
+    "id": "710",
+    "parent": "705",
+    "role": "link",
+    "name": "Ir para o rodapé"
+  },
+  {
+    "id": "839",
+    "parent": "489",
+    "role": "link",
+    "name": "Plano Profissional"
+  },
+  {
+    "id": "842",
+    "parent": "493",
+    "role": "link",
+    "name": "Meus Anúncios"
+  },
+  {
+    "id": "845",
+    "parent": "497",
+    "role": "link",
+    "name": "Chat"
+  },
+  {
+    "id": "851",
+    "parent": "499",
+    "role": "link",
+    "name": "Notificações"
+  },
+  {
+    "id": "860",
+    "parent": "859",
+    "role": "link",
+    "name": "Entrar"
+  },
+  {
+    "id": "905",
+    "parent": "419",
+    "role": "button",
+    "name": "Anunciar grátis"
+  },
+  {
+    "id": "976",
+    "parent": "7",
+    "role": "button",
+    "name": "Categorias"
+  },
+  {
+    "id": "980",
+    "parent": "9",
+    "role": "link",
+    "name": "Favoritos"
+  },
+  {
+    "id": "982",
+    "parent": "11",
+    "role": "link",
+    "name": "Cupons"
+  },
+  {
+    "id": "984",
+    "parent": "13",
+    "role": "link",
+    "name": "Tudo"
+  },
+  {
+    "id": "986",
+    "parent": "15",
+    "role": "link",
+    "name": "Imóveis"
+  },
+  {
+    "id": "988",
+    "parent": "17",
+    "role": "link",
+    "name": "Autos"
+  },
+  {
+    "id": "990",
+    "parent": "19",
+    "role": "link",
+    "name": "Autopeças"
+  },
+  {
+    "id": "992",
+    "parent": "21",
+    "role": "link",
+    "name": "Celulares"
+  },
+  {
+    "id": "994",
+    "parent": "23",
+    "role": "link",
+    "name": "Decoração"
+  },
+  {
+    "id": "437",
+    "parent": "547",
+    "role": "button",
+    "name": "Go to slide 1"
+  },
+  {
+    "id": "438",
+    "parent": "547",
+    "role": "button",
+    "name": "Go to slide 2"
+  },
+  {
+    "id": "465",
+    "parent": "547",
+    "role": "button",
+    "name": "Go to slide 3"
+  },
+  {
+    "id": "466",
+    "parent": "547",
+    "role": "button",
+    "name": "Go to slide 4"
+  },
+  {
+    "id": "467",
+    "parent": "547",
+    "role": "button",
+    "name": "Go to slide 5"
+  },
+  {
+    "id": "3696",
+    "parent": "3695",
+    "role": "link",
+    "name": "Chevrolet Onix"
+  },
+  {
+    "id": "3699",
+    "parent": "3698",
+    "role": "link",
+    "name": "Peugeot 208"
+  },
+  {
+    "id": "3702",
+    "parent": "3701",
+    "role": "link",
+    "name": "Volkswagen T-cross"
+  },
+  {
+    "id": "3705",
+    "parent": "3704",
+    "role": "link",
+    "name": "Jeep Commander"
+  },
+  {
+    "id": "3708",
+    "parent": "3707",
+    "role": "link",
+    "name": "Land Rover Range Rover"
+  },
+  {
+    "id": "3711",
+    "parent": "3710",
+    "role": "link",
+    "name": "Chevrolet Prisma"
+  },
+  {
+    "id": "3714",
+    "parent": "3713",
+    "role": "link",
+    "name": "Toyota Corolla"
+  },
+  {
+    "id": "3717",
+    "parent": "3716",
+    "role": "link",
+    "name": "Nissan Kicks"
+  },
+  {
+    "id": "3720",
+    "parent": "3719",
+    "role": "link",
+    "name": "Fiat Mobi"
+  },
+  {
+    "id": "3723",
+    "parent": "3722",
+    "role": "link",
+    "name": "Chevrolet Cruze"
+  },
+  {
+    "id": "3726",
+    "parent": "3725",
+    "role": "link",
+    "name": "Iphone"
+  },
+  {
+    "id": "3729",
+    "parent": "3728",
+    "role": "link",
+    "name": "Celular Samsung"
+  },
+  {
+    "id": "3732",
+    "parent": "3731",
+    "role": "link",
+    "name": "Airfryer"
+  },
+  {
+    "id": "3735",
+    "parent": "3734",
+    "role": "link",
+    "name": "Playstation 5"
+  },
+  {
+    "id": "3738",
+    "parent": "3737",
+    "role": "link",
+    "name": "Caixa de som"
+  },
+  {
+    "id": "3741",
+    "parent": "3740",
+    "role": "link",
+    "name": "Notebook"
+  },
+  {
+    "id": "3744",
+    "parent": "3743",
+    "role": "link",
+    "name": "Fogão e forno micro-ondas"
+  },
+  {
+    "id": "3747",
+    "parent": "3746",
+    "role": "link",
+    "name": "Fone de ouvido bluetooth"
+  },
+  {
+    "id": "3750",
+    "parent": "3749",
+    "role": "link",
+    "name": "Xbox Series S"
+  },
+  {
+    "id": "3753",
+    "parent": "3752",
+    "role": "link",
+    "name": "Bicicleta"
+  },
+  {
+    "id": "3756",
+    "parent": "3755",
+    "role": "link",
+    "name": "Comprar apartamento"
+  },
+  {
+    "id": "3759",
+    "parent": "3758",
+    "role": "link",
+    "name": "Alugar apartamento"
+  },
+  {
+    "id": "3762",
+    "parent": "3761",
+    "role": "link",
+    "name": "Comprar casa"
+  },
+  {
+    "id": "3765",
+    "parent": "3764",
+    "role": "link",
+    "name": "Alugar casa"
+  },
+  {
+    "id": "3768",
+    "parent": "3767",
+    "role": "link",
+    "name": "Comprar terreno"
+  },
+  {
+    "id": "826",
+    "parent": "503",
+    "role": "button",
+    "name": "Buscar"
+  },
+  {
+    "id": "1045",
+    "parent": "1044",
+    "role": "link",
+    "name": "Anuncie grátis até vender"
+  },
+  {
+    "id": "3398",
+    "parent": "235",
+    "role": "link",
+    "name": "APPLE Iphone"
+  },
+  {
+    "id": "3405",
+    "parent": "237",
+    "role": "link",
+    "name": "XBOX Series S"
+  },
+  {
+    "id": "3412",
+    "parent": "239",
+    "role": "link",
+    "name": "NINTENDO Switch"
+  },
+  {
+    "id": "3419",
+    "parent": "241",
+    "role": "link",
+    "name": "INFORMÁTICA Notebook"
+  },
+  {
+    "id": "3426",
+    "parent": "243",
+    "role": "link",
+    "name": "CELULAR Xiaomi"
+  },
+  {
+    "id": "3433",
+    "parent": "245",
+    "role": "link",
+    "name": "SONY PlayStation 5"
+  },
+  {
+    "id": "3472",
+    "parent": "255",
+    "role": "link",
+    "name": "CASA para alugar"
+  },
+  {
+    "id": "3479",
+    "parent": "257",
+    "role": "link",
+    "name": "APARTAMENTO para alugar"
+  },
+  {
+    "id": "3486",
+    "parent": "259",
+    "role": "link",
+    "name": "KITNET para alugar"
+  },
+  {
+    "id": "3493",
+    "parent": "261",
+    "role": "link",
+    "name": "APARTAMENTO na planta"
+  },
+  {
+    "id": "3500",
+    "parent": "263",
+    "role": "link",
+    "name": "CASA à venda"
+  },
+  {
+    "id": "3507",
+    "parent": "265",
+    "role": "link",
+    "name": "IMÓVEIS à venda"
+  },
+  {
+    "id": "3553",
+    "parent": "277",
+    "role": "link",
+    "name": "HONDA Civic"
+  },
+  {
+    "id": "3560",
+    "parent": "279",
+    "role": "link",
+    "name": "HYUNDAI HB20"
+  },
+  {
+    "id": "3567",
+    "parent": "281",
+    "role": "link",
+    "name": "CHEVROLET Onix"
+  },
+  {
+    "id": "3574",
+    "parent": "283",
+    "role": "link",
+    "name": "VOLKSWAGEN Gol"
+  },
+  {
+    "id": "3581",
+    "parent": "285",
+    "role": "link",
+    "name": "YAMAHA MT-03"
+  },
+  {
+    "id": "3588",
+    "parent": "287",
+    "role": "link",
+    "name": "VOLKSWAGEN Polo"
+  },
+  {
+    "id": "3778",
+    "parent": "319",
+    "role": "link",
+    "name": "Imóveis"
+  },
+  {
+    "id": "3782",
+    "parent": "321",
+    "role": "link",
+    "name": "Autos"
+  },
+  {
+    "id": "3786",
+    "parent": "323",
+    "role": "link",
+    "name": "Autopeças"
+  },
+  {
+    "id": "3790",
+    "parent": "325",
+    "role": "link",
+    "name": "Celulares e Telefonia"
+  },
+  {
+    "id": "3794",
+    "parent": "327",
+    "role": "link",
+    "name": "Casa, Decoração e Utensílios"
+  },
+  {
+    "id": "3798",
+    "parent": "329",
+    "role": "link",
+    "name": "Esportes e Fitness"
+  },
+  {
+    "id": "3802",
+    "parent": "331",
+    "role": "link",
+    "name": "Serviços"
+  },
+  {
+    "id": "3806",
+    "parent": "333",
+    "role": "link",
+    "name": "Moda e beleza"
+  },
+  {
+    "id": "3810",
+    "parent": "335",
+    "role": "link",
+    "name": "Artigos infantis"
+  },
+  {
+    "id": "3814",
+    "parent": "337",
+    "role": "link",
+    "name": "Animais de estimação"
+  },
+  {
+    "id": "3818",
+    "parent": "339",
+    "role": "link",
+    "name": "Música e hobbies"
+  },
+  {
+    "id": "3822",
+    "parent": "341",
+    "role": "link",
+    "name": "Agro e indústria"
+  },
+  {
+    "id": "3889",
+    "parent": "3888",
+    "role": "link",
+    "name": "Celulares e Telefonia"
+  },
+  {
+    "id": "3892",
+    "parent": "3891",
+    "role": "link",
+    "name": "Carros Usados e Seminovos"
+  },
+  {
+    "id": "3895",
+    "parent": "3894",
+    "role": "link",
+    "name": "Motos"
+  },
+  {
+    "id": "3898",
+    "parent": "3897",
+    "role": "link",
+    "name": "Computadores e Acessórios"
+  },
+  {
+    "id": "3901",
+    "parent": "3900",
+    "role": "link",
+    "name": "Casas"
+  },
+  {
+    "id": "3905",
+    "parent": "3904",
+    "role": "link",
+    "name": "Móveis"
+  },
+  {
+    "id": "3908",
+    "parent": "3907",
+    "role": "link",
+    "name": "Eletromésticos"
+  },
+  {
+    "id": "3911",
+    "parent": "3910",
+    "role": "link",
+    "name": "Videogames"
+  },
+  {
+    "id": "3914",
+    "parent": "3913",
+    "role": "link",
+    "name": "Áudio, TV, Vídeo e Fotografia"
+  },
+  {
+    "id": "3917",
+    "parent": "3916",
+    "role": "link",
+    "name": "Cachorros e Acessórios"
+  },
+  {
+    "id": "3921",
+    "parent": "3920",
+    "role": "link",
+    "name": "Apartamentos"
+  },
+  {
+    "id": "3924",
+    "parent": "3923",
+    "role": "link",
+    "name": "Peças Auto"
+  },
+  {
+    "id": "3927",
+    "parent": "3926",
+    "role": "link",
+    "name": "Vagas de Emprego"
+  },
+  {
+    "id": "3930",
+    "parent": "3929",
+    "role": "link",
+    "name": "Serviços"
+  },
+  {
+    "id": "3933",
+    "parent": "3932",
+    "role": "link",
+    "name": "Materiais de construção e jardim"
+  },
+  {
+    "id": "3937",
+    "parent": "3936",
+    "role": "link",
+    "name": "Artigos infantis"
+  },
+  {
+    "id": "3940",
+    "parent": "3939",
+    "role": "link",
+    "name": "Terrenos e sítios"
+  },
+  {
+    "id": "3943",
+    "parent": "3942",
+    "role": "link",
+    "name": "Roupas e calçados"
+  },
+  {
+    "id": "3946",
+    "parent": "3945",
+    "role": "link",
+    "name": "Esportes e ginástica"
+  },
+  {
+    "id": "3949",
+    "parent": "3948",
+    "role": "link",
+    "name": "Beleza e cuidados pessoais"
+  },
+  {
+    "id": "3953",
+    "parent": "3952",
+    "role": "link",
+    "name": "Bijouterias, relógios e acessórios"
+  },
+  {
+    "id": "3956",
+    "parent": "3955",
+    "role": "link",
+    "name": "Utilidades domésticas"
+  },
+  {
+    "id": "3959",
+    "parent": "3958",
+    "role": "link",
+    "name": "Instrumentos musicais"
+  },
+  {
+    "id": "3962",
+    "parent": "3961",
+    "role": "link",
+    "name": "Peças de moto"
+  },
+  {
+    "id": "3965",
+    "parent": "3964",
+    "role": "link",
+    "name": "Objetos de decoração"
+  },
+  {
+    "id": "1094",
+    "parent": "1093",
+    "role": "link",
+    "name": "Cafeteira Nespresso EXPERT C80"
+  },
+  {
+    "id": "1123",
+    "parent": "1122",
+    "role": "link",
+    "name": "Lavadora de Alta Pressão Bivolt Portátil Profissional Sem Fio Recarregável Original"
+  },
+  {
+    "id": "1152",
+    "parent": "1151",
+    "role": "link",
+    "name": "Prensa sublimação LiVE para canecas"
+  },
+  {
+    "id": "1183",
+    "parent": "1182",
+    "role": "link",
+    "name": "Cafeteira Nespresso EXPERT C80"
+  },
+  {
+    "id": "1209",
+    "parent": "1208",
+    "role": "link",
+    "name": "Liquidificador Super Chef Oster Vermelho 1,25L"
+  },
+  {
+    "id": "1680",
+    "parent": "1679",
+    "role": "link",
+    "name": "Sapato Scarpin Verniz Social - Tam 35"
+  },
+  {
+    "id": "1711",
+    "parent": "1710",
+    "role": "link",
+    "name": "TENIS RAMARIM BRANCO"
+  },
+  {
+    "id": "1740",
+    "parent": "1739",
+    "role": "link",
+    "name": "Tênis NB 9060 Bege disponível 34 ao 39."
+  },
+  {
+    "id": "1771",
+    "parent": "1770",
+    "role": "link",
+    "name": "Tênis NB 9060 Cloud Disponível do 34 ao 39."
+  },
+  {
+    "id": "1802",
+    "parent": "1801",
+    "role": "link",
+    "name": "Tênis NB 9060 Campagne disponível 34 ao 39."
+  },
+  {
+    "id": "2288",
+    "parent": "2287",
+    "role": "link",
+    "name": "Samsung A14 5G 128GB / 4GB RAM - Prata"
+  },
+  {
+    "id": "2317",
+    "parent": "2316",
+    "role": "link",
+    "name": "VENDO 17 PRO MAX"
+  },
+  {
+    "id": "436",
+    "parent": "2342",
+    "role": "link",
+    "name": "IPHONE 17 256GB LACRADO COM NF"
+  },
+  {
+    "id": "2368",
+    "parent": "2367",
+    "role": "link",
+    "name": "iPhone 12 64GB - Preto - Usado"
+  },
+  {
+    "id": "2394",
+    "parent": "2393",
+    "role": "link",
+    "name": "iPhone 13 128G Rose Perfeito Estado"
+  },
+  {
+    "id": "2809",
+    "parent": "2808",
+    "role": "link",
+    "name": "Lava e Seca 11kg TCL"
+  },
+  {
+    "id": "2835",
+    "parent": "2834",
+    "role": "link",
+    "name": "Máquina de lavar"
+  },
+  {
+    "id": "2861",
+    "parent": "2860",
+    "role": "link",
+    "name": "Máquina de lavar Electrolux 14,5 kg 220v"
+  },
+  {
+    "id": "2887",
+    "parent": "2886",
+    "role": "link",
+    "name": "Máquina de lavar Electrolux 14,5 kg 220v"
+  },
+  {
+    "id": "2913",
+    "parent": "2912",
+    "role": "link",
+    "name": "Venda Máquina de Lavar 11k Consul Branca"
+  },
+  {
+    "id": "644",
+    "parent": "3633",
+    "role": "link",
+    "name": "Compre e venda online na OLX"
+  },
+  {
+    "id": "646",
+    "parent": "3639",
+    "role": "link",
+    "name": "Celular no precinho"
+  },
+  {
+    "id": "648",
+    "parent": "3645",
+    "role": "link",
+    "name": "Segurança"
+  },
+  {
+    "id": "650",
+    "parent": "3651",
+    "role": "link",
+    "name": "Economia que faz sentido"
+  },
+  {
+    "id": "504",
+    "parent": "531",
+    "role": "combobox",
+    "name": "Autocomplete"
+  },
+  {
+    "id": "535",
+    "parent": "534",
+    "role": "button",
+    "name": "Selecione..."
+  },
+  {
+    "id": "1114",
+    "parent": "1109",
+    "role": "button",
+    "name": "Adicionar aos favoritos"
+  },
+  {
+    "id": "1143",
+    "parent": "1138",
+    "role": "button",
+    "name": "Adicionar aos favoritos"
+  },
+  {
+    "id": "1174",
+    "parent": "1169",
+    "role": "button",
+    "name": "Adicionar aos favoritos"
+  },
+  {
+    "id": "1200",
+    "parent": "1195",
+    "role": "button",
+    "name": "Adicionar aos favoritos"
+  },
+  {
+    "id": "1229",
+    "parent": "1224",
+    "role": "button",
+    "name": "Adicionar aos favoritos"
+  },
+  {
+    "id": "1702",
+    "parent": "1697",
+    "role": "button",
+    "name": "Adicionar aos favoritos"
+  },
+  {
+    "id": "1731",
+    "parent": "1726",
+    "role": "button",
+    "name": "Adicionar aos favoritos"
+  },
+  {
+    "id": "1762",
+    "parent": "1757",
+    "role": "button",
+    "name": "Adicionar aos favoritos"
+  },
+  {
+    "id": "1793",
+    "parent": "1788",
+    "role": "button",
+    "name": "Adicionar aos favoritos"
+  },
+  {
+    "id": "1824",
+    "parent": "1819",
+    "role": "button",
+    "name": "Adicionar aos favoritos"
+  },
+  {
+    "id": "2308",
+    "parent": "2303",
+    "role": "button",
+    "name": "Adicionar aos favoritos"
+  },
+  {
+    "id": "2334",
+    "parent": "2329",
+    "role": "button",
+    "name": "Adicionar aos favoritos"
+  },
+  {
+    "id": "2359",
+    "parent": "2354",
+    "role": "button",
+    "name": "Adicionar aos favoritos"
+  },
+  {
+    "id": "2385",
+    "parent": "2380",
+    "role": "button",
+    "name": "Adicionar aos favoritos"
+  },
+  {
+    "id": "2414",
+    "parent": "2409",
+    "role": "button",
+    "name": "Adicionar aos favoritos"
+  },
+  {
+    "id": "2826",
+    "parent": "2821",
+    "role": "button",
+    "name": "Adicionar aos favoritos"
+  },
+  {
+    "id": "2852",
+    "parent": "2847",
+    "role": "button",
+    "name": "Adicionar aos favoritos"
+  },
+  {
+    "id": "2878",
+    "parent": "2873",
+    "role": "button",
+    "name": "Adicionar aos favoritos"
+  },
+  {
+    "id": "2904",
+    "parent": "2899",
+    "role": "button",
+    "name": "Adicionar aos favoritos"
+  },
+  {
+    "id": "2930",
+    "parent": "2925",
+    "role": "button",
+    "name": "Adicionar aos favoritos"
+  }
+]

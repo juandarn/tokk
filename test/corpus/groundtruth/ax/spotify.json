@@ -1,0 +1,1122 @@
+[
+  {
+    "id": "2816",
+    "parent": "150",
+    "role": "dialog",
+    "name": "Privacy"
+  },
+  {
+    "id": "719",
+    "parent": "202",
+    "role": "link",
+    "name": "Skip to main content"
+  },
+  {
+    "id": "723",
+    "parent": "722",
+    "role": "link",
+    "name": "Spotify"
+  },
+  {
+    "id": "6",
+    "parent": "5",
+    "role": "button",
+    "name": "Home"
+  },
+  {
+    "id": "764",
+    "parent": "763",
+    "role": "button",
+    "name": "Premium"
+  },
+  {
+    "id": "766",
+    "parent": "763",
+    "role": "button",
+    "name": "Support"
+  },
+  {
+    "id": "768",
+    "parent": "763",
+    "role": "button",
+    "name": "Download"
+  },
+  {
+    "id": "771",
+    "parent": "763",
+    "role": "link",
+    "name": "Install App"
+  },
+  {
+    "id": "785",
+    "parent": "207",
+    "role": "navigation",
+    "name": "Main"
+  },
+  {
+    "id": "170",
+    "parent": "169",
+    "role": "button",
+    "name": "Close"
+  },
+  {
+    "id": "8",
+    "parent": "7",
+    "role": "search"
+  },
+  {
+    "id": "779",
+    "parent": "778",
+    "role": "button",
+    "name": "Sign up"
+  },
+  {
+    "id": "781",
+    "parent": "778",
+    "role": "button",
+    "name": "Log in"
+  },
+  {
+    "id": "869",
+    "parent": "863",
+    "role": "button",
+    "name": "Sign up free"
+  },
+  {
+    "id": "9",
+    "parent": "736",
+    "role": "combobox",
+    "name": "What do you want to play?"
+  },
+  {
+    "id": "851",
+    "parent": "837",
+    "role": "link",
+    "name": "Cookies"
+  },
+  {
+    "id": "879",
+    "parent": "878",
+    "role": "button",
+    "name": "Enable shuffle"
+  },
+  {
+    "id": "884",
+    "parent": "878",
+    "role": "button",
+    "name": "Previous"
+  },
+  {
+    "id": "888",
+    "parent": "877",
+    "role": "button",
+    "name": "Pause"
+  },
+  {
+    "id": "894",
+    "parent": "893",
+    "role": "button",
+    "name": "Next"
+  },
+  {
+    "id": "218",
+    "parent": "925",
+    "role": "button",
+    "name": "Mute"
+  },
+  {
+    "id": "732",
+    "parent": "731",
+    "role": "button",
+    "name": "Search"
+  },
+  {
+    "id": "854",
+    "parent": "21",
+    "role": "button",
+    "name": "English"
+  },
+  {
+    "id": "946",
+    "parent": "120",
+    "role": "main",
+    "name": "Spotify - Web Player: Listen to Music, Podcasts, and Audiobooks Online"
+  },
+  {
+    "id": "23",
+    "parent": "1921",
+    "role": "button",
+    "name": "Show Now Playing view"
+  },
+  {
+    "id": "2821",
+    "parent": "645",
+    "role": "link",
+    "name": "our partners"
+  },
+  {
+    "id": "2824",
+    "parent": "645",
+    "role": "link",
+    "name": "Cookie Policy."
+  },
+  {
+    "id": "757",
+    "parent": "756",
+    "role": "button",
+    "name": "Browse"
+  },
+  {
+    "id": "795",
+    "parent": "794",
+    "role": "button",
+    "name": "Create"
+  },
+  {
+    "id": "208",
+    "parent": "839",
+    "role": "link",
+    "name": "Legal"
+  },
+  {
+    "id": "209",
+    "parent": "841",
+    "role": "link",
+    "name": "Safety \u0026 Privacy Center"
+  },
+  {
+    "id": "210",
+    "parent": "843",
+    "role": "link",
+    "name": "Privacy Policy"
+  },
+  {
+    "id": "211",
+    "parent": "845",
+    "role": "link",
+    "name": "Cookies"
+  },
+  {
+    "id": "212",
+    "parent": "847",
+    "role": "link",
+    "name": "About Ads"
+  },
+  {
+    "id": "213",
+    "parent": "849",
+    "role": "link",
+    "name": "Accessibility"
+  },
+  {
+    "id": "1798",
+    "parent": "1797",
+    "role": "navigation"
+  },
+  {
+    "id": "810",
+    "parent": "809",
+    "role": "button",
+    "name": "Create playlist"
+  },
+  {
+    "id": "820",
+    "parent": "819",
+    "role": "link",
+    "name": "Browse podcasts"
+  },
+  {
+    "id": "962",
+    "parent": "961",
+    "role": "link",
+    "name": "Show all"
+  },
+  {
+    "id": "127",
+    "parent": "1496",
+    "role": "link",
+    "name": "Show all"
+  },
+  {
+    "id": "131",
+    "parent": "1735",
+    "role": "link",
+    "name": "Show all"
+  },
+  {
+    "id": "1756",
+    "parent": "1755",
+    "role": "link",
+    "name": "Show all"
+  },
+  {
+    "id": "1780",
+    "parent": "1779",
+    "role": "link",
+    "name": "Show all"
+  },
+  {
+    "id": "1879",
+    "parent": "1877",
+    "role": "link",
+    "name": "Instagram"
+  },
+  {
+    "id": "1885",
+    "parent": "1877",
+    "role": "link",
+    "name": "X"
+  },
+  {
+    "id": "1890",
+    "parent": "1877",
+    "role": "link",
+    "name": "Facebook"
+  },
+  {
+    "id": "1807",
+    "parent": "1806",
+    "role": "link",
+    "name": "About"
+  },
+  {
+    "id": "1810",
+    "parent": "1809",
+    "role": "link",
+    "name": "Jobs"
+  },
+  {
+    "id": "1813",
+    "parent": "1812",
+    "role": "link",
+    "name": "For the Record"
+  },
+  {
+    "id": "1820",
+    "parent": "1819",
+    "role": "link",
+    "name": "For Artists"
+  },
+  {
+    "id": "1823",
+    "parent": "1822",
+    "role": "link",
+    "name": "For Creators"
+  },
+  {
+    "id": "1826",
+    "parent": "1825",
+    "role": "link",
+    "name": "For Authors"
+  },
+  {
+    "id": "1829",
+    "parent": "1828",
+    "role": "link",
+    "name": "Developers"
+  },
+  {
+    "id": "1832",
+    "parent": "1831",
+    "role": "link",
+    "name": "Advertising"
+  },
+  {
+    "id": "1835",
+    "parent": "1834",
+    "role": "link",
+    "name": "Investors"
+  },
+  {
+    "id": "1838",
+    "parent": "1837",
+    "role": "link",
+    "name": "Vendors"
+  },
+  {
+    "id": "1845",
+    "parent": "1844",
+    "role": "link",
+    "name": "Support"
+  },
+  {
+    "id": "1848",
+    "parent": "1847",
+    "role": "link",
+    "name": "Free Mobile App"
+  },
+  {
+    "id": "1851",
+    "parent": "1850",
+    "role": "link",
+    "name": "Popular by Country"
+  },
+  {
+    "id": "1854",
+    "parent": "1853",
+    "role": "link",
+    "name": "Top Song Lyrics"
+  },
+  {
+    "id": "1857",
+    "parent": "1856",
+    "role": "link",
+    "name": "Import your music"
+  },
+  {
+    "id": "1864",
+    "parent": "1863",
+    "role": "link",
+    "name": "Premium Individual"
+  },
+  {
+    "id": "1867",
+    "parent": "1866",
+    "role": "link",
+    "name": "Premium Duo"
+  },
+  {
+    "id": "1870",
+    "parent": "1869",
+    "role": "link",
+    "name": "Premium Family"
+  },
+  {
+    "id": "1873",
+    "parent": "1872",
+    "role": "link",
+    "name": "Premium Student"
+  },
+  {
+    "id": "16",
+    "parent": "1875",
+    "role": "link",
+    "name": "Spotify Free"
+  },
+  {
+    "id": "228",
+    "parent": "227",
+    "role": "button",
+    "name": "LNMLDM Explicit Hades66"
+  },
+  {
+    "id": "984",
+    "parent": "983",
+    "role": "link",
+    "name": "LNMLDM"
+  },
+  {
+    "id": "233",
+    "parent": "232",
+    "role": "button",
+    "name": "FLOREXER Feid, Silvestre Dangond"
+  },
+  {
+    "id": "1009",
+    "parent": "1008",
+    "role": "link",
+    "name": "FLOREXER"
+  },
+  {
+    "id": "239",
+    "parent": "238",
+    "role": "button",
+    "name": "Loco x Volver - Versión Salsa Maluma, Grupo Niche"
+  },
+  {
+    "id": "1035",
+    "parent": "1034",
+    "role": "link",
+    "name": "Loco x Volver - Versión Salsa"
+  },
+  {
+    "id": "245",
+    "parent": "244",
+    "role": "button",
+    "name": "Por Mujeres Cómo Tú Fuerza Regida"
+  },
+  {
+    "id": "1061",
+    "parent": "1060",
+    "role": "link",
+    "name": "Por Mujeres Cómo Tú"
+  },
+  {
+    "id": "251",
+    "parent": "250",
+    "role": "button",
+    "name": "Exilio Alcolirykoz"
+  },
+  {
+    "id": "1084",
+    "parent": "1083",
+    "role": "link",
+    "name": "Exilio"
+  },
+  {
+    "id": "257",
+    "parent": "256",
+    "role": "button",
+    "name": "altafarra_remix Explicit KAROL G, La Obsesion"
+  },
+  {
+    "id": "1107",
+    "parent": "1106",
+    "role": "link",
+    "name": "altafarra_remix"
+  },
+  {
+    "id": "263",
+    "parent": "262",
+    "role": "button",
+    "name": "La Cumbia De Los Trapos Yerba Brava"
+  },
+  {
+    "id": "1135",
+    "parent": "1134",
+    "role": "link",
+    "name": "La Cumbia De Los Trapos"
+  },
+  {
+    "id": "269",
+    "parent": "268",
+    "role": "button",
+    "name": "301 Reykon, KAROL G"
+  },
+  {
+    "id": "1158",
+    "parent": "1157",
+    "role": "link",
+    "name": "301"
+  },
+  {
+    "id": "275",
+    "parent": "274",
+    "role": "button",
+    "name": "Malas Ideas Explicit Ozuna, De La Rose"
+  },
+  {
+    "id": "1184",
+    "parent": "1183",
+    "role": "link",
+    "name": "Malas Ideas"
+  },
+  {
+    "id": "281",
+    "parent": "280",
+    "role": "button",
+    "name": "YTLS Luis R Conriquez, Oswaldo_NR"
+  },
+  {
+    "id": "1212",
+    "parent": "1211",
+    "role": "link",
+    "name": "YTLS"
+  },
+  {
+    "id": "287",
+    "parent": "286",
+    "role": "button",
+    "name": "MICHELAMY Explicit FANTA ROSARIO, PONLOS"
+  },
+  {
+    "id": "1238",
+    "parent": "1237",
+    "role": "link",
+    "name": "MICHELAMY"
+  },
+  {
+    "id": "293",
+    "parent": "292",
+    "role": "button",
+    "name": "Love is Blind (Feat. Jung Kook of BTS) CODE KUNST, Jung Kook"
+  },
+  {
+    "id": "1266",
+    "parent": "1265",
+    "role": "link",
+    "name": "Love is Blind (Feat. Jung Kook of BTS)"
+  },
+  {
+    "id": "299",
+    "parent": "298",
+    "role": "button",
+    "name": "La Magia de Conectar Eden Muñoz"
+  },
+  {
+    "id": "1293",
+    "parent": "1292",
+    "role": "link",
+    "name": "La Magia de Conectar"
+  },
+  {
+    "id": "305",
+    "parent": "304",
+    "role": "button",
+    "name": "CUÍDATE MIJO Explicit Ovi, Victor Mendivil, Kris R."
+  },
+  {
+    "id": "1317",
+    "parent": "1316",
+    "role": "link",
+    "name": "CUÍDATE MIJO"
+  },
+  {
+    "id": "311",
+    "parent": "310",
+    "role": "button",
+    "name": "Después de Ti Los del Fuego"
+  },
+  {
+    "id": "1349",
+    "parent": "1348",
+    "role": "link",
+    "name": "Después de Ti"
+  },
+  {
+    "id": "317",
+    "parent": "316",
+    "role": "button",
+    "name": "Aún Hay Amor Paola Jara, Jessi Uribe"
+  },
+  {
+    "id": "145",
+    "parent": "1372",
+    "role": "link",
+    "name": "Aún Hay Amor"
+  },
+  {
+    "id": "323",
+    "parent": "322",
+    "role": "button",
+    "name": "por ahora Alleh"
+  },
+  {
+    "id": "1399",
+    "parent": "1398",
+    "role": "link",
+    "name": "por ahora"
+  },
+  {
+    "id": "329",
+    "parent": "328",
+    "role": "button",
+    "name": "El Chulo Explicit Joel De La P"
+  },
+  {
+    "id": "1423",
+    "parent": "1422",
+    "role": "link",
+    "name": "El Chulo"
+  },
+  {
+    "id": "335",
+    "parent": "334",
+    "role": "button",
+    "name": "Reza por mí TURY"
+  },
+  {
+    "id": "1449",
+    "parent": "1448",
+    "role": "link",
+    "name": "Reza por mí"
+  },
+  {
+    "id": "341",
+    "parent": "340",
+    "role": "button",
+    "name": "Vuelve Explicit Anuel AA"
+  },
+  {
+    "id": "1473",
+    "parent": "1472",
+    "role": "link",
+    "name": "Vuelve"
+  },
+  {
+    "id": "349",
+    "parent": "348",
+    "role": "button",
+    "name": "Bad Bunny Artist"
+  },
+  {
+    "id": "1517",
+    "parent": "1516",
+    "role": "link",
+    "name": "Bad Bunny"
+  },
+  {
+    "id": "355",
+    "parent": "354",
+    "role": "button",
+    "name": "KAROL G Artist"
+  },
+  {
+    "id": "1539",
+    "parent": "1538",
+    "role": "link",
+    "name": "KAROL G"
+  },
+  {
+    "id": "361",
+    "parent": "360",
+    "role": "button",
+    "name": "Blessd Artist"
+  },
+  {
+    "id": "1561",
+    "parent": "1560",
+    "role": "link",
+    "name": "Blessd"
+  },
+  {
+    "id": "367",
+    "parent": "366",
+    "role": "button",
+    "name": "Feid Artist"
+  },
+  {
+    "id": "1583",
+    "parent": "1582",
+    "role": "link",
+    "name": "Feid"
+  },
+  {
+    "id": "373",
+    "parent": "372",
+    "role": "button",
+    "name": "Maluma Artist"
+  },
+  {
+    "id": "1605",
+    "parent": "1604",
+    "role": "link",
+    "name": "Maluma"
+  },
+  {
+    "id": "379",
+    "parent": "378",
+    "role": "button",
+    "name": "W Sound Artist"
+  },
+  {
+    "id": "1627",
+    "parent": "1626",
+    "role": "link",
+    "name": "W Sound"
+  },
+  {
+    "id": "385",
+    "parent": "384",
+    "role": "button",
+    "name": "Don Omar Artist"
+  },
+  {
+    "id": "1649",
+    "parent": "1648",
+    "role": "link",
+    "name": "Don Omar"
+  },
+  {
+    "id": "391",
+    "parent": "390",
+    "role": "button",
+    "name": "J Balvin Artist"
+  },
+  {
+    "id": "1671",
+    "parent": "1670",
+    "role": "link",
+    "name": "J Balvin"
+  },
+  {
+    "id": "397",
+    "parent": "396",
+    "role": "button",
+    "name": "Beéle Artist"
+  },
+  {
+    "id": "1693",
+    "parent": "1692",
+    "role": "link",
+    "name": "Beéle"
+  },
+  {
+    "id": "403",
+    "parent": "402",
+    "role": "button",
+    "name": "Rauw Alejandro Artist"
+  },
+  {
+    "id": "1715",
+    "parent": "1714",
+    "role": "link",
+    "name": "Rauw Alejandro"
+  },
+  {
+    "id": "993",
+    "parent": "989",
+    "role": "link",
+    "name": "Hades66"
+  },
+  {
+    "id": "1016",
+    "parent": "1014",
+    "role": "link",
+    "name": "Feid"
+  },
+  {
+    "id": "1019",
+    "parent": "1014",
+    "role": "link",
+    "name": "Silvestre Dangond"
+  },
+  {
+    "id": "1042",
+    "parent": "1040",
+    "role": "link",
+    "name": "Maluma"
+  },
+  {
+    "id": "1045",
+    "parent": "1040",
+    "role": "link",
+    "name": "Grupo Niche"
+  },
+  {
+    "id": "1068",
+    "parent": "1066",
+    "role": "link",
+    "name": "Fuerza Regida"
+  },
+  {
+    "id": "1091",
+    "parent": "1089",
+    "role": "link",
+    "name": "Alcolirykoz"
+  },
+  {
+    "id": "1116",
+    "parent": "1112",
+    "role": "link",
+    "name": "KAROL G"
+  },
+  {
+    "id": "1119",
+    "parent": "1112",
+    "role": "link",
+    "name": "La Obsesion"
+  },
+  {
+    "id": "1142",
+    "parent": "1140",
+    "role": "link",
+    "name": "Yerba Brava"
+  },
+  {
+    "id": "1165",
+    "parent": "1163",
+    "role": "link",
+    "name": "Reykon"
+  },
+  {
+    "id": "1168",
+    "parent": "1163",
+    "role": "link",
+    "name": "KAROL G"
+  },
+  {
+    "id": "1193",
+    "parent": "1189",
+    "role": "link",
+    "name": "Ozuna"
+  },
+  {
+    "id": "1196",
+    "parent": "1189",
+    "role": "link",
+    "name": "De La Rose"
+  },
+  {
+    "id": "1219",
+    "parent": "1217",
+    "role": "link",
+    "name": "Luis R Conriquez"
+  },
+  {
+    "id": "1222",
+    "parent": "1217",
+    "role": "link",
+    "name": "Oswaldo_NR"
+  },
+  {
+    "id": "1247",
+    "parent": "1243",
+    "role": "link",
+    "name": "FANTA ROSARIO"
+  },
+  {
+    "id": "1250",
+    "parent": "1243",
+    "role": "link",
+    "name": "PONLOS"
+  },
+  {
+    "id": "1273",
+    "parent": "1271",
+    "role": "link",
+    "name": "CODE KUNST"
+  },
+  {
+    "id": "1276",
+    "parent": "1271",
+    "role": "link",
+    "name": "Jung Kook"
+  },
+  {
+    "id": "1300",
+    "parent": "1298",
+    "role": "link",
+    "name": "Eden Muñoz"
+  },
+  {
+    "id": "1326",
+    "parent": "1322",
+    "role": "link",
+    "name": "Ovi"
+  },
+  {
+    "id": "1329",
+    "parent": "1322",
+    "role": "link",
+    "name": "Victor Mendivil"
+  },
+  {
+    "id": "1332",
+    "parent": "1322",
+    "role": "link",
+    "name": "Kris R."
+  },
+  {
+    "id": "1356",
+    "parent": "1354",
+    "role": "link",
+    "name": "Los del Fuego"
+  },
+  {
+    "id": "1379",
+    "parent": "1377",
+    "role": "link",
+    "name": "Paola Jara"
+  },
+  {
+    "id": "1382",
+    "parent": "1377",
+    "role": "link",
+    "name": "Jessi Uribe"
+  },
+  {
+    "id": "1406",
+    "parent": "1404",
+    "role": "link",
+    "name": "Alleh"
+  },
+  {
+    "id": "1432",
+    "parent": "1428",
+    "role": "link",
+    "name": "Joel De La P"
+  },
+  {
+    "id": "1456",
+    "parent": "1454",
+    "role": "link",
+    "name": "TURY"
+  },
+  {
+    "id": "1482",
+    "parent": "1478",
+    "role": "link",
+    "name": "Anuel AA"
+  },
+  {
+    "id": "977",
+    "parent": "976",
+    "role": "button",
+    "name": "Play LNMLDM"
+  },
+  {
+    "id": "1002",
+    "parent": "1001",
+    "role": "button",
+    "name": "Play FLOREXER"
+  },
+  {
+    "id": "1028",
+    "parent": "1027",
+    "role": "button",
+    "name": "Play Loco x Volver - Versión Salsa"
+  },
+  {
+    "id": "1054",
+    "parent": "1053",
+    "role": "button",
+    "name": "Play Por Mujeres Cómo Tú"
+  },
+  {
+    "id": "1077",
+    "parent": "1076",
+    "role": "button",
+    "name": "Play Exilio"
+  },
+  {
+    "id": "1100",
+    "parent": "1099",
+    "role": "button",
+    "name": "Play altafarra_remix"
+  },
+  {
+    "id": "1128",
+    "parent": "1127",
+    "role": "button",
+    "name": "Play La Cumbia De Los Trapos"
+  },
+  {
+    "id": "1151",
+    "parent": "1150",
+    "role": "button",
+    "name": "Play 301"
+  },
+  {
+    "id": "1177",
+    "parent": "1176",
+    "role": "button",
+    "name": "Play Malas Ideas"
+  },
+  {
+    "id": "1205",
+    "parent": "1204",
+    "role": "button",
+    "name": "Play YTLS"
+  },
+  {
+    "id": "1231",
+    "parent": "1230",
+    "role": "button",
+    "name": "Play MICHELAMY"
+  },
+  {
+    "id": "1259",
+    "parent": "1258",
+    "role": "button",
+    "name": "Play Love is Blind (Feat. Jung Kook of BTS)"
+  },
+  {
+    "id": "1286",
+    "parent": "1285",
+    "role": "button",
+    "name": "Play La Magia de Conectar"
+  },
+  {
+    "id": "1310",
+    "parent": "1309",
+    "role": "button",
+    "name": "Play CUÍDATE MIJO"
+  },
+  {
+    "id": "1342",
+    "parent": "1341",
+    "role": "button",
+    "name": "Play Después de Ti"
+  },
+  {
+    "id": "1366",
+    "parent": "1365",
+    "role": "button",
+    "name": "Play Aún Hay Amor"
+  },
+  {
+    "id": "1392",
+    "parent": "1391",
+    "role": "button",
+    "name": "Play por ahora"
+  },
+  {
+    "id": "1416",
+    "parent": "1415",
+    "role": "button",
+    "name": "Play El Chulo"
+  },
+  {
+    "id": "1442",
+    "parent": "1441",
+    "role": "button",
+    "name": "Play Reza por mí"
+  },
+  {
+    "id": "1466",
+    "parent": "1465",
+    "role": "button",
+    "name": "Play Vuelve"
+  },
+  {
+    "id": "1510",
+    "parent": "1509",
+    "role": "button",
+    "name": "Play Bad Bunny"
+  },
+  {
+    "id": "1532",
+    "parent": "1531",
+    "role": "button",
+    "name": "Play KAROL G"
+  },
+  {
+    "id": "1554",
+    "parent": "1553",
+    "role": "button",
+    "name": "Play Blessd"
+  },
+  {
+    "id": "1576",
+    "parent": "1575",
+    "role": "button",
+    "name": "Play Feid"
+  },
+  {
+    "id": "1598",
+    "parent": "1597",
+    "role": "button",
+    "name": "Play Maluma"
+  },
+  {
+    "id": "1620",
+    "parent": "1619",
+    "role": "button",
+    "name": "Play W Sound"
+  },
+  {
+    "id": "1642",
+    "parent": "1641",
+    "role": "button",
+    "name": "Play Don Omar"
+  },
+  {
+    "id": "1664",
+    "parent": "1663",
+    "role": "button",
+    "name": "Play J Balvin"
+  },
+  {
+    "id": "1686",
+    "parent": "1685",
+    "role": "button",
+    "name": "Play Beéle"
+  },
+  {
+    "id": "1708",
+    "parent": "1707",
+    "role": "button",
+    "name": "Play Rauw Alejandro"
+  }
+]

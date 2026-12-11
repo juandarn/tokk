@@ -1,0 +1,2076 @@
+{
+  "generated_at": "2026-12-11",
+  "chrome": "Chrome/158.0.8127.109",
+  "method": "Chrome Accessibility.getFullAXTree after the load event plus a 3s settle, viewport 1280x800, fresh incognito context, User-Agent without the HeadlessChrome token, Accept-Language en-US. Expected roles and name regexes come from groundtruth/vocab (corpus.BuildAction) and groundtruth/spec.json; an action is kept when the AX tree exposes it with an expected role (or, as ax_missing, when only clickable text with another role matches). main_nav is the set of short link names under navigation/banner landmarks, min_count 3.",
+  "sites": [
+    {
+      "id": "google",
+      "screenshot": "screenshots/google.png",
+      "final_url": "https://www.google.com/",
+      "title": "Google",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_example": "combobox: Buscar"
+        },
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Acceder"
+        }
+      ]
+    },
+    {
+      "id": "microsoft",
+      "screenshot": "screenshots/microsoft.png",
+      "final_url": "https://www.microsoft.com/es-co",
+      "title": "Microsoft: IA, nube, productividad, informática, juegos y aplicaciones",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_missing": true,
+          "ax_example": "button: Buscar en Microsoft.com"
+        },
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "button: ME Iniciar sesión"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Microsoft|Carro|Microsoft 365|Azure|Copilot|Windows|XBOX|Soporte|Explorar Copilot|Explora los productos de Microsoft|Aplicaciones de Windows 11|Perfil de la cuenta)$",
+          "min_count": 3,
+          "ax_example": "link: Microsoft"
+        }
+      ]
+    },
+    {
+      "id": "apple",
+      "screenshot": "screenshots/apple.png",
+      "final_url": "https://www.apple.com/",
+      "title": "Apple",
+      "actions": [
+        {
+          "type": "cart",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "cart([^a-z]|$)|basket|\\bbag\\b|carrito|cesta|sacola|carrinho|bolsa|panier|warenkorb|корзин|购物车|カート|trolley",
+          "ax_example": "button: Shopping Bag"
+        },
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_missing": true,
+          "ax_example": "button: Search apple.com"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Apple|Store|Mac|iPad|iPhone|Watch|Vision|AirPods|Home|AirTag|Accessories|Gift Cards)$",
+          "min_count": 3,
+          "ax_example": "link: Apple"
+        }
+      ]
+    },
+    {
+      "id": "amazon",
+      "screenshot": "screenshots/amazon.png",
+      "final_url": "https://www.amazon.com/",
+      "title": "amazon.com",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_example": "searchbox: Search Amazon"
+        },
+        {
+          "type": "cart",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "cart([^a-z]|$)|basket|\\bbag\\b|carrito|cesta|sacola|carrinho|bolsa|panier|warenkorb|корзин|购物车|カート|trolley",
+          "ax_example": "link: 0 items in cart"
+        },
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Hello, sign in Account \u0026 Lists"
+        },
+        {
+          "type": "search_submit",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "^(search|go|find|buscar|pesquisar|busca|rechercher|suchen|найти|поиск|搜索|百度一下|検索)$|google search|search button|submit search",
+          "ax_example": "button: Go"
+        }
+      ]
+    },
+    {
+      "id": "github",
+      "screenshot": "screenshots/github.png",
+      "final_url": "https://github.com/",
+      "title": "GitHub · Change is constant. GitHub keeps you ahead. · GitHub · GitHub",
+      "actions": [
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Sign in"
+        },
+        {
+          "type": "signup",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "sign ?up|register|create (an |your |a )?(free )?account|join|get started|regist|crear (una )?cuenta|crea tu cuenta|cadastr|criar (uma )?conta|inscri|registrieren|注册|зарегистр|регистрац|新規登録",
+          "ax_example": "link: Sign up"
+        },
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_missing": true,
+          "ax_example": "button: Search or jump to, type / to search"
+        }
+      ]
+    },
+    {
+      "id": "wikipedia",
+      "screenshot": "screenshots/wikipedia.png",
+      "final_url": "https://www.wikipedia.org/",
+      "title": "Wikipedia",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_example": "searchbox: Search Wikipedia"
+        },
+        {
+          "type": "search_submit",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "^(search|go|find|buscar|pesquisar|busca|rechercher|suchen|найти|поиск|搜索|百度一下|検索)$|google search|search button|submit search",
+          "ax_example": "button: Search"
+        },
+        {
+          "type": "language_or_region",
+          "roles": [
+            "button",
+            "link",
+            "combobox",
+            "menuitem"
+          ],
+          "name_regex": "language|idioma|region|regi[oó]n|country|pa[ií]s|locale|ship to|deliver to|english|espa[nñ]ol|portugu[eê]s|deutsch|fran[cç]ais|语言|言語|язык",
+          "ax_example": "link: English 7,275,000+ articles"
+        }
+      ]
+    },
+    {
+      "id": "netflix",
+      "screenshot": "screenshots/netflix.png",
+      "final_url": "https://www.netflix.com/co-en/",
+      "title": "Netflix - Watch TV Shows Online, Watch Movies Online",
+      "actions": [
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Sign In"
+        },
+        {
+          "type": "signup",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "sign ?up|register|create (an |your |a )?(free )?account|join|get started|regist|crear (una )?cuenta|crea tu cuenta|cadastr|criar (uma )?conta|inscri|registrieren|注册|зарегистр|регистрац|新規登録",
+          "ax_example": "button: Get Started"
+        },
+        {
+          "type": "language_or_region",
+          "roles": [
+            "button",
+            "link",
+            "combobox",
+            "menuitem"
+          ],
+          "name_regex": "language|idioma|region|regi[oó]n|country|pa[ií]s|locale|ship to|deliver to|english|espa[nñ]ol|portugu[eê]s|deutsch|fran[cç]ais|语言|言語|язык",
+          "ax_example": "combobox: Select Language"
+        }
+      ]
+    },
+    {
+      "id": "bing",
+      "screenshot": "screenshots/bing.png",
+      "final_url": "https://www.bing.com/",
+      "title": "Search - Microsoft Bing",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_example": "combobox: Enter your search term"
+        },
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Sign in Sign in"
+        }
+      ]
+    },
+    {
+      "id": "pinterest",
+      "screenshot": "screenshots/pinterest.png",
+      "final_url": "https://co.pinterest.com/",
+      "title": "Pinterest - Colombia",
+      "actions": [
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "button: Log in"
+        },
+        {
+          "type": "signup",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "sign ?up|register|create (an |your |a )?(free )?account|join|get started|regist|crear (una )?cuenta|crea tu cuenta|cadastr|criar (uma )?conta|inscri|registrieren|注册|зарегистр|регистрац|新規登録",
+          "ax_example": "button: Join Pinterest"
+        },
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_example": "combobox: Search"
+        }
+      ]
+    },
+    {
+      "id": "wordpress-org",
+      "screenshot": "screenshots/wordpress-org.png",
+      "final_url": "https://wordpress.org/",
+      "title": "Blog Tool, Publishing Platform, and CMS | WordPress.org",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_missing": true,
+          "ax_example": "link: Search documentation"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Get WordPress|WordPress\\.org|About|News|Hosting|Privacy|Showcase|Themes|Plugins|Patterns|Learn|Documentation)$",
+          "min_count": 3,
+          "ax_example": "link: Get WordPress"
+        },
+        {
+          "type": "primary_cta",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "^get wordpress",
+          "ax_example": "link: Get WordPress"
+        }
+      ]
+    },
+    {
+      "id": "yahoo",
+      "screenshot": "screenshots/yahoo.png",
+      "final_url": "https://espanol.yahoo.com/?p=us",
+      "title": "Yahoo! en Español | Mail, Clima, Buscar, Política, Noticias, Finanzas, Deportes y Videos",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_example": "searchbox: Búsqueda para Buscar en la web"
+        },
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Iniciar sesión"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Yahoo|Revisar el correo|Iniciar sesión|Noticias|Finanzas|Pasar hasta la barra de funciones|Pasar a la columna izquierda|Ir al contenido principal|Pasar a la columna derecha)$",
+          "min_count": 3,
+          "ax_example": "link: Yahoo"
+        }
+      ]
+    },
+    {
+      "id": "spotify",
+      "screenshot": "screenshots/spotify.png",
+      "final_url": "https://open.spotify.com/",
+      "title": "Spotify - Web Player: Listen to Music, Podcasts, and Audiobooks Online",
+      "actions": [
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "button: Log in"
+        },
+        {
+          "type": "signup",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "sign ?up|register|create (an |your |a )?(free )?account|join|get started|regist|crear (una )?cuenta|crea tu cuenta|cadastr|criar (uma )?conta|inscri|registrieren|注册|зарегистр|регистрац|新規登録",
+          "ax_example": "button: Sign up"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Cookies|Legal|Safety \u0026 Privacy Center|Privacy Policy|About Ads|Accessibility|Browse podcasts|Instagram|X|Facebook|About|Jobs)$",
+          "min_count": 3,
+          "ax_example": "link: Cookies"
+        }
+      ]
+    },
+    {
+      "id": "opera",
+      "screenshot": "screenshots/opera.png",
+      "final_url": "https://www.opera.com/",
+      "title": "Opera Web Browser | Faster, Safer, Smarter | Opera",
+      "actions": [
+        {
+          "type": "primary_cta",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "download",
+          "ax_example": "button: Download now"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Back to Main Page|Download now|Browsers|Privacy \u0026 Security|About|Help|Opera Browser UPDATED|Opera Air|Opera GX|Opera Neon NEW|Opera Mini|Downloads)$",
+          "min_count": 3,
+          "ax_example": "link: Back to Main Page"
+        }
+      ]
+    },
+    {
+      "id": "roblox",
+      "screenshot": "screenshots/roblox.png",
+      "final_url": "https://www.roblox.com/",
+      "title": "Roblox: Play Free Online Games - Sign Up to Play!",
+      "actions": [
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Log In"
+        },
+        {
+          "type": "signup",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "sign ?up|register|create (an |your |a )?(free )?account|join|get started|regist|crear (una )?cuenta|crea tu cuenta|cadastr|criar (uma )?conta|inscri|registrieren|注册|зарегистр|регистрац|新規登録",
+          "ax_example": "button: Sign Up"
+        }
+      ]
+    },
+    {
+      "id": "vimeo",
+      "screenshot": "screenshots/vimeo.png",
+      "final_url": "https://vimeo.com/watch-home?lohp=1",
+      "title": "vimeo.com/watch-home?lohp=1",
+      "actions": [
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "button: Log In"
+        },
+        {
+          "type": "signup",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "sign ?up|register|create (an |your |a )?(free )?account|join|get started|regist|crear (una )?cuenta|crea tu cuenta|cadastr|criar (uma )?conta|inscri|registrieren|注册|зарегистр|регистрац|新規登録",
+          "ax_example": "link: Join free"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Vimeo|Pricing|What's new|Contact sales|Join|Upload|Watch)$",
+          "min_count": 3,
+          "ax_example": "link: Pricing"
+        }
+      ]
+    },
+    {
+      "id": "baidu",
+      "screenshot": "screenshots/baidu.png",
+      "final_url": "https://www.baidu.com/",
+      "title": "百度一下，你就知道",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_missing": true,
+          "ax_example": "link: 百度热搜"
+        },
+        {
+          "type": "search_submit",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "^(search|go|find|buscar|pesquisar|busca|rechercher|suchen|найти|поиск|搜索|百度一下|検索)$|google search|search button|submit search",
+          "ax_example": "button: 百度一下"
+        },
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: 登录"
+        }
+      ]
+    },
+    {
+      "id": "epicgames",
+      "screenshot": "screenshots/epicgames.png",
+      "final_url": "https://www.epicgames.com/site/home?lang=en-US",
+      "title": "Home - Epic Games",
+      "actions": [
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Sign in"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Download|Store|News|FAQ|Help|Sign in)$",
+          "min_count": 3,
+          "ax_example": "link: Download"
+        },
+        {
+          "type": "primary_cta",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "download|get epic games",
+          "ax_example": "link: Download"
+        },
+        {
+          "type": "cookie_consent",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "accept|agree|allow all|allow cookies|got it|aceptar|aceitar|accepter|akzeptieren|zustimmen|同意|принять|согласен|permitir",
+          "ax_example": "link: Services Agreement"
+        }
+      ]
+    },
+    {
+      "id": "intuit",
+      "screenshot": "screenshots/intuit.png",
+      "final_url": "https://www.intuit.com/",
+      "title": "Intuit®: Outdo your financial goals—all in one place",
+      "actions": [
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Sign in"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Intuit logo|Sign in|English|Canada in English|Canada in French-Canadian|India in English)$",
+          "min_count": 3,
+          "ax_example": "link: Intuit logo"
+        }
+      ]
+    },
+    {
+      "id": "yandex",
+      "screenshot": "screenshots/yandex.png",
+      "final_url": "https://dzen.ru/?yredirect=true",
+      "title": "Дзен — главная новостная информационная платформа, которая помогает миллионам людей узнавать, что происходит в мире.",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_missing": true,
+          "ax_example": "link: Найти"
+        },
+        {
+          "type": "search_submit",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "^(search|go|find|buscar|pesquisar|busca|rechercher|suchen|найти|поиск|搜索|百度一下|検索)$|google search|search button|submit search",
+          "ax_example": "link: Найти"
+        },
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "button: Войти"
+        }
+      ]
+    },
+    {
+      "id": "chatgpt",
+      "screenshot": "screenshots/chatgpt.png",
+      "final_url": "https://chatgpt.com/",
+      "title": "ChatGPT: Chat, Work, Create \u0026 Code with AI",
+      "actions": [
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "button: Log in"
+        },
+        {
+          "type": "signup",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "sign ?up|register|create (an |your |a )?(free )?account|join|get started|regist|crear (una )?cuenta|crea tu cuenta|cadastr|criar (uma )?conta|inscri|registrieren|注册|зарегистр|регистрац|新規登録",
+          "ax_example": "button: Sign up for free"
+        },
+        {
+          "type": "cookie_consent",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "accept|agree|allow all|allow cookies|got it|aceptar|aceitar|accepter|akzeptieren|zustimmen|同意|принять|согласен|permitir",
+          "ax_example": "button: Accept all"
+        }
+      ]
+    },
+    {
+      "id": "openai",
+      "screenshot": "screenshots/openai.png",
+      "final_url": "https://openai.com/",
+      "title": "OpenAI | Research \u0026 Deployment",
+      "actions": [
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "button: Log in"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Skip to main content|OpenAI Home|Talk to us|Try ChatGPT \\(opens in a new window\\)|Research|Business|Developers|Company|Foundation \\(opens in a new window\\))$",
+          "min_count": 3,
+          "ax_example": "link: Skip to main content"
+        },
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_example": "textbox: Message ChatGPT Quiz me on vocabulary Plan a surf trip to Costa Rica in August India stock market today Explain why popcorn pops Teach me Mahjong for beginners Find hiking boots for wide feet Explain this code What can I do in Berlin when it rains? What are some outdoor markets in Mexico City? Write a thank-you note Recommend an easy potluck dish Help me train for a half marathon Help me improve this job description Write a Python script Draw a picture of a mini aussie as a diver Travel pillow that actually works Translate this recipe into Greek Rank dog breeds for a small apartment Help me plan a fun dinner party Explain paradiddles for me What are Portugal’s chances at Euro 2024? Compare business strategies for transitioning from budget to luxury Teach me to negotiate Suggest fun activities for a family visiting San Francisco Plan an itinerary for teens in Hong Kong Show me the F1 racing schedule Design a database schema Japan yen exchange rate Help me build a budget Critique my short story Find gentle lower back stretches New restaurant openings in NYC Help me pick a halloween costume Write a polite rejection email Generate fantasy football team names Create a social media content calendar Explain airplane turbulence Brainstorm domain names Global breaking news today Help me brainstorm interview questions Summarize my meeting notes Explain airplane turbulence Plan a college tour Write a SQL Query Help me with gift ideas for my dad Write an email requesting a repair estimate Troubleshoot my printer set-up"
+        },
+        {
+          "type": "cookie_consent",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "accept|agree|allow all|allow cookies|got it|aceptar|aceitar|accepter|akzeptieren|zustimmen|同意|принять|согласен|permitir",
+          "ax_example": "button: Accept all"
+        }
+      ]
+    },
+    {
+      "id": "samsung",
+      "screenshot": "screenshots/samsung.png",
+      "final_url": "https://www.samsung.com/us/",
+      "title": "Samsung US | Mobile | TV | Home Electronics | Home Appliances | Samsung US",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_missing": true,
+          "ax_example": "button: Search"
+        },
+        {
+          "type": "cart",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "cart([^a-z]|$)|basket|\\bbag\\b|carrito|cesta|sacola|carrinho|bolsa|panier|warenkorb|корзин|购物车|カート|trolley",
+          "ax_example": "link: Cart"
+        },
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_missing": true,
+          "ax_example": "StaticText: Sign in/Create Account"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Samsung|Cart|Skip to content)$",
+          "min_count": 3,
+          "ax_example": "link: Samsung"
+        }
+      ]
+    },
+    {
+      "id": "dropbox",
+      "screenshot": "screenshots/dropbox.png",
+      "final_url": "https://www.dropbox.com/",
+      "title": "Dropbox: Secure cloud storage, file sharing, and more",
+      "actions": [
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Log in"
+        },
+        {
+          "type": "signup",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "sign ?up|register|create (an |your |a )?(free )?account|join|get started|regist|crear (una )?cuenta|crea tu cuenta|cadastr|criar (uma )?conta|inscri|registrieren|注册|зарегистр|регистрац|新規登録",
+          "ax_example": "link: Tigris joins Dropbox: fast storage built for AI apps."
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Dropbox|Get started|Sign up|Log in|Business|Pricing|Contact sales)$",
+          "min_count": 3,
+          "ax_example": "link: Dropbox"
+        }
+      ]
+    },
+    {
+      "id": "archive-org",
+      "screenshot": "screenshots/archive-org.png",
+      "final_url": "https://archive.org/",
+      "title": "Internet Archive: Digital Library of Free \u0026 Borrowable Texts, Movies, Music \u0026 Wayback Machine",
+      "actions": [
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "button: Toggle login menu"
+        },
+        {
+          "type": "signup",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "sign ?up|register|create (an |your |a )?(free )?account|join|get started|regist|crear (una )?cuenta|crea tu cuenta|cadastr|criar (uma )?conta|inscri|registrieren|注册|зарегистр|регистрац|新規登録",
+          "ax_example": "link: SIGN UP"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Internet Archive|Upload|ABOUT|BLOG|EVENTS|PROJECTS|HELP|DONATE|CONTACT|JOBS|VOLUNTEER|WEB)$",
+          "min_count": 3,
+          "ax_example": "link: Internet Archive"
+        }
+      ]
+    },
+    {
+      "id": "shopify",
+      "screenshot": "screenshots/shopify.png",
+      "final_url": "https://www.shopify.com/co",
+      "title": "Shopify Colombia",
+      "actions": [
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Log in"
+        },
+        {
+          "type": "signup",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "start free trial|sign up|get started|try for free",
+          "ax_example": "link: Get started fast You could be selling by tomorrow."
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Shopify|Pricing|Enterprise|Fall ’26 Edition|Log in|Start for free|Build shopping anywhere Tools for agents|Shopify\\.dev Dev docs, CLI, and more|Website Builder|Themes|Domains|Customer Accounts)$",
+          "min_count": 3,
+          "ax_example": "link: Shopify"
+        }
+      ]
+    },
+    {
+      "id": "cnn",
+      "screenshot": "screenshots/cnn.png",
+      "final_url": "https://edition.cnn.com/",
+      "title": "Breaking News, Latest News and Videos | CNN",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_example": "textbox: Search"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Terms of Use|Privacy Policy|Manage Cookies|Ad Choices|Advertise With Us|Accessibility \u0026 CC|About|Newsletters|Transcripts|Sitemap|CNN logo|US)$",
+          "min_count": 3,
+          "ax_example": "link: CNN logo"
+        },
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: User Account Log In Button"
+        }
+      ]
+    },
+    {
+      "id": "discord",
+      "screenshot": "screenshots/discord.png",
+      "final_url": "https://discord.com/",
+      "title": "Discord - Group Chat That’s All Fun \u0026 Games",
+      "actions": [
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Log In"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Skip to main content|Home|Log In|Download 1 of 9|Nitro 2 of 9|Careers 9 of 9|Download|Nitro|Status|App Directory|Gift Cards|About)$",
+          "min_count": 3,
+          "ax_example": "link: Skip to main content"
+        },
+        {
+          "type": "primary_cta",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "download",
+          "ax_example": "link: Download 1 of 9"
+        }
+      ]
+    },
+    {
+      "id": "theguardian",
+      "screenshot": "screenshots/theguardian.png",
+      "final_url": "https://www.theguardian.com/international",
+      "title": "Latest news, sport and opinion from the Guardian",
+      "actions": [
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Sign in"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Print subscriptions|Sign in|The Guardian - Back to home The Guardian|News|Opinion|Sport|Culture|Lifestyle|World|US politics|UK|Climate crisis)$",
+          "min_count": 3,
+          "ax_example": "link: Print subscriptions"
+        },
+        {
+          "type": "cookie_consent",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "accept|agree|allow all|allow cookies|got it|aceptar|aceitar|accepter|akzeptieren|zustimmen|同意|принять|согласен|permitir",
+          "ax_example": "link: There is only one way to save the BBC – and Andy Burnham has got it wrong"
+        }
+      ]
+    },
+    {
+      "id": "ebay",
+      "screenshot": "screenshots/ebay.png",
+      "final_url": "https://www.ebay.com/",
+      "title": "Electronics, Cars, Fashion, Collectibles \u0026 More | eBay",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_example": "combobox: Select a category for search"
+        },
+        {
+          "type": "search_submit",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "^(search|go|find|buscar|pesquisar|busca|rechercher|suchen|найти|поиск|搜索|百度一下|検索)$|google search|search button|submit search",
+          "ax_example": "button: Search"
+        },
+        {
+          "type": "cart",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "cart([^a-z]|$)|basket|\\bbag\\b|carrito|cesta|sacola|carrinho|bolsa|panier|warenkorb|корзин|购物车|カート|trolley",
+          "ax_example": "link: Your shopping cart contains 0 items"
+        },
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Sign in"
+        }
+      ]
+    },
+    {
+      "id": "medium",
+      "screenshot": "screenshots/medium.png",
+      "final_url": "https://medium.com/",
+      "title": "Medium: Read and write stories.",
+      "actions": [
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Sign in"
+        },
+        {
+          "type": "signup",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "sign ?up|register|create (an |your |a )?(free )?account|join|get started|regist|crear (una )?cuenta|crea tu cuenta|cadastr|criar (uma )?conta|inscri|registrieren|注册|зарегистр|регистрац|新規登録",
+          "ax_example": "link: Get started"
+        }
+      ]
+    },
+    {
+      "id": "bbc",
+      "screenshot": "screenshots/bbc.png",
+      "final_url": "https://www.bbc.com/",
+      "title": "BBC Home | Breaking News, World News, US News, Sports, Business, Innovation, Climate, Culture, Travel, Video \u0026 Audio",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_missing": true,
+          "ax_example": "InlineTextBox: Elephants join search for"
+        },
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Sign In"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Register|Sign In|British Broadcasting Corporation|Home|News|Sport|Business|Technology|Health|Culture|Arts|Travel)$",
+          "min_count": 3,
+          "ax_example": "link: British Broadcasting Corporation"
+        }
+      ]
+    },
+    {
+      "id": "oracle",
+      "screenshot": "screenshots/oracle.png",
+      "final_url": "https://www.oracle.com/",
+      "title": "Oracle",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_example": "combobox: Search Oracle.com"
+        },
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "sign in|log in|view accounts|account",
+          "ax_example": "link: Finance and Accounting"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Oracle Home|Contact us|Skip to content|Accessibility Policy|visit Oracle Colombia|No thanks, I'll stay here)$",
+          "min_count": 3,
+          "ax_example": "link: Oracle Home"
+        },
+        {
+          "type": "cookie_consent",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "accept|agree|allow all|allow cookies|got it|aceptar|aceitar|accepter|akzeptieren|zustimmen|同意|принять|согласен|permitir",
+          "ax_example": "button: Accept all"
+        }
+      ]
+    },
+    {
+      "id": "stripe",
+      "screenshot": "screenshots/stripe.png",
+      "final_url": "https://stripe.com/",
+      "title": "Stripe | Financial Infrastructure to Grow Your Revenue",
+      "actions": [
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Sign in⁠⁠"
+        },
+        {
+          "type": "signup",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "start now|sign up|get started|contact sales",
+          "ax_example": "link: Contact sales"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Stripe homepage|Pricing|Sign in|Contact sales ⁠)$",
+          "min_count": 3,
+          "ax_example": "link: Pricing"
+        },
+        {
+          "type": "cookie_consent",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "accept|agree|allow all|allow cookies|got it|aceptar|aceitar|accepter|akzeptieren|zustimmen|同意|принять|согласен|permitir",
+          "ax_example": "button: Accept all"
+        }
+      ]
+    },
+    {
+      "id": "weather",
+      "screenshot": "screenshots/weather.png",
+      "final_url": "https://weather.com/?Goto=Redirected",
+      "title": "National and Local Weather Radar, Daily Forecast, Hurricane and information from The Weather Channel and weather.com",
+      "actions": [
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Sign in"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(The Weather Company|Sign in|El Niño|Travel|Skiing|Severe Weather|Tornadoes|Winter Outlook|Health \u0026 Wellness|Home \u0026 Garden|Hurricanes|Today)$",
+          "min_count": 3,
+          "ax_example": "link: The Weather Company"
+        }
+      ]
+    },
+    {
+      "id": "twitch",
+      "screenshot": "screenshots/twitch.png",
+      "final_url": "https://www.twitch.tv/",
+      "title": "Twitch",
+      "actions": [
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "button: Log In"
+        },
+        {
+          "type": "signup",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "sign ?up|register|create (an |your |a )?(free )?account|join|get started|regist|crear (una )?cuenta|crea tu cuenta|cadastr|criar (uma )?conta|inscri|registrieren|注册|зарегистр|регистрац|新規登録",
+          "ax_example": "button: Sign Up"
+        },
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_example": "searchbox: Search Input"
+        }
+      ]
+    },
+    {
+      "id": "canva",
+      "screenshot": "screenshots/canva.png",
+      "final_url": "https://www.canva.com/",
+      "title": "Canva: Visual Suite for Everyone",
+      "actions": [
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Log in"
+        },
+        {
+          "type": "signup",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "sign ?up|register|create (an |your |a )?(free )?account|join|get started|regist|crear (una )?cuenta|crea tu cuenta|cadastr|criar (uma )?conta|inscri|registrieren|注册|зарегистр|регистрац|新規登録",
+          "ax_example": "link: Get started for free"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Canva home|Log in|Sign up|Latest launches|Visual Suite|Canva AI|Brand management|Social media|Features|Print|Apps Marketplace|Affinity)$",
+          "min_count": 3,
+          "ax_example": "link: Canva home"
+        },
+        {
+          "type": "cookie_consent",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "accept|agree|allow all|allow cookies|got it|aceptar|aceitar|accepter|akzeptieren|zustimmen|同意|принять|согласен|permitir",
+          "ax_example": "button: Accept all cookies"
+        }
+      ]
+    },
+    {
+      "id": "nvidia",
+      "screenshot": "screenshots/nvidia.png",
+      "final_url": "https://www.nvidia.com/es-la/",
+      "title": "Líder Mundial en Computación de Inteligencia Artificial | NVIDIA",
+      "actions": [
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link:  Sign In"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Skip to main content|NVIDIA Home|Política de Privacidad|Sus Opciones de Privacidad|Legal|Accesibilidad|Seguridad del Producto|Contáctenos| Sign In)$",
+          "min_count": 3,
+          "ax_example": "link: Skip to main content"
+        },
+        {
+          "type": "cookie_consent",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "accept|agree|allow all|allow cookies|got it|aceptar|aceitar|accepter|akzeptieren|zustimmen|同意|принять|согласен|permitir",
+          "ax_example": "button: Aceptar todo"
+        }
+      ]
+    },
+    {
+      "id": "dell",
+      "screenshot": "screenshots/dell.png",
+      "final_url": "https://www.dell.com/en-us",
+      "title": "Computers, Monitors \u0026 Technology Solutions | Dell USA",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_example": "combobox: Search Dell"
+        },
+        {
+          "type": "cart",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "cart([^a-z]|$)|basket|\\bbag\\b|carrito|cesta|sacola|carrinho|bolsa|panier|warenkorb|корзин|购物车|カート|trolley",
+          "ax_example": "button: No items in your cart."
+        },
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Sign into Dell Rewards Account"
+        },
+        {
+          "type": "cookie_consent",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "accept|agree|allow all|allow cookies|got it|aceptar|aceitar|accepter|akzeptieren|zustimmen|同意|принять|согласен|permitir",
+          "ax_example": "button: Accept All"
+        }
+      ]
+    },
+    {
+      "id": "bloomberg",
+      "screenshot": "screenshots/bloomberg.png",
+      "final_url": "https://www.bloomberg.com/latinamerica",
+      "title": "Bloomberg Latin America",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_missing": true,
+          "ax_example": "button: Search"
+        },
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Bloomberg Anywhere Remote Login"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Bloomberg Terminal Demo Request|Bloomberg Anywhere Remote Login|Bloomberg Customer Support|Live TV|Bloomberg|Markets|Finance|Economics|Industries|Tech|Politics|Businessweek)$",
+          "min_count": 3,
+          "ax_example": "link: Bloomberg"
+        }
+      ]
+    },
+    {
+      "id": "aliexpress",
+      "screenshot": "screenshots/aliexpress.png",
+      "final_url": "https://es.aliexpress.com/?gatewayAdapt=glo2esp",
+      "title": "AliExpress - Compra online de Electrónica, Moda, Casa y jardín, Deportes y ocio, Motor y seguridad, y más. - AliExpress - AliExpress",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_example": "combobox: Puedes escribir el nombre de un artículo o una palabra clave para buscar."
+        },
+        {
+          "type": "cart",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "cart([^a-z]|$)|basket|\\bbag\\b|carrito|cesta|sacola|carrinho|bolsa|panier|warenkorb|корзин|购物车|カート|trolley",
+          "ax_example": "link: Cesta shift + opt + C"
+        },
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "button: Puedes registrarte, iniciar sesión o ver más información sobre tu cuenta."
+        },
+        {
+          "type": "search_submit",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "^(search|go|find|buscar|pesquisar|busca|rechercher|suchen|найти|поиск|搜索|百度一下|検索)$|google search|search button|submit search",
+          "ax_missing": true,
+          "ax_example": "StaticText: Buscar"
+        }
+      ]
+    },
+    {
+      "id": "temu",
+      "screenshot": "screenshots/temu.png",
+      "final_url": "https://www.temu.com/",
+      "title": "Temu Colombia | Explore the Latest Clothing, Beauty, Home, Jewelry \u0026 More",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_example": "searchbox: Search box. You can double-click to enter a search term and search on Temu."
+        },
+        {
+          "type": "cart",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "cart([^a-z]|$)|basket|\\bbag\\b|carrito|cesta|sacola|carrinho|bolsa|panier|warenkorb|корзин|购物车|カート|trolley",
+          "ax_example": "button: 0 items in your cart"
+        },
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "button: Sign in / Register Orders \u0026 Account"
+        }
+      ]
+    },
+    {
+      "id": "duolingo",
+      "screenshot": "screenshots/duolingo.png",
+      "final_url": "https://www.duolingo.com/",
+      "title": "Duolingo - The world’s most popular way to learn",
+      "actions": [
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "already have an account|log in|sign in",
+          "ax_example": "button: I ALREADY HAVE AN ACCOUNT"
+        },
+        {
+          "type": "primary_cta",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "get started",
+          "ax_example": "link: GET STARTED"
+        },
+        {
+          "type": "language_or_region",
+          "roles": [
+            "button",
+            "link",
+            "combobox",
+            "menuitem"
+          ],
+          "name_regex": "language|idioma|region|regi[oó]n|country|pa[ií]s|locale|ship to|deliver to|english|espa[nñ]ol|portugu[eê]s|deutsch|fran[cç]ais|语言|言語|язык",
+          "ax_example": "link: CERTIFY YOUR ENGLISH"
+        }
+      ]
+    },
+    {
+      "id": "indeed",
+      "screenshot": "screenshots/indeed.png",
+      "final_url": "https://co.indeed.com/?r=us",
+      "title": "Ofertas de trabajo, bolsa de trabajo | Buscar empleo en Indeed Colombia",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_example": "combobox: search: Job title, keywords, or company"
+        },
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Ingresar"
+        }
+      ]
+    },
+    {
+      "id": "duckduckgo",
+      "screenshot": "screenshots/duckduckgo.png",
+      "final_url": "https://duckduckgo.com/",
+      "title": "DuckDuckGo - Protection. Privacy. Peace of mind.",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_example": "combobox: Search with DuckDuckGo"
+        },
+        {
+          "type": "search_submit",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "^(search|go|find|buscar|pesquisar|busca|rechercher|suchen|найти|поиск|搜索|百度一下|検索)$|google search|search button|submit search",
+          "ax_example": "button: Search"
+        },
+        {
+          "type": "primary_cta",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "download|add duckduckgo|install",
+          "ax_example": "link: Download Browser"
+        }
+      ]
+    },
+    {
+      "id": "walmart",
+      "screenshot": "screenshots/walmart.png",
+      "final_url": "https://www.walmart.com/",
+      "title": "Walmart | Save Money. Live better.",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_example": "combobox: Search"
+        },
+        {
+          "type": "cart",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "cart([^a-z]|$)|basket|\\bbag\\b|carrito|cesta|sacola|carrinho|bolsa|panier|warenkorb|корзин|购物车|カート|trolley",
+          "ax_example": "button: Cart contains 0 items Total Amount $0.00"
+        },
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "button: Sign In Account"
+        }
+      ]
+    },
+    {
+      "id": "stackoverflow",
+      "screenshot": "screenshots/stackoverflow.png",
+      "final_url": "https://stackoverflow.com/questions",
+      "title": "Newest Questions - Stack Overflow",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_example": "combobox: Search"
+        },
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Log in"
+        },
+        {
+          "type": "signup",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "sign ?up|register|create (an |your |a )?(free )?account|join|get started|regist|crear (una )?cuenta|crea tu cuenta|cadastr|criar (uma )?conta|inscri|registrieren|注册|зарегистр|регистрац|新規登録",
+          "ax_example": "link: Sign up"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Skip to main content|Stack Overflow Home|About|Stack Internal|STACK OVERFLOW|BUSINESS|COMPANY|STACK OVERFLOW’S OPEN COMMUNITIES|Help Center and other resources|Site switcher|Log in|Sign up)$",
+          "min_count": 3,
+          "ax_example": "link: Skip to main content"
+        }
+      ]
+    },
+    {
+      "id": "target",
+      "screenshot": "screenshots/target.png",
+      "final_url": "https://www.target.com/",
+      "title": "Target : Expect More. Pay Less.",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_example": "combobox: What can we help you find? suggestions appear below"
+        },
+        {
+          "type": "cart",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "cart([^a-z]|$)|basket|\\bbag\\b|carrito|cesta|sacola|carrinho|bolsa|panier|warenkorb|корзин|购物车|カート|trolley",
+          "ax_example": "link: cart 0 items"
+        },
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Account, sign in"
+        }
+      ]
+    },
+    {
+      "id": "ikea",
+      "screenshot": "screenshots/ikea.png",
+      "final_url": "https://www.ikea.com/us/en/",
+      "title": "Shop Affordable Home Furnishings \u0026 Home Goods - IKEA",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_example": "combobox: Search by product"
+        },
+        {
+          "type": "cart",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "cart([^a-z]|$)|basket|\\bbag\\b|carrito|cesta|sacola|carrinho|bolsa|panier|warenkorb|корзин|购物车|カート|trolley",
+          "ax_example": "link: Shopping bag"
+        },
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Join or log in"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Accessibility|IKEA Home|Skip updates|Hej! Log in or sign up|Favorites|Shopping bag|Join IKEA Family today for free!)$",
+          "min_count": 3,
+          "ax_example": "link: Accessibility"
+        }
+      ]
+    },
+    {
+      "id": "nike",
+      "screenshot": "screenshots/nike.png",
+      "final_url": "https://www.nike.com/xl/",
+      "title": "Sitio web oficial de Nike. Nike XL",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_missing": true,
+          "ax_example": "link: Buscar tienda"
+        },
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Iniciar sesión"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Ir al contenido principal|Página de inicio de Nike|Buscar tienda|Únete|Iniciar sesión|ÚNETE A NOSOTROS)$",
+          "min_count": 3,
+          "ax_example": "link: Ir al contenido principal"
+        }
+      ]
+    },
+    {
+      "id": "globo",
+      "screenshot": "screenshots/globo.png",
+      "final_url": "https://www.globo.com/",
+      "title": "globo.com - Absolutamente tudo sobre notícias, esportes e entretenimento",
+      "actions": [
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Minha conta"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Página inicial globo\\.com|Todos os Sites|Princípios editoriais|Termo de uso|Política de privacidade|Minha conta|Anuncie conosco|G 1|O Globo|Jornal Valor Econômico|G E|Globoplay)$",
+          "min_count": 3,
+          "ax_example": "link: Página inicial globo.com"
+        }
+      ]
+    },
+    {
+      "id": "olx-br",
+      "screenshot": "screenshots/olx-br.png",
+      "final_url": "https://www.olx.com.br/",
+      "title": "OLX - O Maior Site de Compra e Venda do Brasil",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_missing": true,
+          "ax_example": "tab: Pesquisas Populares"
+        },
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Entrar"
+        },
+        {
+          "type": "primary_cta",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "anunciar|publicar",
+          "ax_example": "button: Anunciar grátis"
+        },
+        {
+          "type": "cookie_consent",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "accept|agree|allow all|allow cookies|got it|aceptar|aceitar|accepter|akzeptieren|zustimmen|同意|принять|согласен|permitir",
+          "ax_example": "button: Aceitar"
+        }
+      ]
+    },
+    {
+      "id": "eltiempo",
+      "screenshot": "screenshots/eltiempo.png",
+      "final_url": "https://www.eltiempo.com/",
+      "title": "Últimas noticias de Colombia y el Mundo - ELTIEMPO.COM",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_example": "textbox: ¿Qué te gustaria encontrar hoy?"
+        },
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: La medida incluye a otras 6 nacionalidades y afecta a quienes ingresaron legalmente."
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Logo de EL TIEMPO|Audiencia Jensen Huang|Desde \\$9\\.900/Mes SUSCRÍBETE|ÚLTIMAS NOTICIAS|DEBATES|EN VIVO|ABELARDO DE LA ESPRIELLA|BOGOTÁ|VIDEOS|CATÁLOGOS DIGÍTALES|ESPECIALES|JUEGOS MENTALES)$",
+          "min_count": 3,
+          "ax_example": "link: Logo de EL TIEMPO"
+        }
+      ]
+    },
+    {
+      "id": "mercadolibre-co",
+      "screenshot": "screenshots/mercadolibre-co.png",
+      "final_url": "https://www.mercadolibre.com.co/",
+      "title": "Mercado Libre Colombia - Envíos Gratis en el día",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_example": "combobox: Ingresa lo que quieras encontrar"
+        },
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "button:  Ingresa tu ubicación"
+        },
+        {
+          "type": "signup",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "sign ?up|register|create (an |your |a )?(free )?account|join|get started|regist|crear (una )?cuenta|crea tu cuenta|cadastr|criar (uma )?conta|inscri|registrieren|注册|зарегистр|регистрац|新規登録",
+          "ax_example": "link: Crea tu cuenta"
+        },
+        {
+          "type": "cart",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "cart([^a-z]|$)|basket|\\bbag\\b|carrito|cesta|sacola|carrinho|bolsa|panier|warenkorb|корзин|购物车|カート|trolley",
+          "ax_example": "link: 0 productos en tu carrito"
+        }
+      ]
+    },
+    {
+      "id": "falabella-co",
+      "screenshot": "screenshots/falabella-co.png",
+      "final_url": "https://www.falabella.com.co/falabella-co",
+      "title": "Falabella | Navidad 2026",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_example": "textbox: Search Bar"
+        },
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "button: Iniciar sesión"
+        }
+      ]
+    },
+    {
+      "id": "rappi-co",
+      "screenshot": "screenshots/rappi-co.png",
+      "final_url": "https://www.rappi.com.co/",
+      "title": "Rappi | Food, Grocery and Pharmacy Delivery",
+      "actions": [
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Sign in"
+        },
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_example": "textbox: Search anything"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Sign in|Go to Rappi home|Go to cart|Send to: Cartagena)$",
+          "min_count": 3,
+          "ax_example": "link: Sign in"
+        },
+        {
+          "type": "cookie_consent",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "accept|agree|allow all|allow cookies|got it|aceptar|aceitar|accepter|akzeptieren|zustimmen|同意|принять|согласен|permitir",
+          "ax_example": "button: Accept all"
+        }
+      ]
+    },
+    {
+      "id": "exito",
+      "screenshot": "screenshots/exito.png",
+      "final_url": "https://www.exito.com/",
+      "title": "exito.com | exito.com",
+      "actions": [
+        {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_example": "textbox: search"
+        },
+        {
+          "type": "cart",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "cart([^a-z]|$)|basket|\\bbag\\b|carrito|cesta|sacola|carrinho|bolsa|panier|warenkorb|корзин|购物车|カート|trolley",
+          "ax_example": "button: Cart toggle button"
+        },
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Sign in button"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Volver al inicio|Mis pedidos|Sign in button|Mercado|Tecnología|Hogar|Moda|Ofertas y promociones|Tienda Destacada|Gana Cashback|Navidad)$",
+          "min_count": 3,
+          "ax_example": "link: Volver al inicio"
+        }
+      ]
+    }
+  ]
+}

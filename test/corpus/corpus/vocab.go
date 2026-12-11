@@ -26,7 +26,7 @@ var linkOrButton = []string{"link", "button"}
 var defaults = map[string]Action{
 	SearchInput: {
 		Roles:     []string{"searchbox", "textbox", "combobox"},
-		NameRegex: `search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador`,
+		NameRegex: `search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura`,
 	},
 	SearchSubmit: {
 		Roles:     linkOrButton,

@@ -1,0 +1,138 @@
+[
+  {
+    "id": "58",
+    "parent": "57",
+    "role": "navigation"
+  },
+  {
+    "id": "2",
+    "parent": "85",
+    "role": "search"
+  },
+  {
+    "id": "393",
+    "parent": "392",
+    "role": "link",
+    "name": "Sobre Google"
+  },
+  {
+    "id": "395",
+    "parent": "392",
+    "role": "link",
+    "name": "Publicidad"
+  },
+  {
+    "id": "397",
+    "parent": "392",
+    "role": "link",
+    "name": "Negocios"
+  },
+  {
+    "id": "399",
+    "parent": "392",
+    "role": "link",
+    "name": "Cómo funciona la Búsqueda"
+  },
+  {
+    "id": "402",
+    "parent": "401",
+    "role": "link",
+    "name": "Privacidad"
+  },
+  {
+    "id": "404",
+    "parent": "401",
+    "role": "link",
+    "name": "Condiciones"
+  },
+  {
+    "id": "409",
+    "parent": "406",
+    "role": "button",
+    "name": "Configuración"
+  },
+  {
+    "id": "74",
+    "parent": "73",
+    "role": "link",
+    "name": "Acceder"
+  },
+  {
+    "id": "336",
+    "parent": "335",
+    "role": "button",
+    "name": "Crear imágenes"
+  },
+  {
+    "id": "343",
+    "parent": "335",
+    "role": "button",
+    "name": "Preguntar sobre archivos"
+  },
+  {
+    "id": "349",
+    "parent": "335",
+    "role": "button",
+    "name": "Generar ideas"
+  },
+  {
+    "id": "355",
+    "parent": "335",
+    "role": "button",
+    "name": "Voy a tener suerte"
+  },
+  {
+    "id": "384",
+    "parent": "45",
+    "role": "link",
+    "name": "English"
+  },
+  {
+    "id": "63",
+    "parent": "62",
+    "role": "link",
+    "name": "Gmail "
+  },
+  {
+    "id": "66",
+    "parent": "65",
+    "role": "link",
+    "name": "Busca Imágenes "
+  },
+  {
+    "id": "69",
+    "parent": "68",
+    "role": "button",
+    "name": "Apps de Google"
+  },
+  {
+    "id": "24",
+    "parent": "154",
+    "role": "button",
+    "name": "Agregar archivos o herramientas, y seleccionar un modelo"
+  },
+  {
+    "id": "1",
+    "parent": "206",
+    "role": "combobox",
+    "name": "Buscar"
+  },
+  {
+    "id": "213",
+    "parent": "211",
+    "role": "button",
+    "name": "Búsqueda por voz"
+  },
+  {
+    "id": "218",
+    "parent": "216",
+    "role": "button",
+    "name": "Búsqueda por imagen"
+  },
+  {
+    "id": "229",
+    "parent": "221",
+    "role": "button",
+    "name": "Modo IA"
+  }
+]

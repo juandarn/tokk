@@ -1,0 +1,1576 @@
+[
+  {
+    "id": "335",
+    "parent": "334",
+    "role": "link",
+    "name": "Skip to main content"
+  },
+  {
+    "id": "337",
+    "parent": "334",
+    "role": "link",
+    "name": "Skip to navigation"
+  },
+  {
+    "id": "153",
+    "parent": "334",
+    "role": "main"
+  },
+  {
+    "id": "332",
+    "parent": "334",
+    "role": "dialog",
+    "name": "The Guardian consent message"
+  },
+  {
+    "id": "356",
+    "parent": "134",
+    "role": "banner"
+  },
+  {
+    "id": "480",
+    "parent": "356",
+    "role": "navigation"
+  },
+  {
+    "id": "5421",
+    "parent": "5418",
+    "role": "link",
+    "name": "Sign up for our email"
+  },
+  {
+    "id": "365",
+    "parent": "364",
+    "role": "link",
+    "name": "Print subscriptions"
+  },
+  {
+    "id": "368",
+    "parent": "367",
+    "role": "link",
+    "name": "Sign in"
+  },
+  {
+    "id": "483",
+    "parent": "482",
+    "role": "button",
+    "name": "Int"
+  },
+  {
+    "id": "509",
+    "parent": "508",
+    "role": "link",
+    "name": "The Guardian - Back to home The Guardian"
+  },
+  {
+    "id": "137",
+    "parent": "547",
+    "role": "button",
+    "name": "Toggle main menu"
+  },
+  {
+    "id": "1724",
+    "parent": "1723",
+    "role": "link",
+    "name": "The long read"
+  },
+  {
+    "id": "2097",
+    "parent": "2096",
+    "role": "link",
+    "name": "Sport"
+  },
+  {
+    "id": "2806",
+    "parent": "2805",
+    "role": "link",
+    "name": "Climate crisis \u0026 environment"
+  },
+  {
+    "id": "3088",
+    "parent": "3087",
+    "role": "link",
+    "name": "Tip us off Share stories with the Guardian securely and confidentially"
+  },
+  {
+    "id": "5073",
+    "parent": "5072",
+    "role": "link",
+    "name": "In pictures"
+  },
+  {
+    "id": "5371",
+    "parent": "5369",
+    "role": "link",
+    "name": "Europe"
+  },
+  {
+    "id": "5375",
+    "parent": "5373",
+    "role": "link",
+    "name": "Middle East and north Africa"
+  },
+  {
+    "id": "5379",
+    "parent": "5377",
+    "role": "link",
+    "name": "Food"
+  },
+  {
+    "id": "5383",
+    "parent": "5381",
+    "role": "link",
+    "name": "Pop and rock"
+  },
+  {
+    "id": "5387",
+    "parent": "5385",
+    "role": "link",
+    "name": "Americas"
+  },
+  {
+    "id": "5512",
+    "parent": "5511",
+    "role": "link",
+    "name": "Back to top"
+  },
+  {
+    "id": "1360",
+    "parent": "1359",
+    "role": "link",
+    "name": "Watch free now"
+  },
+  {
+    "id": "5247",
+    "parent": "5245",
+    "role": "link",
+    "name": "Learn more"
+  },
+  {
+    "id": "5399",
+    "parent": "5397",
+    "role": "link",
+    "name": "News"
+  },
+  {
+    "id": "5403",
+    "parent": "5401",
+    "role": "link",
+    "name": "Opinion"
+  },
+  {
+    "id": "5407",
+    "parent": "5405",
+    "role": "link",
+    "name": "Sport"
+  },
+  {
+    "id": "5411",
+    "parent": "5409",
+    "role": "link",
+    "name": "Culture"
+  },
+  {
+    "id": "5415",
+    "parent": "5413",
+    "role": "link",
+    "name": "Lifestyle"
+  },
+  {
+    "id": "5429",
+    "parent": "5428",
+    "role": "link",
+    "name": "About us"
+  },
+  {
+    "id": "5432",
+    "parent": "5431",
+    "role": "link",
+    "name": "Help"
+  },
+  {
+    "id": "5435",
+    "parent": "5434",
+    "role": "link",
+    "name": "Complaints \u0026 corrections"
+  },
+  {
+    "id": "5438",
+    "parent": "5437",
+    "role": "link",
+    "name": "Contact us"
+  },
+  {
+    "id": "5441",
+    "parent": "5440",
+    "role": "link",
+    "name": "Tip us off"
+  },
+  {
+    "id": "5444",
+    "parent": "5443",
+    "role": "link",
+    "name": "SecureDrop"
+  },
+  {
+    "id": "5447",
+    "parent": "5446",
+    "role": "link",
+    "name": "Privacy policy"
+  },
+  {
+    "id": "5450",
+    "parent": "5449",
+    "role": "link",
+    "name": "Cookie policy"
+  },
+  {
+    "id": "5453",
+    "parent": "5452",
+    "role": "link",
+    "name": "Tax strategy"
+  },
+  {
+    "id": "5456",
+    "parent": "5455",
+    "role": "link",
+    "name": "Terms \u0026 conditions"
+  },
+  {
+    "id": "5460",
+    "parent": "5459",
+    "role": "link",
+    "name": "All topics"
+  },
+  {
+    "id": "5463",
+    "parent": "5462",
+    "role": "link",
+    "name": "All writers"
+  },
+  {
+    "id": "5466",
+    "parent": "5465",
+    "role": "link",
+    "name": "Newsletters"
+  },
+  {
+    "id": "5469",
+    "parent": "5468",
+    "role": "link",
+    "name": "Digital newspaper archive"
+  },
+  {
+    "id": "5472",
+    "parent": "5471",
+    "role": "link",
+    "name": "Bluesky"
+  },
+  {
+    "id": "5475",
+    "parent": "5474",
+    "role": "link",
+    "name": "Facebook"
+  },
+  {
+    "id": "5478",
+    "parent": "5477",
+    "role": "link",
+    "name": "Instagram"
+  },
+  {
+    "id": "5481",
+    "parent": "5480",
+    "role": "link",
+    "name": "LinkedIn"
+  },
+  {
+    "id": "5484",
+    "parent": "5483",
+    "role": "link",
+    "name": "Threads"
+  },
+  {
+    "id": "5487",
+    "parent": "5486",
+    "role": "link",
+    "name": "TikTok"
+  },
+  {
+    "id": "5490",
+    "parent": "5489",
+    "role": "link",
+    "name": "YouTube"
+  },
+  {
+    "id": "5494",
+    "parent": "5493",
+    "role": "link",
+    "name": "Advertise with us"
+  },
+  {
+    "id": "5497",
+    "parent": "5496",
+    "role": "link",
+    "name": "Tips"
+  },
+  {
+    "id": "5500",
+    "parent": "5499",
+    "role": "link",
+    "name": "Accessibility settings"
+  },
+  {
+    "id": "5503",
+    "parent": "5502",
+    "role": "link",
+    "name": "Work with us"
+  },
+  {
+    "id": "475",
+    "parent": "474",
+    "role": "button",
+    "name": "Move highlight stories forwards"
+  },
+  {
+    "id": "136",
+    "parent": "528",
+    "role": "link",
+    "name": "News"
+  },
+  {
+    "id": "533",
+    "parent": "531",
+    "role": "link",
+    "name": "Opinion"
+  },
+  {
+    "id": "537",
+    "parent": "535",
+    "role": "link",
+    "name": "Sport"
+  },
+  {
+    "id": "541",
+    "parent": "539",
+    "role": "link",
+    "name": "Culture"
+  },
+  {
+    "id": "545",
+    "parent": "543",
+    "role": "link",
+    "name": "Lifestyle"
+  },
+  {
+    "id": "842",
+    "parent": "841",
+    "role": "link",
+    "name": "World"
+  },
+  {
+    "id": "845",
+    "parent": "844",
+    "role": "link",
+    "name": "US politics"
+  },
+  {
+    "id": "848",
+    "parent": "847",
+    "role": "link",
+    "name": "UK"
+  },
+  {
+    "id": "851",
+    "parent": "850",
+    "role": "link",
+    "name": "Climate crisis"
+  },
+  {
+    "id": "854",
+    "parent": "853",
+    "role": "link",
+    "name": "Middle East"
+  },
+  {
+    "id": "856",
+    "parent": "86",
+    "role": "link",
+    "name": "Ukraine"
+  },
+  {
+    "id": "857",
+    "parent": "88",
+    "role": "link",
+    "name": "Environment"
+  },
+  {
+    "id": "859",
+    "parent": "858",
+    "role": "link",
+    "name": "Science"
+  },
+  {
+    "id": "861",
+    "parent": "90",
+    "role": "link",
+    "name": "Global development"
+  },
+  {
+    "id": "862",
+    "parent": "92",
+    "role": "link",
+    "name": "Football"
+  },
+  {
+    "id": "864",
+    "parent": "863",
+    "role": "link",
+    "name": "Tech"
+  },
+  {
+    "id": "867",
+    "parent": "866",
+    "role": "link",
+    "name": "Business"
+  },
+  {
+    "id": "869",
+    "parent": "94",
+    "role": "link",
+    "name": "Obituaries"
+  },
+  {
+    "id": "870",
+    "parent": "96",
+    "role": "link",
+    "name": "Puzzles"
+  },
+  {
+    "id": "884",
+    "parent": "883",
+    "role": "link",
+    "name": "Gadi Eisenkot sworn in as Israeli PM, ousting Benjamin Netanyahu"
+  },
+  {
+    "id": "941",
+    "parent": "940",
+    "role": "link",
+    "name": "Jensen Huang expresses regret in testimony before House intelligence committee"
+  },
+  {
+    "id": "972",
+    "parent": "971",
+    "role": "link",
+    "name": "Thomas Markle, Meghan’s father, pleads not guilty to child sexual abuse material charges"
+  },
+  {
+    "id": "1004",
+    "parent": "1003",
+    "role": "link",
+    "name": "Don McLean, American Pie and Vincent singer-songwriter, dies aged 81"
+  },
+  {
+    "id": "1035",
+    "parent": "1034",
+    "role": "link",
+    "name": "FBI names Trump an ‘honorary special agent’ despite his 34 felony convictions"
+  },
+  {
+    "id": "1067",
+    "parent": "1066",
+    "role": "link",
+    "name": "Buyer of Diana’s ‘revenge dress’ that sold at auction for $5.8m revealed"
+  },
+  {
+    "id": "1098",
+    "parent": "1097",
+    "role": "link",
+    "name": "Australian government says ‘AI in the hands of criminal gangs’ behind hack attacks on supermarke"
+  },
+  {
+    "id": "1130",
+    "parent": "1129",
+    "role": "link",
+    "name": "Octopus species now living in plastic bottles in Brazil ocean pollution ‘warning’"
+  },
+  {
+    "id": "1180",
+    "parent": "1179",
+    "role": "link",
+    "name": "As shots rang out, Banjo wanted to run. Instead he took the Bondi pictures seared into Australia’s"
+  },
+  {
+    "id": "1232",
+    "parent": "1231",
+    "role": "link",
+    "name": "Iran’s shadow soldiers: the secret network behind Europe terror plots"
+  },
+  {
+    "id": "1266",
+    "parent": "1265",
+    "role": "link",
+    "name": "New York subway killing of chef leaves Asian Americans reeling in grief and outrage: ‘We see ourse"
+  },
+  {
+    "id": "1380",
+    "parent": "1379",
+    "role": "link",
+    "name": "This nut could survive anything. Why are its crops coming up empty in California?"
+  },
+  {
+    "id": "1405",
+    "parent": "1404",
+    "role": "link",
+    "name": "Singers, sinners and absolute numpties: Bill Nighy’s 20 best performances – ranked!"
+  },
+  {
+    "id": "1453",
+    "parent": "1452",
+    "role": "link",
+    "name": "The hotel that wasn’t there: how a terrifying travel nightmare could ruin your holiday"
+  },
+  {
+    "id": "1480",
+    "parent": "1479",
+    "role": "link",
+    "name": "‘Together we are Santa’: inside the Sydney academy turning regular men into suburban St Nicks"
+  },
+  {
+    "id": "1524",
+    "parent": "1523",
+    "role": "link",
+    "name": "The 50 best albums of the year: 50-11"
+  },
+  {
+    "id": "1572",
+    "parent": "1571",
+    "role": "link",
+    "name": "‘He radiated power, knowledge, and cool’: the final work of a legendary video game artist"
+  },
+  {
+    "id": "1612",
+    "parent": "1611",
+    "role": "link",
+    "name": "We diet and exercise to live longer. The biggest threat to our lifespans gets much less attention"
+  },
+  {
+    "id": "1639",
+    "parent": "1638",
+    "role": "link",
+    "name": "The mackerel mystery: tinned fish is hugely popular – but what are you actually eating?"
+  },
+  {
+    "id": "1679",
+    "parent": "1678",
+    "role": "link",
+    "name": "See the winner and finalists of the wildlife photography award 2026"
+  },
+  {
+    "id": "1733",
+    "parent": "1732",
+    "role": "link",
+    "name": "The first time I was told to take off my headscarf, I saw how people feel about Muslim women"
+  },
+  {
+    "id": "1775",
+    "parent": "1774",
+    "role": "link",
+    "name": "Don McLean’s American Pie is a song so big that it’ll never die"
+  },
+  {
+    "id": "1829",
+    "parent": "1828",
+    "role": "link",
+    "name": "What we learn about violence by listening to the soldiers of NAZA"
+  },
+  {
+    "id": "2043",
+    "parent": "2042",
+    "role": "link",
+    "name": "Ben Jennings on the forecast for extreme heat in 2027"
+  },
+  {
+    "id": "2106",
+    "parent": "2105",
+    "role": "link",
+    "name": "Fury and Joshua carry scars, grief and faded glory into their moment of truth"
+  },
+  {
+    "id": "2196",
+    "parent": "2195",
+    "role": "link",
+    "name": "Premier League: 10 things to look out for this weekend"
+  },
+  {
+    "id": "2277",
+    "parent": "2276",
+    "role": "link",
+    "name": "Sindarov dethrones Gukesh with a game to spare to win world chess championship"
+  },
+  {
+    "id": "2329",
+    "parent": "2328",
+    "role": "link",
+    "name": "Australia v New Zealand: first men’s Test, day three – updates"
+  },
+  {
+    "id": "2373",
+    "parent": "2372",
+    "role": "link",
+    "name": "The 100 best female footballers in the world 2026 – Nos 100-11"
+  },
+  {
+    "id": "2603",
+    "parent": "2602",
+    "role": "link",
+    "name": "Man who slapped French billionaire says: ‘Je ne regrette rien’"
+  },
+  {
+    "id": "2661",
+    "parent": "2660",
+    "role": "link",
+    "name": "Javokhir Sindarov dethrones Gukesh Dommaraju to win world chess championship"
+  },
+  {
+    "id": "2704",
+    "parent": "2703",
+    "role": "link",
+    "name": "Putin doubles down on Ukraine war and makes veiled nuclear threat at annual press conference"
+  },
+  {
+    "id": "2741",
+    "parent": "2740",
+    "role": "link",
+    "name": "AfD’s Ulrich Siegmund joins Germany’s 16 state leaders at meeting led by Merz"
+  },
+  {
+    "id": "2772",
+    "parent": "2771",
+    "role": "link",
+    "name": "Time magazine names Anthropic CEO Dario Amodei ‘Person of the Year’"
+  },
+  {
+    "id": "3116",
+    "parent": "3115",
+    "role": "link",
+    "name": "Protests, bushfires and the Dolly Parton festival: Guardian Australia’s best photos of 2026"
+  },
+  {
+    "id": "3148",
+    "parent": "3147",
+    "role": "link",
+    "name": "The 50 best TV shows of 2026: 50-21"
+  },
+  {
+    "id": "3982",
+    "parent": "3981",
+    "role": "link",
+    "name": "Should my husband stop playing the system to save money?"
+  },
+  {
+    "id": "5082",
+    "parent": "5081",
+    "role": "link",
+    "name": "Boxing robots and Putin phones it in"
+  },
+  {
+    "id": "5142",
+    "parent": "5141",
+    "role": "link",
+    "name": "Gadi Eisenkot sworn in as Israeli PM, ousting Benjamin Netanyahu"
+  },
+  {
+    "id": "5152",
+    "parent": "5151",
+    "role": "link",
+    "name": "World leaders welcome Eisenkot’s election – as it happened"
+  },
+  {
+    "id": "5162",
+    "parent": "5161",
+    "role": "link",
+    "name": "Who is Vincent Bolloré, the billionaire who got slapped? | Explainer"
+  },
+  {
+    "id": "5172",
+    "parent": "5171",
+    "role": "link",
+    "name": "Man who slapped French billionaire says: ‘Je ne regrette rien’"
+  },
+  {
+    "id": "5182",
+    "parent": "5181",
+    "role": "link",
+    "name": "Putin doubles down on Ukraine war and makes veiled nuclear threat at annual press conference"
+  },
+  {
+    "id": "5192",
+    "parent": "5191",
+    "role": "link",
+    "name": "After three decades and two comebacks, is this the end of Netanyahu’s political career?"
+  },
+  {
+    "id": "5202",
+    "parent": "5201",
+    "role": "link",
+    "name": "Octopus species now living in plastic bottles in Brazil ocean pollution ‘warning’"
+  },
+  {
+    "id": "5212",
+    "parent": "5211",
+    "role": "link",
+    "name": "Ukraine war briefing: Russian missiles hammer Kyiv and Dnipro as Putin vows to fight on"
+  },
+  {
+    "id": "5222",
+    "parent": "5221",
+    "role": "link",
+    "name": "Chileans turn on far-right president who took power after election landslide"
+  },
+  {
+    "id": "5232",
+    "parent": "5231",
+    "role": "link",
+    "name": "Canada launches first foreign spy agency ‘to determine own destiny’"
+  },
+  {
+    "id": "5252",
+    "parent": "5251",
+    "role": "link",
+    "name": "Sad coverage of Eamonn Holmes’s final years should not obscure his talent"
+  },
+  {
+    "id": "5262",
+    "parent": "5261",
+    "role": "link",
+    "name": "Mourinho returns to haunt Arsenal as unlikely renaissance reaches new peak"
+  },
+  {
+    "id": "5272",
+    "parent": "5271",
+    "role": "link",
+    "name": "Singers, sinners and absolute numpties: Bill Nighy’s 20 best performances – ranked!"
+  },
+  {
+    "id": "98",
+    "parent": "5281",
+    "role": "link",
+    "name": "Putin doubles down on Ukraine war and makes veiled nuclear threat at annual press conference"
+  },
+  {
+    "id": "5291",
+    "parent": "5290",
+    "role": "link",
+    "name": "Gadi Eisenkot sworn in as Israeli PM, ousting Benjamin Netanyahu"
+  },
+  {
+    "id": "5301",
+    "parent": "5300",
+    "role": "link",
+    "name": "‘I refuse to feel bad about my OBE’: DJ Carl Cox on his scaffolder days, staying punk – and dr"
+  },
+  {
+    "id": "5311",
+    "parent": "5310",
+    "role": "link",
+    "name": "Five forgotten Premier League players who should make a move in January"
+  },
+  {
+    "id": "5321",
+    "parent": "5320",
+    "role": "link",
+    "name": "The mackerel mystery: tinned fish is hugely popular – but what are you actually eating?"
+  },
+  {
+    "id": "5331",
+    "parent": "5330",
+    "role": "link",
+    "name": "The hotel that wasn’t there: how a terrifying travel nightmare could ruin your holiday"
+  },
+  {
+    "id": "5341",
+    "parent": "5340",
+    "role": "link",
+    "name": "double quotation mark What we learn about violence by listening to the soldiers of NAZA"
+  },
+  {
+    "id": "1876",
+    "parent": "1875",
+    "role": "link",
+    "name": "I look at the changes in my face and I wonder: has time done this, or four winters of war?"
+  },
+  {
+    "id": "1914",
+    "parent": "1913",
+    "role": "link",
+    "name": "AOC is out. So who will represent progressives in 2028?"
+  },
+  {
+    "id": "1960",
+    "parent": "1959",
+    "role": "link",
+    "name": "Sometimes Labour follows Reform’s playbook on migration. My cartoons help me highlight that "
+  },
+  {
+    "id": "2001",
+    "parent": "2000",
+    "role": "link",
+    "name": "The people’s revenge dress should be preserved for the British nation"
+  },
+  {
+    "id": "2446",
+    "parent": "2445",
+    "role": "link",
+    "name": "Sunderland’s special San Siro night turns sour in first half against Milan"
+  },
+  {
+    "id": "2484",
+    "parent": "2483",
+    "role": "link",
+    "name": "Hürzeler admits Brighton ‘threw the win away’ after Diop double rescues Monaco"
+  },
+  {
+    "id": "2522",
+    "parent": "2521",
+    "role": "link",
+    "name": "Bournemouth stunned by Viktoria Plzen as Juventus go top of Europa League"
+  },
+  {
+    "id": "2560",
+    "parent": "2559",
+    "role": "link",
+    "name": "Bigger stage and the scent of blood: Littler looks mortal as world championship begins"
+  },
+  {
+    "id": "2816",
+    "parent": "2815",
+    "role": "link",
+    "name": "‘Insane’: unusually close ‘twin’ tropical storms straddle equator, sending cyclone experts i"
+  },
+  {
+    "id": "2844",
+    "parent": "2843",
+    "role": "link",
+    "name": "New Kelvin wave could bring more devastation to battered California coast"
+  },
+  {
+    "id": "2872",
+    "parent": "2871",
+    "role": "link",
+    "name": "‘Dolls’ heads are weirdly common’: the man who spent seven years touring Portugal’s coast pi"
+  },
+  {
+    "id": "2900",
+    "parent": "2899",
+    "role": "link",
+    "name": "The future of weed killing features AI, lasers and maybe a huge reduction in pesticides"
+  },
+  {
+    "id": "2941",
+    "parent": "2940",
+    "role": "link",
+    "name": "Cost of Palantir’s NHS data contract triples to £570m"
+  },
+  {
+    "id": "2959",
+    "parent": "2958",
+    "role": "link",
+    "name": "Home Office bans all Eritreans from visiting UK in unprecedented move"
+  },
+  {
+    "id": "2977",
+    "parent": "2976",
+    "role": "link",
+    "name": "‘Still fizzing with ideas’: Sadiq Khan plans to seek fourth term as London mayor"
+  },
+  {
+    "id": "2992",
+    "parent": "2991",
+    "role": "link",
+    "name": "‘I don’t quite understand what’s happening to me’: Robert Pattinson talks about Bond in publ"
+  },
+  {
+    "id": "3020",
+    "parent": "3019",
+    "role": "link",
+    "name": "Man who stabbed Salman Rushdie will serve extra 10 years in federal prison"
+  },
+  {
+    "id": "3038",
+    "parent": "3037",
+    "role": "link",
+    "name": "UK suffers worst ever harvest after record heat and drought devastate crops "
+  },
+  {
+    "id": "3053",
+    "parent": "3052",
+    "role": "link",
+    "name": "UAE ‘tried to bully’ UN investigator over link to arms smuggled into Sudan"
+  },
+  {
+    "id": "3068",
+    "parent": "3067",
+    "role": "link",
+    "name": "Weaponisation of hunger in Sudan war is ‘affront to humanity’, says UK minister"
+  },
+  {
+    "id": "3197",
+    "parent": "3196",
+    "role": "link",
+    "name": "Awards, ethics and Billy biting back: what’s happened since the release of You Can See Everything?"
+  },
+  {
+    "id": "3225",
+    "parent": "3224",
+    "role": "link",
+    "name": "Villeneuve’s spectacular sci-fi fable reaches its monumental conclusion"
+  },
+  {
+    "id": "3269",
+    "parent": "3268",
+    "role": "link",
+    "name": "The show must go on screen: how films about the stage dominated this year"
+  },
+  {
+    "id": "3297",
+    "parent": "3296",
+    "role": "link",
+    "name": "The Trip to the Northern Lights review – Rob Brydon and Steve Coogan are superbly sad and strange"
+  },
+  {
+    "id": "3354",
+    "parent": "3353",
+    "role": "link",
+    "name": "The 50 best albums of the year: 50-11"
+  },
+  {
+    "id": "3393",
+    "parent": "3392",
+    "role": "link",
+    "name": "Grand Theft Auto VI has driven Carly Rae Jepsen’s lost 2015 banger into the charts. Now let’s ge"
+  },
+  {
+    "id": "3425",
+    "parent": "3424",
+    "role": "link",
+    "name": "From 10cc to Duran Duran, jazz legends to reincarnated pharaohs, Kevin Godley’s career was inspiri"
+  },
+  {
+    "id": "3468",
+    "parent": "3467",
+    "role": "link",
+    "name": "‘We kept getting thrown out of clubs for pogoing’: how Men Without Hats made The Safety Dance"
+  },
+  {
+    "id": "3520",
+    "parent": "3519",
+    "role": "link",
+    "name": "Countertenor by Anthony Roth Costanzo review – queering opera"
+  },
+  {
+    "id": "3555",
+    "parent": "3554",
+    "role": "link",
+    "name": "Doppelgänger by Sam Riviere review – takedown of the creative writing industry"
+  },
+  {
+    "id": "3579",
+    "parent": "3578",
+    "role": "link",
+    "name": "Polar gothic, Muriel Spark and an inspirational teacher: Guardian readers’ best books of 2026"
+  },
+  {
+    "id": "3603",
+    "parent": "3602",
+    "role": "link",
+    "name": "Women, weirdos and ‘human flesh’ dust jackets: the publisher reissuing the 19th century’s most"
+  },
+  {
+    "id": "3640",
+    "parent": "3639",
+    "role": "link",
+    "name": "​How to save Christmas when all the games consoles are sold out"
+  },
+  {
+    "id": "3667",
+    "parent": "3666",
+    "role": "link",
+    "name": "‘It felt like magic, a glimpse of the future’: the Nintendo Wii at 20"
+  },
+  {
+    "id": "3691",
+    "parent": "3690",
+    "role": "link",
+    "name": "Grand Theft Auto VI split the American right into moralisers v manosphere – but neither wants wome"
+  },
+  {
+    "id": "3719",
+    "parent": "3718",
+    "role": "link",
+    "name": "Storage Hunter Simulator – what gaming riches might be hidden among the trash?"
+  },
+  {
+    "id": "3782",
+    "parent": "3781",
+    "role": "link",
+    "name": "There is only one way to save the BBC – and Andy Burnham has got it wrong "
+  },
+  {
+    "id": "3810",
+    "parent": "3809",
+    "role": "link",
+    "name": "Lost John le Carré novella featuring George Smiley ‘at his most subtle’ discovered in Oxford"
+  },
+  {
+    "id": "3838",
+    "parent": "3837",
+    "role": "link",
+    "name": "Mark Tildesley: production designer for hit films and the London 2012 opening ceremony – obituary"
+  },
+  {
+    "id": "3869",
+    "parent": "3868",
+    "role": "link",
+    "name": "‘I refuse to feel bad about my OBE’: DJ Carl Cox on his scaffolder days, staying punk – and dr"
+  },
+  {
+    "id": "4044",
+    "parent": "4043",
+    "role": "link",
+    "name": "Tempting torrone: Rachel Roddy’s almond and pistachio nougat"
+  },
+  {
+    "id": "4083",
+    "parent": "4082",
+    "role": "link",
+    "name": "Mince pies are misunderstood. Let me change your mind – and your tastebuds"
+  },
+  {
+    "id": "4114",
+    "parent": "4113",
+    "role": "link",
+    "name": "Christmas gift ideas for the discerning drinks lover"
+  },
+  {
+    "id": "4153",
+    "parent": "4152",
+    "role": "link",
+    "name": "Anita Rani on rebellion, menopause and the perfect hangover sandwich"
+  },
+  {
+    "id": "4201",
+    "parent": "4200",
+    "role": "link",
+    "name": "Necklaces are back – and things are getting messy"
+  },
+  {
+    "id": "4240",
+    "parent": "4239",
+    "role": "link",
+    "name": "‘Bursting with pride’: Dublin buzzes for Jonathan Anderson’s Dior show"
+  },
+  {
+    "id": "4268",
+    "parent": "4267",
+    "role": "link",
+    "name": "Shoe designer Tony Bianco dies aged 79"
+  },
+  {
+    "id": "4296",
+    "parent": "4295",
+    "role": "link",
+    "name": "Sali Hughes on beauty: why scented candles make perfect Christmas gifts"
+  },
+  {
+    "id": "4337",
+    "parent": "4336",
+    "role": "link",
+    "name": "AI is helping people break up - and also driving couples apart: ‘Chat said, don’t cheat on your "
+  },
+  {
+    "id": "4361",
+    "parent": "4360",
+    "role": "link",
+    "name": "My father was being framed for murder. The police couldn’t find him – so they threw me into a ce"
+  },
+  {
+    "id": "4389",
+    "parent": "4388",
+    "role": "link",
+    "name": "I was sick of ugly arguments with my husband. So we scheduled our first ‘row night’"
+  },
+  {
+    "id": "4417",
+    "parent": "4416",
+    "role": "link",
+    "name": "Going out? In this economy? Gen Z opt for cheaper dates in time of high inflation"
+  },
+  {
+    "id": "4454",
+    "parent": "4453",
+    "role": "link",
+    "name": "Poor sleep is bad for your health. Here’s how to start sleeping better"
+  },
+  {
+    "id": "4478",
+    "parent": "4477",
+    "role": "link",
+    "name": "Struggling to catch eight hours’ slumber? Twas ever thus, says new work of history"
+  },
+  {
+    "id": "4513",
+    "parent": "4512",
+    "role": "link",
+    "name": "'Divorce court': How pickleball is ruining marriages"
+  },
+  {
+    "id": "4548",
+    "parent": "4547",
+    "role": "link",
+    "name": "Raw milk myths busted: why unpasteurised milk won’t boost your immunity"
+  },
+  {
+    "id": "4600",
+    "parent": "4599",
+    "role": "link",
+    "name": "I lost my tooth – and found my confidence"
+  },
+  {
+    "id": "4628",
+    "parent": "4627",
+    "role": "link",
+    "name": "Skiing in the tracks of the heroes of Telemark "
+  },
+  {
+    "id": "4667",
+    "parent": "4666",
+    "role": "link",
+    "name": "Genetic quirk allows horses to harness fart chemical for stamina, study finds"
+  },
+  {
+    "id": "4695",
+    "parent": "4694",
+    "role": "link",
+    "name": "Christmas etiquette: 43 rules for getting it right – from mistletoe to regifting to dinner disaste"
+  },
+  {
+    "id": "4751",
+    "parent": "4750",
+    "role": "link",
+    "name": "Mining the holy mountain: Ecuadorians fight to save their sacred lands"
+  },
+  {
+    "id": "4775",
+    "parent": "4774",
+    "role": "link",
+    "name": "‘We didn’t want it to be too awe-inspiring’: can this raw, anti-iconic waterfront museum rescu"
+  },
+  {
+    "id": "4810",
+    "parent": "4809",
+    "role": "link",
+    "name": "‘They want to destroy the forest’: the Nicaraguans exiled by a dictator’s violent gold rush"
+  },
+  {
+    "id": "4847",
+    "parent": "4846",
+    "role": "link",
+    "name": "Tell us: are you affected by UK’s ban on entries from Eritrea?"
+  },
+  {
+    "id": "4871",
+    "parent": "4870",
+    "role": "link",
+    "name": "People in Iran or Iranians abroad: are you affected by soaring costs? "
+  },
+  {
+    "id": "4895",
+    "parent": "4894",
+    "role": "link",
+    "name": "Tell us: what do you think of the new Pride and Prejudice adaptation? "
+  },
+  {
+    "id": "4922",
+    "parent": "4921",
+    "role": "link",
+    "name": "Have you taken up a craft in recent years? We would like to hear from you"
+  },
+  {
+    "id": "4959",
+    "parent": "4958",
+    "role": "link",
+    "name": "Sign up for the Politics, really newsletter: a free email from Guardian Australia"
+  },
+  {
+    "id": "4986",
+    "parent": "4985",
+    "role": "link",
+    "name": "Sign up for the First Edition newsletter"
+  },
+  {
+    "id": "5013",
+    "parent": "5012",
+    "role": "link",
+    "name": "Sign up for the Football Daily newsletter"
+  },
+  {
+    "id": "5040",
+    "parent": "5039",
+    "role": "link",
+    "name": "Sign up for the Feast newsletter"
+  },
+  {
+    "id": "379",
+    "parent": "378",
+    "role": "link",
+    "name": "Diet? Exercise? Here's the bigger threat to your lifespan"
+  },
+  {
+    "id": "49",
+    "parent": "393",
+    "role": "link",
+    "name": "AOC is out. Who will lead progressives in 2028?"
+  },
+  {
+    "id": "412",
+    "parent": "411",
+    "role": "link",
+    "name": "Bill Nighy’s 20 best performances – ranked!"
+  },
+  {
+    "id": "9",
+    "parent": "426",
+    "role": "link",
+    "name": "As shots rang out, a photographer risked his life"
+  },
+  {
+    "id": "441",
+    "parent": "440",
+    "role": "link",
+    "name": "Should my husband stop playing the system?"
+  },
+  {
+    "id": "460",
+    "parent": "459",
+    "role": "link",
+    "name": "On scaffolding, staying punk and 250mph racing"
+  },
+  {
+    "id": "1293",
+    "parent": "1291",
+    "role": "link",
+    "name": "Stateside with Kai and Carter Why the debate over a subway killing misses the point"
+  },
+  {
+    "id": "1563",
+    "parent": "1561",
+    "role": "link",
+    "name": "From the sublime to the meticulous The year in classical recordings"
+  },
+  {
+    "id": "1901",
+    "parent": "1900",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "1988",
+    "parent": "1984",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "2244",
+    "parent": "2242",
+    "role": "link",
+    "name": "Aston Villa Emery delivers major boost by signing new contract to 2031"
+  },
+  {
+    "id": "44",
+    "parent": "2250",
+    "role": "link",
+    "name": "Real Madrid Mourinho haunts Arsenal as unlikely renaissance reaches new peak"
+  },
+  {
+    "id": "2259",
+    "parent": "2257",
+    "role": "link",
+    "name": "Premier League Five forgotten players who should make a move in January"
+  },
+  {
+    "id": "2267",
+    "parent": "2265",
+    "role": "link",
+    "name": "Football Daily Madrid ruthlessly ‘exploit Arsenal’s DNA’ after self-sabotage"
+  },
+  {
+    "id": "2320",
+    "parent": "2318",
+    "role": "link",
+    "name": "Sean Ingle I went to play Magnus Carlsen – and faced a seven-year-old instead"
+  },
+  {
+    "id": "2363",
+    "parent": "2361",
+    "role": "link",
+    "name": "Cricket England told to stay alert after shootout near hotel as Gay suffers injury scare"
+  },
+  {
+    "id": "2417",
+    "parent": "2415",
+    "role": "link",
+    "name": "Meet the judges How we ranked this year's 100 best female players in the world"
+  },
+  {
+    "id": "2425",
+    "parent": "2423",
+    "role": "link",
+    "name": "England Williamson relishing World Cup 2027 trip and backroom boost"
+  },
+  {
+    "id": "2731",
+    "parent": "2729",
+    "role": "link",
+    "name": "Russia-Ukraine war at a glance Russian missiles hammer Kyiv and Dnipro as Putin vows to fight on"
+  },
+  {
+    "id": "4023",
+    "parent": "4021",
+    "role": "link",
+    "name": "Bad cold, flu, Covid or mystery virus? Why are so many Britons getting sick?"
+  },
+  {
+    "id": "1506",
+    "parent": "1501",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "1546",
+    "parent": "1545",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "1594",
+    "parent": "1593",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "1661",
+    "parent": "1660",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "1811",
+    "parent": "1806",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "2073",
+    "parent": "2068",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "2226",
+    "parent": "2221",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "2303",
+    "parent": "2298",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "2399",
+    "parent": "2398",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "2687",
+    "parent": "2682",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "3964",
+    "parent": "3963",
+    "role": "link",
+    "name": "Flu, Covid or a mystery virus? Why is everyone ill?"
+  },
+  {
+    "id": "920",
+    "parent": "918",
+    "role": "link",
+    "name": "Benjamin Netanyahu After three decades and two comebacks, is this the end of Netanyahu’s political"
+  },
+  {
+    "id": "1211",
+    "parent": "1209",
+    "role": "link",
+    "name": "Australia Why a photographer risked his own life to document the Bondi terror attack"
+  },
+  {
+    "id": "1427",
+    "parent": "1426",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "1945",
+    "parent": "1941",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "2143",
+    "parent": "2141",
+    "role": "link",
+    "name": "'A big feat' Joshua fights Fury to keep memory of late friends alive after traumatic crash"
+  },
+  {
+    "id": "2151",
+    "parent": "2149",
+    "role": "link",
+    "name": "Explainer Fury v Joshua: what’s at stake and how to watch the fight"
+  },
+  {
+    "id": "2159",
+    "parent": "2157",
+    "role": "link",
+    "name": "Donald McRae What really happened when Fury and Joshua sparred in 2010?"
+  },
+  {
+    "id": "2469",
+    "parent": "2465",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "2507",
+    "parent": "2503",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "2545",
+    "parent": "2541",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "2640",
+    "parent": "2638",
+    "role": "link",
+    "name": "Explained Who is Vincent Bolloré, the billionaire who got slapped?"
+  },
+  {
+    "id": "3170",
+    "parent": "3169",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "3378",
+    "parent": "3377",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "3453",
+    "parent": "3452",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "3492",
+    "parent": "3491",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "3540",
+    "parent": "3539",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "54",
+    "parent": "3754",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "4008",
+    "parent": "4007",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "4068",
+    "parent": "4067",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "4138",
+    "parent": "4137",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "4225",
+    "parent": "4224",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "4498",
+    "parent": "4497",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "4533",
+    "parent": "4532",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "4572",
+    "parent": "4571",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "4652",
+    "parent": "4651",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "4719",
+    "parent": "4718",
+    "role": "link",
+    "name": "comments"
+  },
+  {
+    "id": "3955",
+    "parent": "3954",
+    "role": "button"
+  },
+  {
+    "id": "4797",
+    "parent": "4796",
+    "role": "link",
+    "name": "comments"
+  }
+]

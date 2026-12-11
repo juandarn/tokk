@@ -1,0 +1,1377 @@
+[
+  {
+    "id": "73",
+    "parent": "159",
+    "role": "banner"
+  },
+  {
+    "id": "76",
+    "parent": "159",
+    "role": "navigation"
+  },
+  {
+    "id": "78",
+    "parent": "159",
+    "role": "main"
+  },
+  {
+    "id": "164",
+    "parent": "163",
+    "role": "link",
+    "name": "Skip to content"
+  },
+  {
+    "id": "2938",
+    "parent": "2937",
+    "role": "button",
+    "name": "Follow BBC on x"
+  },
+  {
+    "id": "2941",
+    "parent": "2937",
+    "role": "button",
+    "name": "Follow BBC on facebook"
+  },
+  {
+    "id": "2944",
+    "parent": "2937",
+    "role": "button",
+    "name": "Follow BBC on instagram"
+  },
+  {
+    "id": "2947",
+    "parent": "2937",
+    "role": "button",
+    "name": "Follow BBC on tiktok"
+  },
+  {
+    "id": "2950",
+    "parent": "2937",
+    "role": "button",
+    "name": "Follow BBC on linkedin"
+  },
+  {
+    "id": "2953",
+    "parent": "2937",
+    "role": "button",
+    "name": "Follow BBC on youtube"
+  },
+  {
+    "id": "177",
+    "parent": "176",
+    "role": "button",
+    "name": "Open menu"
+  },
+  {
+    "id": "11",
+    "parent": "3",
+    "role": "navigation"
+  },
+  {
+    "id": "2716",
+    "parent": "2715",
+    "role": "link",
+    "name": "British Broadcasting Corporation"
+  },
+  {
+    "id": "2720",
+    "parent": "2719",
+    "role": "navigation",
+    "name": "Footer navigation"
+  },
+  {
+    "id": "2957",
+    "parent": "2956",
+    "role": "navigation"
+  },
+  {
+    "id": "3006",
+    "parent": "3004",
+    "role": "link",
+    "name": "Read about our approach to external linking."
+  },
+  {
+    "id": "192",
+    "parent": "191",
+    "role": "link",
+    "name": "Register"
+  },
+  {
+    "id": "197",
+    "parent": "196",
+    "role": "link",
+    "name": "Sign In"
+  },
+  {
+    "id": "2788",
+    "parent": "2787",
+    "role": "button",
+    "name": "BBC in other languages"
+  },
+  {
+    "id": "186",
+    "parent": "185",
+    "role": "link",
+    "name": "British Broadcasting Corporation"
+  },
+  {
+    "id": "193",
+    "parent": "192",
+    "role": "button",
+    "name": "Register"
+  },
+  {
+    "id": "198",
+    "parent": "197",
+    "role": "button",
+    "name": "Sign In"
+  },
+  {
+    "id": "208",
+    "parent": "207",
+    "role": "link",
+    "name": "Home"
+  },
+  {
+    "id": "212",
+    "parent": "211",
+    "role": "link",
+    "name": "News"
+  },
+  {
+    "id": "216",
+    "parent": "215",
+    "role": "link",
+    "name": "Sport"
+  },
+  {
+    "id": "220",
+    "parent": "219",
+    "role": "link",
+    "name": "Business"
+  },
+  {
+    "id": "224",
+    "parent": "223",
+    "role": "link",
+    "name": "Technology"
+  },
+  {
+    "id": "228",
+    "parent": "227",
+    "role": "link",
+    "name": "Health"
+  },
+  {
+    "id": "13",
+    "parent": "230",
+    "role": "link",
+    "name": "Culture"
+  },
+  {
+    "id": "15",
+    "parent": "232",
+    "role": "link",
+    "name": "Arts"
+  },
+  {
+    "id": "17",
+    "parent": "234",
+    "role": "link",
+    "name": "Travel"
+  },
+  {
+    "id": "19",
+    "parent": "236",
+    "role": "link",
+    "name": "Earth"
+  },
+  {
+    "id": "22",
+    "parent": "238",
+    "role": "link",
+    "name": "Audio"
+  },
+  {
+    "id": "24",
+    "parent": "240",
+    "role": "link",
+    "name": "Video"
+  },
+  {
+    "id": "26",
+    "parent": "242",
+    "role": "link",
+    "name": "Live"
+  },
+  {
+    "id": "563",
+    "parent": "562",
+    "role": "button",
+    "name": "Previous Page"
+  },
+  {
+    "id": "566",
+    "parent": "562",
+    "role": "button",
+    "name": "Next Page"
+  },
+  {
+    "id": "928",
+    "parent": "927",
+    "role": "link",
+    "name": "FIXING THE PLANET"
+  },
+  {
+    "id": "973",
+    "parent": "972",
+    "role": "link",
+    "name": "MORE NEWS"
+  },
+  {
+    "id": "1169",
+    "parent": "1168",
+    "role": "link",
+    "name": "WINTER TRAVEL GUIDE"
+  },
+  {
+    "id": "1238",
+    "parent": "1237",
+    "role": "button",
+    "name": "Previous Page"
+  },
+  {
+    "id": "1241",
+    "parent": "1237",
+    "role": "button",
+    "name": "Next Page"
+  },
+  {
+    "id": "1393",
+    "parent": "1392",
+    "role": "link",
+    "name": "CULTURE"
+  },
+  {
+    "id": "1430",
+    "parent": "1429",
+    "role": "link",
+    "name": "HEALTH"
+  },
+  {
+    "id": "1469",
+    "parent": "1468",
+    "role": "link",
+    "name": "US \u0026 CANADA NEWS"
+  },
+  {
+    "id": "1521",
+    "parent": "1520",
+    "role": "link",
+    "name": "MORE WORLD NEWS"
+  },
+  {
+    "id": "1574",
+    "parent": "1573",
+    "role": "link",
+    "name": "BUSINESS"
+  },
+  {
+    "id": "1626",
+    "parent": "1625",
+    "role": "link",
+    "name": "TECHNOLOGY"
+  },
+  {
+    "id": "1687",
+    "parent": "1686",
+    "role": "button",
+    "name": "Previous Page"
+  },
+  {
+    "id": "1690",
+    "parent": "1686",
+    "role": "button",
+    "name": "Next Page"
+  },
+  {
+    "id": "2064",
+    "parent": "2063",
+    "role": "link",
+    "name": "SPORT"
+  },
+  {
+    "id": "2116",
+    "parent": "2115",
+    "role": "link",
+    "name": "HEALTH"
+  },
+  {
+    "id": "2169",
+    "parent": "2168",
+    "role": "link",
+    "name": "CULTURE"
+  },
+  {
+    "id": "2221",
+    "parent": "2220",
+    "role": "link",
+    "name": "TRAVEL"
+  },
+  {
+    "id": "2277",
+    "parent": "2276",
+    "role": "link",
+    "name": "BBC SELECT"
+  },
+  {
+    "id": "2326",
+    "parent": "2325",
+    "role": "link",
+    "name": "ARTS"
+  },
+  {
+    "id": "2378",
+    "parent": "2377",
+    "role": "link",
+    "name": "EARTH"
+  },
+  {
+    "id": "2431",
+    "parent": "2430",
+    "role": "link",
+    "name": "VIDEO"
+  },
+  {
+    "id": "2496",
+    "parent": "2495",
+    "role": "link",
+    "name": "WORLD'S TABLE"
+  },
+  {
+    "id": "402",
+    "parent": "401",
+    "role": "link",
+    "name": "Former military chief Gadi Eisenkot, leader of the Yashar party, waves an Israeli flag following the"
+  },
+  {
+    "id": "420",
+    "parent": "419",
+    "role": "link",
+    "name": "Don McLean performs on stage with a guitar. He is wearing a black leather jacket. Don McLean, singer"
+  },
+  {
+    "id": "440",
+    "parent": "439",
+    "role": "link",
+    "name": "Analysis: Putin puts on relaxed front during annual phone-in despite Ukraine losses There was a trad"
+  },
+  {
+    "id": "456",
+    "parent": "455",
+    "role": "link",
+    "name": "'We don't need cowardly public figures': China celebrities urged to condemn killing of New York chef"
+  },
+  {
+    "id": "472",
+    "parent": "471",
+    "role": "link",
+    "name": "Watch: BBC inside court as Thomas Markle pleads not guilty The BBC's Shaimaa Khalil was in the room "
+  },
+  {
+    "id": "493",
+    "parent": "492",
+    "role": "link",
+    "name": "AI firms want Australia to change copyright laws - artists are crying foul Artists fear the changes "
+  },
+  {
+    "id": "521",
+    "parent": "520",
+    "role": "link",
+    "name": "A laptop on fire against a blue background (Credit: BBC/ Serenity Strull/ Getty Images) The AI 'hack"
+  },
+  {
+    "id": "536",
+    "parent": "535",
+    "role": "link",
+    "name": "A circular stone enclosure with T-shaped pillars at the Göbekli Tepe archaeological site in Turkey "
+  },
+  {
+    "id": "556",
+    "parent": "555",
+    "role": "link",
+    "name": "RECOMMENDED AUDIO"
+  },
+  {
+    "id": "947",
+    "parent": "946",
+    "role": "link",
+    "name": "How to slash bills and emissions at home Most homeowners want more efficient houses, but is it bette"
+  },
+  {
+    "id": "993",
+    "parent": "992",
+    "role": "link",
+    "name": "Huang says Nvidia will overhaul chip sales model amid smuggling concerns Huang's remarks to US lawma"
+  },
+  {
+    "id": "1012",
+    "parent": "1011",
+    "role": "link",
+    "name": "image unavailable A Sotheby’s employee adjusts Princess Diana's \"Revenge Dress\" by Greek designer "
+  },
+  {
+    "id": "1035",
+    "parent": "1034",
+    "role": "link",
+    "name": "Data of 1.7 million passengers stolen in Singapore Changi airport hack The airport is now warning pa"
+  },
+  {
+    "id": "1053",
+    "parent": "1052",
+    "role": "link",
+    "name": "India-Bangladesh water treaty set to expire with no deal in sight Bangladesh accuses India of stalli"
+  },
+  {
+    "id": "1073",
+    "parent": "1072",
+    "role": "link",
+    "name": "image unavailable Police standing outside US consulate in Karachi with US flag visible Men posing as"
+  },
+  {
+    "id": "1096",
+    "parent": "1095",
+    "role": "link",
+    "name": "image unavailable A groups of five colleagues standing in a bar, holding drinks, smiling and talking"
+  },
+  {
+    "id": "1119",
+    "parent": "1118",
+    "role": "link",
+    "name": "image unavailable Rasmus Wallbridge wears a dark green jumper, chain link necklace and silver-rimmed"
+  },
+  {
+    "id": "1142",
+    "parent": "1141",
+    "role": "link",
+    "name": "image unavailable Forest officials transport a trained kumki elephant to Arignar Anna Zoological Par"
+  },
+  {
+    "id": "1177",
+    "parent": "1176",
+    "role": "link",
+    "name": "image unavailable Someone skiing down a slope in a short sleeved shirt (Credit: Arizona Snowbowl) Th"
+  },
+  {
+    "id": "1193",
+    "parent": "1192",
+    "role": "link",
+    "name": "image unavailable Turin's city skyline with the Mole Antonelliana rising above historic rooftops, wi"
+  },
+  {
+    "id": "1209",
+    "parent": "1208",
+    "role": "link",
+    "name": "image unavailable Snow-covered mountains rise behind a row of historic log cabins in Ashcroft, Color"
+  },
+  {
+    "id": "1231",
+    "parent": "1230",
+    "role": "link",
+    "name": "MUST WATCH"
+  },
+  {
+    "id": "1413",
+    "parent": "1412",
+    "role": "link",
+    "name": "Dune: Part Three is 'shockingly bleak' ★★★☆☆ Denis Villeneuve's closing instalment makes T"
+  },
+  {
+    "id": "1450",
+    "parent": "1449",
+    "role": "link",
+    "name": "Embracing solitude can enhance your mental health 'Loneliness influencers' celebrate time spent alon"
+  },
+  {
+    "id": "1477",
+    "parent": "1476",
+    "role": "link",
+    "name": "image unavailable Gummies being held in a hand What to know about the new US ban on popular hemp pro"
+  },
+  {
+    "id": "1493",
+    "parent": "1492",
+    "role": "link",
+    "name": "Thomas Markle pleads not guilty in Los Angeles on charges of possessing child sex abuse images"
+  },
+  {
+    "id": "1501",
+    "parent": "1500",
+    "role": "link",
+    "name": "Canada has been quietly building its first ever foreign spy service, Carney says"
+  },
+  {
+    "id": "1509",
+    "parent": "1508",
+    "role": "link",
+    "name": "Luigi Mangione must face state murder trial, New York court rules"
+  },
+  {
+    "id": "1529",
+    "parent": "1528",
+    "role": "link",
+    "name": "image unavailable People walk past a shop front reading \"Woolworths\" PM reassures Australians as cyb"
+  },
+  {
+    "id": "1545",
+    "parent": "1544",
+    "role": "link",
+    "name": "Gunmen kill teacher and abduct students in Nigeria school raid"
+  },
+  {
+    "id": "1553",
+    "parent": "1552",
+    "role": "link",
+    "name": "Ukrainian strike on Russian city of Taganrog kills 14, authorities say"
+  },
+  {
+    "id": "1561",
+    "parent": "1560",
+    "role": "link",
+    "name": "Weekly quiz: How much did Diana's 'revenge dress' sell for at auction?"
+  },
+  {
+    "id": "1582",
+    "parent": "1581",
+    "role": "link",
+    "name": "image unavailable A biscuit tin decorated with Christmas scenes. It has a dome on the top containing"
+  },
+  {
+    "id": "1598",
+    "parent": "1597",
+    "role": "link",
+    "name": "US inflation steady at 3.7% - here's what is happening with prices"
+  },
+  {
+    "id": "1606",
+    "parent": "1605",
+    "role": "link",
+    "name": "More teetotallers, more trade wars - the woes facing California's wine industry"
+  },
+  {
+    "id": "1614",
+    "parent": "1613",
+    "role": "link",
+    "name": "Anthropic tries to block Claude AI from being used to crack security systems"
+  },
+  {
+    "id": "1634",
+    "parent": "1633",
+    "role": "link",
+    "name": "image unavailable Hands typing on a black laptop Hargreaves Lansdown customers struggle to access ch"
+  },
+  {
+    "id": "1650",
+    "parent": "1649",
+    "role": "link",
+    "name": "Nvidia cuts Jensen Huang's pay to $1 and warns of potential fines after alleged China spy scandal"
+  },
+  {
+    "id": "1658",
+    "parent": "1657",
+    "role": "link",
+    "name": "Ofcom not 'shying away from fight' with tech firms on under-16s social media ban"
+  },
+  {
+    "id": "1666",
+    "parent": "1665",
+    "role": "link",
+    "name": "Businesses told to patch systems over vulnerability in Microsoft software"
+  },
+  {
+    "id": "1680",
+    "parent": "1679",
+    "role": "link",
+    "name": "LATEST SPORT AUDIO"
+  },
+  {
+    "id": "2072",
+    "parent": "2071",
+    "role": "link",
+    "name": "image unavailable Tyson Fury and Anthony Joshua face off after the news conference at the ICC Wales "
+  },
+  {
+    "id": "2088",
+    "parent": "2087",
+    "role": "link",
+    "name": "San Siro day out turns into nightmare, but Sunderland 'still growing'"
+  },
+  {
+    "id": "2096",
+    "parent": "2095",
+    "role": "link",
+    "name": "Will Celtic take Europa League chance after another late winner?"
+  },
+  {
+    "id": "2104",
+    "parent": "2103",
+    "role": "link",
+    "name": "Fired-up Fury refuses to shake Joshua's hand at weigh-in"
+  },
+  {
+    "id": "2124",
+    "parent": "2123",
+    "role": "link",
+    "name": "image unavailable A woman sucks in her cheeks to pull a face at a baby she is holding in front of he"
+  },
+  {
+    "id": "2140",
+    "parent": "2139",
+    "role": "link",
+    "name": "The people speaking different languages during brain surgery"
+  },
+  {
+    "id": "2148",
+    "parent": "2147",
+    "role": "link",
+    "name": "Make work feel effortless. Here’s how to unlock your 'flow' state"
+  },
+  {
+    "id": "2156",
+    "parent": "2155",
+    "role": "link",
+    "name": "The 'quantum tech' sensing mood from tiny movements"
+  },
+  {
+    "id": "2177",
+    "parent": "2176",
+    "role": "link",
+    "name": "image unavailable Justice members Gaspard Augé and Xavier de Rosnay sit on a leather sofa at the le"
+  },
+  {
+    "id": "2193",
+    "parent": "2192",
+    "role": "link",
+    "name": "BBC announces Peter McDougall tribute night"
+  },
+  {
+    "id": "2201",
+    "parent": "2200",
+    "role": "link",
+    "name": "'Today I'm delivering post in Orkney - tomorrow we play the Hydro'"
+  },
+  {
+    "id": "2209",
+    "parent": "2208",
+    "role": "link",
+    "name": "Tributes pour in for TV presenter Eamonn Holmes after he dies aged 67"
+  },
+  {
+    "id": "2229",
+    "parent": "2228",
+    "role": "link",
+    "name": "image unavailable A woman in a blue and white sweater holds a scaly ant-eater in her two hands (Cred"
+  },
+  {
+    "id": "2245",
+    "parent": "2244",
+    "role": "link",
+    "name": "The myth of the 'Spanish lisp': Why some Spaniards use a 'th' sound"
+  },
+  {
+    "id": "2253",
+    "parent": "2252",
+    "role": "link",
+    "name": "'Don't try to fight the season': Julmys, the Swedish art of 'Christmas cosiness'"
+  },
+  {
+    "id": "2261",
+    "parent": "2260",
+    "role": "link",
+    "name": "Ohitorisama: The Japanese art of dining alone - and why it's something to savour"
+  },
+  {
+    "id": "2301",
+    "parent": "2300",
+    "role": "link",
+    "name": "Florence Pugh has always been able to nail an accent Florence Pugh tells Graham Norton that, aged si"
+  },
+  {
+    "id": "2334",
+    "parent": "2333",
+    "role": "link",
+    "name": "image unavailable The book covers of The Disappearers, Black Bag and Switzy (Credit: Penguin/ John M"
+  },
+  {
+    "id": "2350",
+    "parent": "2349",
+    "role": "link",
+    "name": "The details that could unlock the mystery of Van Eyck's 1434 masterpiece"
+  },
+  {
+    "id": "2358",
+    "parent": "2357",
+    "role": "link",
+    "name": "Heiress Peggy Guggenheim scandalised high society – and transformed modern art"
+  },
+  {
+    "id": "2366",
+    "parent": "2365",
+    "role": "link",
+    "name": "Radical or snobby? Virginia Woolf’s bohemian British artists still stirring debate"
+  },
+  {
+    "id": "2386",
+    "parent": "2385",
+    "role": "link",
+    "name": "image unavailable Aerial view of a sinkhole surrounded by strips of protective matting in the Canadi"
+  },
+  {
+    "id": "2402",
+    "parent": "2401",
+    "role": "link",
+    "name": "Six giant prehistoric bugs that once roamed the planet"
+  },
+  {
+    "id": "2410",
+    "parent": "2409",
+    "role": "link",
+    "name": "Phones, cars and batteries: China is flexing its grip on the world's rare earth metals"
+  },
+  {
+    "id": "2418",
+    "parent": "2417",
+    "role": "link",
+    "name": "Walrus whiskers and frozen lily pads: Nine extraordinary images of nature in winter"
+  },
+  {
+    "id": "2439",
+    "parent": "2438",
+    "role": "link",
+    "name": "image unavailable Elizabeth II's Coronation gown The symbolism stitched into Elizabeth II's Coronati"
+  },
+  {
+    "id": "2459",
+    "parent": "2458",
+    "role": "link",
+    "name": "Meet Brazil's internet-famous giant rodents"
+  },
+  {
+    "id": "2470",
+    "parent": "2469",
+    "role": "link",
+    "name": "Inside the world of gravity-powered racing"
+  },
+  {
+    "id": "2481",
+    "parent": "2480",
+    "role": "link",
+    "name": "'My entire lifestyle is dangerous'"
+  },
+  {
+    "id": "2504",
+    "parent": "2503",
+    "role": "link",
+    "name": "image unavailable The Italian bread that can last for a year As governments urge households to stock"
+  },
+  {
+    "id": "2520",
+    "parent": "2519",
+    "role": "link",
+    "name": "Why are so many Thai restaurants hidden in London pubs?"
+  },
+  {
+    "id": "2528",
+    "parent": "2527",
+    "role": "link",
+    "name": "The world's top 'cities to watch' in 2026"
+  },
+  {
+    "id": "2536",
+    "parent": "2535",
+    "role": "link",
+    "name": "How Italy's guiltiest food ritual went public"
+  },
+  {
+    "id": "2568",
+    "parent": "2567",
+    "role": "link",
+    "name": "The best of the BBC, delivered to you Get news and insights with BBC newsletters, sent direct to you"
+  },
+  {
+    "id": "2586",
+    "parent": "2585",
+    "role": "link",
+    "name": "image unavailable Sign up to Tech Decoded Sign up to Tech Decoded Decode the biggest developments in"
+  },
+  {
+    "id": "2602",
+    "parent": "2601",
+    "role": "link",
+    "name": "image unavailable Read our News Briefing Read our News Briefing News for every schedule. Bookend you"
+  },
+  {
+    "id": "2618",
+    "parent": "2617",
+    "role": "link",
+    "name": "image unavailable Sign up to World of Business Sign up to World of Business Gain the leading edge wi"
+  },
+  {
+    "id": "2634",
+    "parent": "2633",
+    "role": "link",
+    "name": "image unavailable Get The Essential List Get The Essential List The week's best stories, handpicked "
+  },
+  {
+    "id": "2650",
+    "parent": "2649",
+    "role": "link",
+    "name": "image unavailable Stream the best of British TV Stream the best of British TV Endlessly entertaining"
+  },
+  {
+    "id": "2666",
+    "parent": "2665",
+    "role": "link",
+    "name": "image unavailable Watch Documentaries Watch Documentaries Watch critically acclaimed and award-winni"
+  },
+  {
+    "id": "2682",
+    "parent": "2681",
+    "role": "link",
+    "name": "image unavailable Download the BBC app Download the BBC app Click here to download the BBC app for A"
+  },
+  {
+    "id": "2698",
+    "parent": "2697",
+    "role": "link",
+    "name": "image unavailable Register for a BBC account Register for a BBC account Don't have time to read ever"
+  },
+  {
+    "id": "2724",
+    "parent": "2723",
+    "role": "link",
+    "name": "Home"
+  },
+  {
+    "id": "2728",
+    "parent": "2727",
+    "role": "link",
+    "name": "News"
+  },
+  {
+    "id": "2732",
+    "parent": "2731",
+    "role": "link",
+    "name": "Sport"
+  },
+  {
+    "id": "2736",
+    "parent": "2735",
+    "role": "link",
+    "name": "Business"
+  },
+  {
+    "id": "2740",
+    "parent": "2739",
+    "role": "link",
+    "name": "Technology"
+  },
+  {
+    "id": "2744",
+    "parent": "2743",
+    "role": "link",
+    "name": "Health"
+  },
+  {
+    "id": "2748",
+    "parent": "2747",
+    "role": "link",
+    "name": "Culture"
+  },
+  {
+    "id": "2752",
+    "parent": "2751",
+    "role": "link",
+    "name": "Arts"
+  },
+  {
+    "id": "2756",
+    "parent": "2755",
+    "role": "link",
+    "name": "Travel"
+  },
+  {
+    "id": "2760",
+    "parent": "2759",
+    "role": "link",
+    "name": "Earth"
+  },
+  {
+    "id": "2764",
+    "parent": "2763",
+    "role": "link",
+    "name": "Audio"
+  },
+  {
+    "id": "2768",
+    "parent": "2767",
+    "role": "link",
+    "name": "Video"
+  },
+  {
+    "id": "2772",
+    "parent": "2771",
+    "role": "link",
+    "name": "Live"
+  },
+  {
+    "id": "2776",
+    "parent": "2775",
+    "role": "link",
+    "name": "Weather"
+  },
+  {
+    "id": "2780",
+    "parent": "2779",
+    "role": "link",
+    "name": "BBC Shop"
+  },
+  {
+    "id": "2784",
+    "parent": "2783",
+    "role": "link",
+    "name": "BritBox"
+  },
+  {
+    "id": "2961",
+    "parent": "2960",
+    "role": "link",
+    "name": "Terms of Use"
+  },
+  {
+    "id": "2965",
+    "parent": "2964",
+    "role": "link",
+    "name": "About the BBC"
+  },
+  {
+    "id": "2969",
+    "parent": "2968",
+    "role": "link",
+    "name": "Privacy Policy"
+  },
+  {
+    "id": "2973",
+    "parent": "2972",
+    "role": "link",
+    "name": "Cookies"
+  },
+  {
+    "id": "2977",
+    "parent": "2976",
+    "role": "link",
+    "name": "Do not share or sell my info"
+  },
+  {
+    "id": "2981",
+    "parent": "2980",
+    "role": "link",
+    "name": "Accessibility Help"
+  },
+  {
+    "id": "2985",
+    "parent": "2984",
+    "role": "link",
+    "name": "Contact the BBC"
+  },
+  {
+    "id": "2989",
+    "parent": "2988",
+    "role": "link",
+    "name": "Advertise with us"
+  },
+  {
+    "id": "2993",
+    "parent": "2992",
+    "role": "link",
+    "name": "BBC.com Help \u0026 FAQs"
+  },
+  {
+    "id": "2997",
+    "parent": "2996",
+    "role": "link",
+    "name": "Content Index"
+  },
+  {
+    "id": "3001",
+    "parent": "3000",
+    "role": "link",
+    "name": "Set Preferred Source"
+  },
+  {
+    "id": "574",
+    "parent": "573",
+    "role": "link",
+    "name": "Audio: The Global Story - The fake transcript that could upend the Ukraine peace talks"
+  },
+  {
+    "id": "603",
+    "parent": "602",
+    "role": "link",
+    "name": "Audio: Global News Podcast - 2027 is predicted to be hottest year on record"
+  },
+  {
+    "id": "632",
+    "parent": "631",
+    "role": "link",
+    "name": "Audio: The Documentary Podcast - The man who climbed Everest without legs"
+  },
+  {
+    "id": "661",
+    "parent": "660",
+    "role": "link",
+    "name": "Audio: The Interview - Ismail Ahmed, WorldRemit founder: migrants are in debt over remittance"
+  },
+  {
+    "id": "690",
+    "parent": "689",
+    "role": "link",
+    "name": "Audio: Business Daily - Taking Stock: US interest rates rise and, one year on, what has Australia's "
+  },
+  {
+    "id": "719",
+    "parent": "718",
+    "role": "link",
+    "name": "Audio: Witness History - Making the Lord of the Rings film series"
+  },
+  {
+    "id": "748",
+    "parent": "747",
+    "role": "link",
+    "name": "Audio: The Documentary Podcast - UAE and Saudi Arabia: From partners to rivals - part two"
+  },
+  {
+    "id": "777",
+    "parent": "776",
+    "role": "link",
+    "name": "Audio: Business Daily - Power players: Will AI lead to more hacks?"
+  },
+  {
+    "id": "806",
+    "parent": "805",
+    "role": "link",
+    "name": "Audio: Americast - Why is AOC not running for president... and do the Democrats need her?"
+  },
+  {
+    "id": "835",
+    "parent": "834",
+    "role": "link",
+    "name": "Audio: The Interface - Cryptography is cracking: is your data safe?"
+  },
+  {
+    "id": "864",
+    "parent": "863",
+    "role": "link",
+    "name": "Audio: Witness History - The Sea Stallion: Sailing a Viking longship"
+  },
+  {
+    "id": "893",
+    "parent": "892",
+    "role": "link",
+    "name": "Audio: The Documentary Podcast - The maths makeover"
+  },
+  {
+    "id": "986",
+    "parent": "985",
+    "role": "link",
+    "name": "image unavailable Jensen Huang walking on Capitol Hill surrounding by Capitol Hill police officers"
+  },
+  {
+    "id": "1248",
+    "parent": "1247",
+    "role": "link",
+    "name": "image unavailable Don McLean is seen. Looking back at the career of American Pie singer Don McLean U"
+  },
+  {
+    "id": "1271",
+    "parent": "1270",
+    "role": "link",
+    "name": "image unavailable Split-screen image showing correspondent Jon Donnison on the left, and Gadi Eisenk"
+  },
+  {
+    "id": "1294",
+    "parent": "1293",
+    "role": "link",
+    "name": "image unavailable A composite of Steve Rosenberg and Vladimir Putin What Russians wanted to know fro"
+  },
+  {
+    "id": "1317",
+    "parent": "1316",
+    "role": "link",
+    "name": "image unavailable On the left, Bernd Debusmann wearing a red tie; on the right, Trump holds a plague"
+  },
+  {
+    "id": "1340",
+    "parent": "1339",
+    "role": "link",
+    "name": "image unavailable A split screen. Left, Luigi Mangione in a suit looking off-camera. Right, woman wi"
+  },
+  {
+    "id": "1363",
+    "parent": "1362",
+    "role": "link",
+    "name": "image unavailable Composite image of Katy Watson and a boy looking at his phone Has Australia's unde"
+  },
+  {
+    "id": "1406",
+    "parent": "1405",
+    "role": "link",
+    "name": "image unavailable Timothée Chalamet in Dune: Part Three (Credit: Warner Bros Pictures)"
+  },
+  {
+    "id": "1443",
+    "parent": "1442",
+    "role": "link",
+    "name": "image unavailable A person sitting on windswept bench looking out to sea (Credit: Getty Images)"
+  },
+  {
+    "id": "1698",
+    "parent": "1697",
+    "role": "link",
+    "name": "Audio: Football Daily - Unai Emery’s Aston Villa dynasty continues"
+  },
+  {
+    "id": "1728",
+    "parent": "1727",
+    "role": "link",
+    "name": "Audio: Test Match Special - New Zealand battle back, Heather Knight retires and what to expect for E"
+  },
+  {
+    "id": "1758",
+    "parent": "1757",
+    "role": "link",
+    "name": "Audio: Football Daily - Should Konsa be benched? And will Arsenal finish in the Top 8?"
+  },
+  {
+    "id": "1788",
+    "parent": "1787",
+    "role": "link",
+    "name": "Audio: Test Match Special - Cummins booed, a batting star is born, and Glenn McGrath on Australia’"
+  },
+  {
+    "id": "1818",
+    "parent": "1817",
+    "role": "link",
+    "name": "Audio: More than the Score - Are pubs still the heart of darts?"
+  },
+  {
+    "id": "1848",
+    "parent": "1847",
+    "role": "link",
+    "name": "Audio: Football Daily - PSG snatch late draw at Villa \u0026 are Man Utd slowly improving?"
+  },
+  {
+    "id": "1878",
+    "parent": "1877",
+    "role": "link",
+    "name": "Audio: Football Daily - MNC: Is this the lowest quality title race in years?"
+  },
+  {
+    "id": "1908",
+    "parent": "1907",
+    "role": "link",
+    "name": "Audio: Rugby Union Weekly - A tale of two Baths"
+  },
+  {
+    "id": "1938",
+    "parent": "1937",
+    "role": "link",
+    "name": "Audio: BBC Women's Football Weekly - Wiegman’s evolving Lionesses \u0026 a new London rivalry in the WS"
+  },
+  {
+    "id": "10",
+    "parent": "1967",
+    "role": "link",
+    "name": "Audio: Football Daily - Why did Manchester United fans really protest?"
+  },
+  {
+    "id": "1997",
+    "parent": "1996",
+    "role": "link",
+    "name": "Audio: F1: Chequered Flag - Abu Dhabi GP Review: Verstappen’s Perfect Ending"
+  },
+  {
+    "id": "2027",
+    "parent": "2026",
+    "role": "link",
+    "name": "Audio: BBC Women's Football Weekly - Is Lucy Bronze England’s greatest female footballer?"
+  },
+  {
+    "id": "384",
+    "parent": "383",
+    "role": "link",
+    "name": "Netanyahu ousted as Israel's PM after Gadi Eisenkot wins confidence vote"
+  },
+  {
+    "id": "591",
+    "parent": "86",
+    "role": "button",
+    "name": "Save"
+  },
+  {
+    "id": "620",
+    "parent": "88",
+    "role": "button",
+    "name": "Save"
+  },
+  {
+    "id": "649",
+    "parent": "90",
+    "role": "button",
+    "name": "Save"
+  },
+  {
+    "id": "678",
+    "parent": "92",
+    "role": "button",
+    "name": "Save"
+  },
+  {
+    "id": "707",
+    "parent": "94",
+    "role": "button",
+    "name": "Save"
+  },
+  {
+    "id": "736",
+    "parent": "96",
+    "role": "button",
+    "name": "Save"
+  },
+  {
+    "id": "765",
+    "parent": "98",
+    "role": "button",
+    "name": "Save"
+  },
+  {
+    "id": "794",
+    "parent": "100",
+    "role": "button",
+    "name": "Save"
+  },
+  {
+    "id": "823",
+    "parent": "102",
+    "role": "button",
+    "name": "Save"
+  },
+  {
+    "id": "852",
+    "parent": "104",
+    "role": "button",
+    "name": "Save"
+  },
+  {
+    "id": "881",
+    "parent": "106",
+    "role": "button",
+    "name": "Save"
+  },
+  {
+    "id": "910",
+    "parent": "108",
+    "role": "button",
+    "name": "Save"
+  },
+  {
+    "id": "941",
+    "parent": "940",
+    "role": "link",
+    "name": "How to slash bills and emissions at home"
+  },
+  {
+    "id": "1716",
+    "parent": "117",
+    "role": "button",
+    "name": "Save"
+  },
+  {
+    "id": "1746",
+    "parent": "119",
+    "role": "button",
+    "name": "Save"
+  },
+  {
+    "id": "1776",
+    "parent": "121",
+    "role": "button",
+    "name": "Save"
+  },
+  {
+    "id": "1806",
+    "parent": "123",
+    "role": "button",
+    "name": "Save"
+  },
+  {
+    "id": "1836",
+    "parent": "125",
+    "role": "button",
+    "name": "Save"
+  },
+  {
+    "id": "1866",
+    "parent": "127",
+    "role": "button",
+    "name": "Save"
+  },
+  {
+    "id": "1896",
+    "parent": "129",
+    "role": "button",
+    "name": "Save"
+  },
+  {
+    "id": "1926",
+    "parent": "131",
+    "role": "button",
+    "name": "Save"
+  },
+  {
+    "id": "1956",
+    "parent": "133",
+    "role": "button",
+    "name": "Save"
+  },
+  {
+    "id": "1985",
+    "parent": "135",
+    "role": "button",
+    "name": "Save"
+  },
+  {
+    "id": "2015",
+    "parent": "137",
+    "role": "button",
+    "name": "Save"
+  },
+  {
+    "id": "2045",
+    "parent": "139",
+    "role": "button",
+    "name": "Save"
+  },
+  {
+    "id": "2290",
+    "parent": "2289",
+    "role": "link",
+    "name": "image unavailable Florence Pugh has always been able to nail an accent..."
+  },
+  {
+    "id": "2561",
+    "parent": "2560",
+    "role": "link",
+    "name": "image unavailable The best of the BBC, delivered to you"
+  }
+]

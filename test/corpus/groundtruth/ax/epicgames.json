@@ -1,0 +1,385 @@
+[
+  {
+    "id": "22",
+    "parent": "64",
+    "role": "banner"
+  },
+  {
+    "id": "163",
+    "parent": "22",
+    "role": "navigation",
+    "name": "Epic Games Navigation"
+  },
+  {
+    "id": "842",
+    "parent": "817",
+    "role": "button",
+    "name": "Back to top"
+  },
+  {
+    "id": "23",
+    "parent": "67",
+    "role": "button",
+    "name": "Epic Ecosystem Dropdown"
+  },
+  {
+    "id": "404",
+    "parent": "403",
+    "role": "link",
+    "name": "Download"
+  },
+  {
+    "id": "429",
+    "parent": "421",
+    "role": "link",
+    "name": "EXPLORE"
+  },
+  {
+    "id": "442",
+    "parent": "436",
+    "role": "link",
+    "name": "EXPLORE"
+  },
+  {
+    "id": "453",
+    "parent": "448",
+    "role": "link",
+    "name": "EXPLORE"
+  },
+  {
+    "id": "467",
+    "parent": "459",
+    "role": "link",
+    "name": "EXPLORE"
+  },
+  {
+    "id": "478",
+    "parent": "473",
+    "role": "link",
+    "name": "EXPLORE"
+  },
+  {
+    "id": "492",
+    "parent": "484",
+    "role": "link",
+    "name": "EXPLORE"
+  },
+  {
+    "id": "505",
+    "parent": "504",
+    "role": "link",
+    "name": "Facebook icon"
+  },
+  {
+    "id": "510",
+    "parent": "509",
+    "role": "link",
+    "name": "Twitter icon"
+  },
+  {
+    "id": "515",
+    "parent": "514",
+    "role": "link",
+    "name": "Youtube icon"
+  },
+  {
+    "id": "533",
+    "parent": "532",
+    "role": "link",
+    "name": "Fortnite"
+  },
+  {
+    "id": "539",
+    "parent": "538",
+    "role": "link",
+    "name": "Fall Guys"
+  },
+  {
+    "id": "545",
+    "parent": "544",
+    "role": "link",
+    "name": "Rocket League"
+  },
+  {
+    "id": "551",
+    "parent": "550",
+    "role": "link",
+    "name": "Unreal Tournament"
+  },
+  {
+    "id": "557",
+    "parent": "556",
+    "role": "link",
+    "name": "Infinity Blade"
+  },
+  {
+    "id": "563",
+    "parent": "562",
+    "role": "link",
+    "name": "Shadow Complex"
+  },
+  {
+    "id": "569",
+    "parent": "568",
+    "role": "link",
+    "name": "Robo Recall"
+  },
+  {
+    "id": "584",
+    "parent": "583",
+    "role": "link",
+    "name": "Epic Games Store"
+  },
+  {
+    "id": "590",
+    "parent": "589",
+    "role": "link",
+    "name": "Fab"
+  },
+  {
+    "id": "596",
+    "parent": "595",
+    "role": "link",
+    "name": "Quixel Megascans on Fab"
+  },
+  {
+    "id": "602",
+    "parent": "601",
+    "role": "link",
+    "name": "Quixel Megaplants on Fab"
+  },
+  {
+    "id": "608",
+    "parent": "607",
+    "role": "link",
+    "name": "Store Refund Policy"
+  },
+  {
+    "id": "614",
+    "parent": "613",
+    "role": "link",
+    "name": "Store EULA"
+  },
+  {
+    "id": "629",
+    "parent": "628",
+    "role": "link",
+    "name": "Unreal Engine"
+  },
+  {
+    "id": "635",
+    "parent": "634",
+    "role": "link",
+    "name": "UEFN"
+  },
+  {
+    "id": "641",
+    "parent": "640",
+    "role": "link",
+    "name": "MetaHuman"
+  },
+  {
+    "id": "647",
+    "parent": "646",
+    "role": "link",
+    "name": "Twinmotion"
+  },
+  {
+    "id": "653",
+    "parent": "652",
+    "role": "link",
+    "name": "RealityScan"
+  },
+  {
+    "id": "659",
+    "parent": "658",
+    "role": "link",
+    "name": "RAD Game Tools"
+  },
+  {
+    "id": "674",
+    "parent": "673",
+    "role": "link",
+    "name": "Epic Online Services"
+  },
+  {
+    "id": "680",
+    "parent": "679",
+    "role": "link",
+    "name": "Kids Web Services"
+  },
+  {
+    "id": "686",
+    "parent": "685",
+    "role": "link",
+    "name": "Services Agreement"
+  },
+  {
+    "id": "692",
+    "parent": "691",
+    "role": "link",
+    "name": "Acceptable Use Policy"
+  },
+  {
+    "id": "698",
+    "parent": "697",
+    "role": "link",
+    "name": "Trust Statement"
+  },
+  {
+    "id": "704",
+    "parent": "703",
+    "role": "link",
+    "name": "Subprocessor List"
+  },
+  {
+    "id": "719",
+    "parent": "718",
+    "role": "link",
+    "name": "About"
+  },
+  {
+    "id": "725",
+    "parent": "724",
+    "role": "link",
+    "name": "Newsroom"
+  },
+  {
+    "id": "731",
+    "parent": "730",
+    "role": "link",
+    "name": "Careers"
+  },
+  {
+    "id": "737",
+    "parent": "736",
+    "role": "link",
+    "name": "Students"
+  },
+  {
+    "id": "9",
+    "parent": "742",
+    "role": "link",
+    "name": "UX Research"
+  },
+  {
+    "id": "757",
+    "parent": "756",
+    "role": "link",
+    "name": "Dev Community"
+  },
+  {
+    "id": "763",
+    "parent": "762",
+    "role": "link",
+    "name": "MegaGrants"
+  },
+  {
+    "id": "769",
+    "parent": "768",
+    "role": "link",
+    "name": "Support-A-Creator"
+  },
+  {
+    "id": "775",
+    "parent": "774",
+    "role": "link",
+    "name": "Creator Agreement"
+  },
+  {
+    "id": "781",
+    "parent": "780",
+    "role": "link",
+    "name": "Distribute on Epic Games"
+  },
+  {
+    "id": "787",
+    "parent": "786",
+    "role": "link",
+    "name": "Unreal Engine Branding Guidelines"
+  },
+  {
+    "id": "793",
+    "parent": "792",
+    "role": "link",
+    "name": "Fan Art Policy"
+  },
+  {
+    "id": "799",
+    "parent": "798",
+    "role": "link",
+    "name": "Community Rules"
+  },
+  {
+    "id": "805",
+    "parent": "804",
+    "role": "link",
+    "name": "EU Digital Services Act Inquiries"
+  },
+  {
+    "id": "811",
+    "parent": "810",
+    "role": "link",
+    "name": "Epic Pro Support"
+  },
+  {
+    "id": "825",
+    "parent": "824",
+    "role": "link",
+    "name": "Terms of service"
+  },
+  {
+    "id": "831",
+    "parent": "830",
+    "role": "link",
+    "name": "Privacy policy"
+  },
+  {
+    "id": "837",
+    "parent": "836",
+    "role": "link",
+    "name": "Safety \u0026 security"
+  },
+  {
+    "id": "175",
+    "parent": "174",
+    "role": "link",
+    "name": "Store"
+  },
+  {
+    "id": "181",
+    "parent": "180",
+    "role": "link",
+    "name": "News"
+  },
+  {
+    "id": "187",
+    "parent": "186",
+    "role": "link",
+    "name": "FAQ"
+  },
+  {
+    "id": "193",
+    "parent": "192",
+    "role": "link",
+    "name": "Help"
+  },
+  {
+    "id": "199",
+    "parent": "198",
+    "role": "button",
+    "name": "About Epic"
+  },
+  {
+    "id": "15",
+    "parent": "14",
+    "role": "button",
+    "name": "Locale menu"
+  },
+  {
+    "id": "392",
+    "parent": "17",
+    "role": "link",
+    "name": "Sign in"
+  }
+]

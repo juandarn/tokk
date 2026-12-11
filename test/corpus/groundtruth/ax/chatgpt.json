@@ -1,0 +1,180 @@
+[
+  {
+    "id": "255",
+    "parent": "254",
+    "role": "main"
+  },
+  {
+    "id": "242",
+    "parent": "240",
+    "role": "banner"
+  },
+  {
+    "id": "274",
+    "parent": "273",
+    "role": "navigation",
+    "name": "Sidebar shortcuts"
+  },
+  {
+    "id": "143",
+    "parent": "732",
+    "role": "dialog",
+    "name": "We use cookies"
+  },
+  {
+    "id": "73",
+    "parent": "250",
+    "role": "button",
+    "name": "Log in"
+  },
+  {
+    "id": "74",
+    "parent": "250",
+    "role": "button",
+    "name": "Sign up for free"
+  },
+  {
+    "id": "720",
+    "parent": "716",
+    "role": "link",
+    "name": "Terms"
+  },
+  {
+    "id": "724",
+    "parent": "716",
+    "role": "link",
+    "name": "Privacy Policy"
+  },
+  {
+    "id": "728",
+    "parent": "716",
+    "role": "link",
+    "name": "Learn more about how your data is used to improve AI models"
+  },
+  {
+    "id": "284",
+    "parent": "5",
+    "role": "link",
+    "name": "ChatGPT logo"
+  },
+  {
+    "id": "294",
+    "parent": "293",
+    "role": "navigation",
+    "name": "Sidebar"
+  },
+  {
+    "id": "15",
+    "parent": "374",
+    "role": "button",
+    "name": "Close sidebar"
+  },
+  {
+    "id": "295",
+    "parent": "294",
+    "role": "link",
+    "name": "New chat"
+  },
+  {
+    "id": "302",
+    "parent": "294",
+    "role": "link",
+    "name": "Images"
+  },
+  {
+    "id": "312",
+    "parent": "311",
+    "role": "link",
+    "name": "Shopping"
+  },
+  {
+    "id": "318",
+    "parent": "294",
+    "role": "link",
+    "name": "Plugins"
+  },
+  {
+    "id": "324",
+    "parent": "294",
+    "role": "link",
+    "name": "See plans and pricing"
+  },
+  {
+    "id": "336",
+    "parent": "294",
+    "role": "link",
+    "name": "Help"
+  },
+  {
+    "id": "87",
+    "parent": "294",
+    "role": "button",
+    "name": "Deep research"
+  },
+  {
+    "id": "352",
+    "parent": "294",
+    "role": "link",
+    "name": "Settings"
+  },
+  {
+    "id": "101",
+    "parent": "440",
+    "role": "button",
+    "name": "Log in"
+  },
+  {
+    "id": "752",
+    "parent": "751",
+    "role": "button",
+    "name": "Reject non-essential"
+  },
+  {
+    "id": "17",
+    "parent": "751",
+    "role": "button",
+    "name": "Accept all"
+  },
+  {
+    "id": "743",
+    "parent": "146",
+    "role": "link",
+    "name": "Manage"
+  },
+  {
+    "id": "747",
+    "parent": "146",
+    "role": "link",
+    "name": "cookie policy"
+  },
+  {
+    "id": "105",
+    "parent": "104",
+    "role": "button",
+    "name": "What can you do?"
+  },
+  {
+    "id": "671",
+    "parent": "662",
+    "role": "button",
+    "name": "Start dictation"
+  },
+  {
+    "id": "678",
+    "parent": "662",
+    "role": "link",
+    "name": "Start Voice"
+  },
+  {
+    "id": "27",
+    "parent": "543",
+    "role": "textbox",
+    "name": "Chat with ChatGPT"
+  },
+  {
+    "id": "120",
+    "parent": "552",
+    "role": "button",
+    "name": "Add files and more"
+  }
+]

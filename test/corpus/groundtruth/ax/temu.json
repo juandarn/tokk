@@ -1,0 +1,353 @@
+[
+  {
+    "id": "75",
+    "parent": "72",
+    "role": "navigation",
+    "name": "Skip to"
+  },
+  {
+    "id": "352",
+    "parent": "39",
+    "role": "main"
+  },
+  {
+    "id": "1622",
+    "parent": "1620",
+    "role": "link",
+    "name": "Terms of use"
+  },
+  {
+    "id": "1625",
+    "parent": "1620",
+    "role": "link",
+    "name": "Privacy policy"
+  },
+  {
+    "id": "1628",
+    "parent": "1620",
+    "role": "link",
+    "name": "Your privacy choices"
+  },
+  {
+    "id": "1632",
+    "parent": "1620",
+    "role": "link",
+    "name": "Ad Choices"
+  },
+  {
+    "id": "78",
+    "parent": "77",
+    "role": "button",
+    "name": "Main content"
+  },
+  {
+    "id": "83",
+    "parent": "82",
+    "role": "button",
+    "name": "Contrast Mode"
+  },
+  {
+    "id": "91",
+    "parent": "90",
+    "role": "button",
+    "name": "0 items in your cart"
+  },
+  {
+    "id": "259",
+    "parent": "168",
+    "role": "navigation"
+  },
+  {
+    "id": "403",
+    "parent": "45",
+    "role": "link",
+    "name": "Lightning deals Limited-time offers , Open in new tab."
+  },
+  {
+    "id": "1527",
+    "parent": "1526",
+    "role": "link",
+    "name": "Download the Temu App"
+  },
+  {
+    "id": "1562",
+    "parent": "1561",
+    "role": "link",
+    "name": "Download on the App Store, Opens in new tab."
+  },
+  {
+    "id": "1569",
+    "parent": "1561",
+    "role": "link",
+    "name": "Get it on Google Play, Opens in new tab."
+  },
+  {
+    "id": "1580",
+    "parent": "1579",
+    "role": "link",
+    "name": "Instagram, Opens in new tab."
+  },
+  {
+    "id": "1582",
+    "parent": "1579",
+    "role": "link",
+    "name": "Facebook, Opens in new tab."
+  },
+  {
+    "id": "33",
+    "parent": "1579",
+    "role": "link",
+    "name": "Twitter, Opens in new tab."
+  },
+  {
+    "id": "1585",
+    "parent": "1579",
+    "role": "link",
+    "name": "Tiktok, Opens in new tab."
+  },
+  {
+    "id": "1587",
+    "parent": "1579",
+    "role": "link",
+    "name": "Youtube, Opens in new tab."
+  },
+  {
+    "id": "1589",
+    "parent": "1579",
+    "role": "link",
+    "name": "Pinterest, Opens in new tab."
+  },
+  {
+    "id": "360",
+    "parent": "359",
+    "role": "link",
+    "name": "Why choose Temu? Secure privacy Safe payments Delivery guarantee , Open in new tab."
+  },
+  {
+    "id": "391",
+    "parent": "390",
+    "role": "button",
+    "name": "Beware of fake messages claiming to be from Coordinadora that ask for additional payments."
+  },
+  {
+    "id": "172",
+    "parent": "171",
+    "role": "button",
+    "name": "Free shipping Special for you"
+  },
+  {
+    "id": "250",
+    "parent": "249",
+    "role": "button",
+    "name": "Get the Temu App"
+  },
+  {
+    "id": "261",
+    "parent": "260",
+    "role": "button",
+    "name": "Homepage"
+  },
+  {
+    "id": "315",
+    "parent": "314",
+    "role": "button",
+    "name": "Sign in / Register Orders \u0026 Account"
+  },
+  {
+    "id": "346",
+    "parent": "345",
+    "role": "link",
+    "name": "Go to cart"
+  },
+  {
+    "id": "1468",
+    "parent": "1467",
+    "role": "link",
+    "name": "About Temu, Opens in new tab."
+  },
+  {
+    "id": "1471",
+    "parent": "1470",
+    "role": "link",
+    "name": "Affiliate \u0026 Influencer Program: Join to Earn, Opens in new tab."
+  },
+  {
+    "id": "1474",
+    "parent": "1473",
+    "role": "link",
+    "name": "Contact us, Opens in new tab."
+  },
+  {
+    "id": "1477",
+    "parent": "1476",
+    "role": "link",
+    "name": "Careers, Opens in new tab."
+  },
+  {
+    "id": "1480",
+    "parent": "1479",
+    "role": "link",
+    "name": "Press, Opens in new tab."
+  },
+  {
+    "id": "1483",
+    "parent": "1482",
+    "role": "link",
+    "name": "Temu's Tree Planting Program, Opens in new tab."
+  },
+  {
+    "id": "1490",
+    "parent": "1489",
+    "role": "link",
+    "name": "Return and refund policy, Opens in new tab."
+  },
+  {
+    "id": "1493",
+    "parent": "1492",
+    "role": "link",
+    "name": "Intellectual property policy, Opens in new tab."
+  },
+  {
+    "id": "1496",
+    "parent": "1495",
+    "role": "link",
+    "name": "Shipping info, Opens in new tab."
+  },
+  {
+    "id": "1499",
+    "parent": "1498",
+    "role": "link",
+    "name": "Report suspicious activity, Opens in new tab."
+  },
+  {
+    "id": "1502",
+    "parent": "1501",
+    "role": "link",
+    "name": "Minimum Order Value, Opens in new tab."
+  },
+  {
+    "id": "269",
+    "parent": "268",
+    "role": "link",
+    "name": "Best-Selling Items"
+  },
+  {
+    "id": "277",
+    "parent": "276",
+    "role": "link",
+    "name": "5-Star Rated"
+  },
+  {
+    "id": "285",
+    "parent": "284",
+    "role": "link",
+    "name": "New In"
+  },
+  {
+    "id": "289",
+    "parent": "288",
+    "role": "button",
+    "name": "Categories"
+  },
+  {
+    "id": "26",
+    "parent": "297",
+    "role": "search"
+  },
+  {
+    "id": "328",
+    "parent": "327",
+    "role": "button",
+    "name": "Support"
+  },
+  {
+    "id": "338",
+    "parent": "337",
+    "role": "button",
+    "name": "Colombia English"
+  },
+  {
+    "id": "1508",
+    "parent": "1507",
+    "role": "link",
+    "name": "Support center \u0026 FAQ, Opens in new tab."
+  },
+  {
+    "id": "1511",
+    "parent": "1510",
+    "role": "link",
+    "name": "Safety center, Opens in new tab."
+  },
+  {
+    "id": "1514",
+    "parent": "1513",
+    "role": "link",
+    "name": "Temu purchase protection, Opens in new tab."
+  },
+  {
+    "id": "1517",
+    "parent": "1516",
+    "role": "link",
+    "name": "Sitemap, Opens in new tab."
+  },
+  {
+    "id": "1520",
+    "parent": "1519",
+    "role": "link",
+    "name": "Partner with Temu, Opens in new tab."
+  },
+  {
+    "id": "1523",
+    "parent": "1522",
+    "role": "link",
+    "name": "Accessibility, Opens in new tab."
+  },
+  {
+    "id": "31",
+    "parent": "186",
+    "role": "button",
+    "name": "Delivery guarantee Refund for any issues"
+  },
+  {
+    "id": "27",
+    "parent": "41",
+    "role": "searchbox",
+    "name": "Search box. You can double-click to enter a search term and search on Temu."
+  },
+  {
+    "id": "302",
+    "parent": "301",
+    "role": "button",
+    "name": "Submit search"
+  },
+  {
+    "id": "422",
+    "parent": "421",
+    "role": "link",
+    "name": "Stainless Steel Sink Strainer with a Handle, Rust-Resistant, Clog-Proof Mesh Filter, Suitable for Ki"
+  },
+  {
+    "id": "509",
+    "parent": "508",
+    "role": "link",
+    "name": "3 Pairs Couple Style Logo Athletic Mid-Calf Socks, Ribbed Elastic Breathable Sweat-Absorbing Black W"
+  },
+  {
+    "id": "591",
+    "parent": "590",
+    "role": "link",
+    "name": "1pc Fashionable and Elegant Virgin Mary Pendant Oval Necklace, a Beautiful Jewelry Accessory Gift, S"
+  },
+  {
+    "id": "672",
+    "parent": "671",
+    "role": "link",
+    "name": "1pc Shoe Washing Machine Bag, Laundry Shoe Bag, Suitable for Washing Machines And Dryers, Reusable D"
+  },
+  {
+    "id": "754",
+    "parent": "753",
+    "role": "link",
+    "name": "2pcs \"Don't Bother Me, I'm Reading\" Vinyl Stickers, Gift, Cute Art Design, Perfect for Laptops, Wate"
+  }
+]

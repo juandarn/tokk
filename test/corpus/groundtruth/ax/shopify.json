@@ -1,0 +1,653 @@
+[
+  {
+    "id": "373",
+    "parent": "372",
+    "role": "link",
+    "name": "Skip to Content"
+  },
+  {
+    "id": "376",
+    "parent": "375",
+    "role": "banner"
+  },
+  {
+    "id": "262",
+    "parent": "375",
+    "role": "main"
+  },
+  {
+    "id": "377",
+    "parent": "376",
+    "role": "navigation"
+  },
+  {
+    "id": "2218",
+    "parent": "2217",
+    "role": "link",
+    "name": "Back to the top"
+  },
+  {
+    "id": "1068",
+    "parent": "1067",
+    "role": "link",
+    "name": "View plans"
+  },
+  {
+    "id": "3",
+    "parent": "1047",
+    "role": "button",
+    "name": "Why we build Shopify"
+  },
+  {
+    "id": "322",
+    "parent": "2292",
+    "role": "button",
+    "name": "Region Navigation. Current: Colombia | English"
+  },
+  {
+    "id": "380",
+    "parent": "379",
+    "role": "link",
+    "name": "Shopify"
+  },
+  {
+    "id": "1065",
+    "parent": "1049",
+    "role": "link",
+    "name": "Start for free"
+  },
+  {
+    "id": "268",
+    "parent": "1086",
+    "role": "tab",
+    "name": "Sell everywhere people shop."
+  },
+  {
+    "id": "269",
+    "parent": "1086",
+    "role": "tab",
+    "name": " Online and in person."
+  },
+  {
+    "id": "270",
+    "parent": "1086",
+    "role": "tab",
+    "name": " Across AI and on social."
+  },
+  {
+    "id": "271",
+    "parent": "1086",
+    "role": "tab",
+    "name": " Locally and globally."
+  },
+  {
+    "id": "1867",
+    "parent": "1866",
+    "role": "link",
+    "name": "Pick a plan that fits"
+  },
+  {
+    "id": "2024",
+    "parent": "2022",
+    "role": "link",
+    "name": "Universal Commerce Protocol"
+  },
+  {
+    "id": "2027",
+    "parent": "2022",
+    "role": "link",
+    "name": "APIs, tools, and primitives"
+  },
+  {
+    "id": "2031",
+    "parent": "2030",
+    "role": "link",
+    "name": "Hydrogen: Shopify’s headless commerce toolkit"
+  },
+  {
+    "id": "2120",
+    "parent": "2119",
+    "role": "link",
+    "name": "Shopify Checkout"
+  },
+  {
+    "id": "2123",
+    "parent": "2119",
+    "role": "link",
+    "name": "Shop Pay"
+  },
+  {
+    "id": "2215",
+    "parent": "2214",
+    "role": "link",
+    "name": "Take your shot"
+  },
+  {
+    "id": "2755",
+    "parent": "2754",
+    "role": "link",
+    "name": "Terms of Service"
+  },
+  {
+    "id": "2758",
+    "parent": "2757",
+    "role": "link",
+    "name": "Legal"
+  },
+  {
+    "id": "2761",
+    "parent": "2760",
+    "role": "link",
+    "name": "Privacy Policy"
+  },
+  {
+    "id": "2764",
+    "parent": "2763",
+    "role": "link",
+    "name": "Sitemap"
+  },
+  {
+    "id": "2767",
+    "parent": "2766",
+    "role": "link",
+    "name": "Your Privacy Choices California Consumer Privacy Act (CCPA) Opt-Out Icon"
+  },
+  {
+    "id": "2773",
+    "parent": "2772",
+    "role": "link",
+    "name": "External source: Facebook (Opens in a new window)"
+  },
+  {
+    "id": "2778",
+    "parent": "2777",
+    "role": "link",
+    "name": "External source: Twitter (Opens in a new window)"
+  },
+  {
+    "id": "2784",
+    "parent": "2783",
+    "role": "link",
+    "name": "External source: YouTube (Opens in a new window)"
+  },
+  {
+    "id": "2791",
+    "parent": "2790",
+    "role": "link",
+    "name": "External source: Instagram (Opens in a new window)"
+  },
+  {
+    "id": "2797",
+    "parent": "2796",
+    "role": "link",
+    "name": "External source: TikTok (Opens in a new window)"
+  },
+  {
+    "id": "2803",
+    "parent": "2802",
+    "role": "link",
+    "name": "External source: LinkedIn (Opens in a new window)"
+  },
+  {
+    "id": "2809",
+    "parent": "2808",
+    "role": "link",
+    "name": "External source: Pinterest (Opens in a new window)"
+  },
+  {
+    "id": "916",
+    "parent": "142",
+    "role": "link",
+    "name": "Pricing"
+  },
+  {
+    "id": "918",
+    "parent": "143",
+    "role": "link",
+    "name": "Enterprise"
+  },
+  {
+    "id": "920",
+    "parent": "144",
+    "role": "link",
+    "name": "Fall ’26 Edition"
+  },
+  {
+    "id": "930",
+    "parent": "929",
+    "role": "link",
+    "name": "Log in"
+  },
+  {
+    "id": "934",
+    "parent": "933",
+    "role": "link",
+    "name": "Start for free"
+  },
+  {
+    "id": "1199",
+    "parent": "1197",
+    "role": "link",
+    "name": "Agentic Storefronts"
+  },
+  {
+    "id": "1805",
+    "parent": "1803",
+    "role": "link",
+    "name": "Shopify Markets"
+  },
+  {
+    "id": "1930",
+    "parent": "1928",
+    "role": "link",
+    "name": "Sidekick"
+  },
+  {
+    "id": "1971",
+    "parent": "1934",
+    "role": "button",
+    "name": "Play testimonial video"
+  },
+  {
+    "id": "2050",
+    "parent": "2049",
+    "role": "link",
+    "name": "Build custom storefronts"
+  },
+  {
+    "id": "2067",
+    "parent": "2066",
+    "role": "link",
+    "name": "Build apps"
+  },
+  {
+    "id": "2071",
+    "parent": "2066",
+    "role": "link",
+    "name": "shopify.dev"
+  },
+  {
+    "id": "2059",
+    "parent": "2058",
+    "role": "link",
+    "name": "Build for AI"
+  },
+  {
+    "id": "2229",
+    "parent": "2228",
+    "role": "link",
+    "name": "What is Shopify?"
+  },
+  {
+    "id": "2232",
+    "parent": "2231",
+    "role": "link",
+    "name": "Shopify Editions"
+  },
+  {
+    "id": "2235",
+    "parent": "2234",
+    "role": "link",
+    "name": "Careers"
+  },
+  {
+    "id": "2238",
+    "parent": "2237",
+    "role": "link",
+    "name": "Investors"
+  },
+  {
+    "id": "2241",
+    "parent": "2240",
+    "role": "link",
+    "name": "Newsroom"
+  },
+  {
+    "id": "2248",
+    "parent": "2247",
+    "role": "link",
+    "name": "Developer Docs"
+  },
+  {
+    "id": "2251",
+    "parent": "2250",
+    "role": "link",
+    "name": "Theme Store"
+  },
+  {
+    "id": "2254",
+    "parent": "2253",
+    "role": "link",
+    "name": "App Store"
+  },
+  {
+    "id": "2257",
+    "parent": "2256",
+    "role": "link",
+    "name": "Partners"
+  },
+  {
+    "id": "2260",
+    "parent": "2259",
+    "role": "link",
+    "name": "Affiliates"
+  },
+  {
+    "id": "2267",
+    "parent": "2266",
+    "role": "link",
+    "name": "Compare Shopify"
+  },
+  {
+    "id": "2270",
+    "parent": "2269",
+    "role": "link",
+    "name": "Free Tools"
+  },
+  {
+    "id": "2273",
+    "parent": "2272",
+    "role": "link",
+    "name": "Changelog"
+  },
+  {
+    "id": "2280",
+    "parent": "2279",
+    "role": "link",
+    "name": "Shopify Help Center"
+  },
+  {
+    "id": "2283",
+    "parent": "2282",
+    "role": "link",
+    "name": "Community Forum"
+  },
+  {
+    "id": "2286",
+    "parent": "2285",
+    "role": "link",
+    "name": "Hire a Partner"
+  },
+  {
+    "id": "2289",
+    "parent": "2288",
+    "role": "link",
+    "name": "Service Status"
+  },
+  {
+    "id": "1100",
+    "parent": "1099",
+    "role": "link",
+    "name": "stevemadden.com"
+  },
+  {
+    "id": "1107",
+    "parent": "1106",
+    "role": "link",
+    "name": "ornotbike.com"
+  },
+  {
+    "id": "1114",
+    "parent": "1113",
+    "role": "link",
+    "name": "glossier.com"
+  },
+  {
+    "id": "1303",
+    "parent": "1302",
+    "role": "link",
+    "name": "Build your online store"
+  },
+  {
+    "id": "1490",
+    "parent": "1489",
+    "role": "link",
+    "name": "Payments"
+  },
+  {
+    "id": "1493",
+    "parent": "1489",
+    "role": "link",
+    "name": "Fulfillment"
+  },
+  {
+    "id": "1496",
+    "parent": "1489",
+    "role": "link",
+    "name": "Retail"
+  },
+  {
+    "id": "1588",
+    "parent": "1586",
+    "role": "link",
+    "name": "scroll, search, and shop"
+  },
+  {
+    "id": "1988",
+    "parent": "1986",
+    "role": "link",
+    "name": "21,000+ commerce apps"
+  },
+  {
+    "id": "397",
+    "parent": "391",
+    "role": "link",
+    "name": "Get started fast You could be selling by tomorrow."
+  },
+  {
+    "id": "411",
+    "parent": "410",
+    "role": "link",
+    "name": "Switch to Shopify Get more customers. Make more sales."
+  },
+  {
+    "id": "425",
+    "parent": "424",
+    "role": "link",
+    "name": "Trusted by enterprise brands No matter your size, complexity, or ambition."
+  },
+  {
+    "id": "828",
+    "parent": "827",
+    "role": "link",
+    "name": "Build shopping anywhere Tools for agents"
+  },
+  {
+    "id": "837",
+    "parent": "836",
+    "role": "link",
+    "name": "Shopify App Store Largest commerce ecosystem"
+  },
+  {
+    "id": "846",
+    "parent": "845",
+    "role": "link",
+    "name": "Shopify.dev Dev docs, CLI, and more"
+  },
+  {
+    "id": "443",
+    "parent": "442",
+    "role": "link",
+    "name": "World's best checkout Proven to convert better."
+  },
+  {
+    "id": "489",
+    "parent": "488",
+    "role": "link",
+    "name": "Sidekick Your commerce-obsessed AI assistant."
+  },
+  {
+    "id": "859",
+    "parent": "858",
+    "role": "link",
+    "name": "Shopify Editions 150+ updates to Shopify, twice a year."
+  },
+  {
+    "id": "554",
+    "parent": "553",
+    "role": "link",
+    "name": "Website Builder"
+  },
+  {
+    "id": "564",
+    "parent": "563",
+    "role": "link",
+    "name": "Themes"
+  },
+  {
+    "id": "574",
+    "parent": "573",
+    "role": "link",
+    "name": "Domains"
+  },
+  {
+    "id": "584",
+    "parent": "583",
+    "role": "link",
+    "name": "Customer Accounts"
+  },
+  {
+    "id": "594",
+    "parent": "593",
+    "role": "link",
+    "name": "Sidekick"
+  },
+  {
+    "id": "609",
+    "parent": "608",
+    "role": "link",
+    "name": "Online"
+  },
+  {
+    "id": "619",
+    "parent": "618",
+    "role": "link",
+    "name": "AI Chats"
+  },
+  {
+    "id": "629",
+    "parent": "628",
+    "role": "link",
+    "name": "Catalog"
+  },
+  {
+    "id": "639",
+    "parent": "638",
+    "role": "link",
+    "name": "Point of Sale"
+  },
+  {
+    "id": "650",
+    "parent": "649",
+    "role": "link",
+    "name": "Shop App"
+  },
+  {
+    "id": "661",
+    "parent": "660",
+    "role": "link",
+    "name": "Social \u0026 Marketplaces"
+  },
+  {
+    "id": "671",
+    "parent": "670",
+    "role": "link",
+    "name": "Global"
+  },
+  {
+    "id": "681",
+    "parent": "680",
+    "role": "link",
+    "name": "B2B"
+  },
+  {
+    "id": "691",
+    "parent": "690",
+    "role": "link",
+    "name": "Across Markets"
+  },
+  {
+    "id": "705",
+    "parent": "704",
+    "role": "link",
+    "name": "Advertising \u0026 Campaigns"
+  },
+  {
+    "id": "715",
+    "parent": "714",
+    "role": "link",
+    "name": "Email \u0026 Customer Chat"
+  },
+  {
+    "id": "725",
+    "parent": "724",
+    "role": "link",
+    "name": "Discounts"
+  },
+  {
+    "id": "735",
+    "parent": "734",
+    "role": "link",
+    "name": "Analytics"
+  },
+  {
+    "id": "745",
+    "parent": "744",
+    "role": "link",
+    "name": "Test \u0026 Launch"
+  },
+  {
+    "id": "760",
+    "parent": "759",
+    "role": "link",
+    "name": "Orders \u0026 Inventory"
+  },
+  {
+    "id": "770",
+    "parent": "769",
+    "role": "link",
+    "name": "Shipping"
+  },
+  {
+    "id": "780",
+    "parent": "779",
+    "role": "link",
+    "name": "Workflow Automation"
+  },
+  {
+    "id": "790",
+    "parent": "789",
+    "role": "link",
+    "name": "Mobile"
+  },
+  {
+    "id": "804",
+    "parent": "803",
+    "role": "link",
+    "name": "Checkout"
+  },
+  {
+    "id": "815",
+    "parent": "814",
+    "role": "link",
+    "name": "Payments"
+  },
+  {
+    "id": "908",
+    "parent": "907",
+    "role": "link",
+    "name": "Shopify Protect"
+  },
+  {
+    "id": "911",
+    "parent": "910",
+    "role": "link",
+    "name": "Shop.dev"
+  },
+  {
+    "id": "914",
+    "parent": "913",
+    "role": "link",
+    "name": "Canvas"
+  }
+]

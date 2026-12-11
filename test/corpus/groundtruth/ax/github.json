@@ -1,0 +1,738 @@
+[
+  {
+    "id": "780",
+    "parent": "48",
+    "role": "main"
+  },
+  {
+    "id": "225",
+    "parent": "224",
+    "role": "link",
+    "name": "Skip to content"
+  },
+  {
+    "id": "204",
+    "parent": "2403",
+    "role": "navigation",
+    "name": "PRODUCTS"
+  },
+  {
+    "id": "206",
+    "parent": "2403",
+    "role": "navigation",
+    "name": "DEVELOPERS"
+  },
+  {
+    "id": "208",
+    "parent": "2403",
+    "role": "navigation",
+    "name": "SUPPORT"
+  },
+  {
+    "id": "210",
+    "parent": "2403",
+    "role": "navigation",
+    "name": "COMPANY"
+  },
+  {
+    "id": "2609",
+    "parent": "2608",
+    "role": "navigation",
+    "name": "Legal and Resource Links"
+  },
+  {
+    "id": "2629",
+    "parent": "2628",
+    "role": "navigation",
+    "name": "GitHub's Social Media Links"
+  },
+  {
+    "id": "21",
+    "parent": "262",
+    "role": "banner"
+  },
+  {
+    "id": "2392",
+    "parent": "202",
+    "role": "link",
+    "name": "Go to GitHub homepage"
+  },
+  {
+    "id": "2399",
+    "parent": "202",
+    "role": "link",
+    "name": "Subscribe"
+  },
+  {
+    "id": "213",
+    "parent": "212",
+    "role": "button",
+    "name": "English - Select language"
+  },
+  {
+    "id": "284",
+    "parent": "283",
+    "role": "navigation",
+    "name": "Global"
+  },
+  {
+    "id": "39",
+    "parent": "38",
+    "role": "button",
+    "name": "Search or jump to, type / to search"
+  },
+  {
+    "id": "45",
+    "parent": "37",
+    "role": "link",
+    "name": "Sign up"
+  },
+  {
+    "id": "834",
+    "parent": "826",
+    "role": "link",
+    "name": "Download GitHub Copilot app"
+  },
+  {
+    "id": "243",
+    "parent": "241",
+    "role": "link",
+    "name": "Join us live"
+  },
+  {
+    "id": "272",
+    "parent": "271",
+    "role": "link",
+    "name": "Homepage"
+  },
+  {
+    "id": "11",
+    "parent": "42",
+    "role": "link",
+    "name": "Sign in"
+  },
+  {
+    "id": "795",
+    "parent": "794",
+    "role": "link",
+    "name": "    GitHub Universe ‘26 Recap  "
+  },
+  {
+    "id": "60",
+    "parent": "61",
+    "role": "button",
+    "name": "Sign up for GitHub"
+  },
+  {
+    "id": "948",
+    "parent": "929",
+    "role": "button",
+    "name": "Play the product walkthrough"
+  },
+  {
+    "id": "1795",
+    "parent": "1793",
+    "role": "link",
+    "name": "Start Enterprise free trial"
+  },
+  {
+    "id": "2018",
+    "parent": "1934",
+    "role": "button",
+    "name": "Pause animation"
+  },
+  {
+    "id": "2407",
+    "parent": "2406",
+    "role": "link",
+    "name": "GitHub"
+  },
+  {
+    "id": "2412",
+    "parent": "2411",
+    "role": "link",
+    "name": "Actions"
+  },
+  {
+    "id": "2417",
+    "parent": "2416",
+    "role": "link",
+    "name": "Code Quality"
+  },
+  {
+    "id": "2422",
+    "parent": "2421",
+    "role": "link",
+    "name": "Copilot"
+  },
+  {
+    "id": "2427",
+    "parent": "2426",
+    "role": "link",
+    "name": "Codespaces"
+  },
+  {
+    "id": "2432",
+    "parent": "2431",
+    "role": "link",
+    "name": "Code Security"
+  },
+  {
+    "id": "2437",
+    "parent": "2436",
+    "role": "link",
+    "name": "Secret Protection"
+  },
+  {
+    "id": "2442",
+    "parent": "2441",
+    "role": "link",
+    "name": "Pricing"
+  },
+  {
+    "id": "2447",
+    "parent": "2446",
+    "role": "link",
+    "name": "Team"
+  },
+  {
+    "id": "2452",
+    "parent": "2451",
+    "role": "link",
+    "name": "Resources"
+  },
+  {
+    "id": "2457",
+    "parent": "2456",
+    "role": "link",
+    "name": "Roadmap"
+  },
+  {
+    "id": "2462",
+    "parent": "2461",
+    "role": "link",
+    "name": "Compare GitHub"
+  },
+  {
+    "id": "2467",
+    "parent": "2466",
+    "role": "link",
+    "name": "All Features"
+  },
+  {
+    "id": "2474",
+    "parent": "2473",
+    "role": "link",
+    "name": "Developer API"
+  },
+  {
+    "id": "2479",
+    "parent": "2478",
+    "role": "link",
+    "name": "Education"
+  },
+  {
+    "id": "2484",
+    "parent": "2483",
+    "role": "link",
+    "name": "GitHub CLI"
+  },
+  {
+    "id": "2489",
+    "parent": "2488",
+    "role": "link",
+    "name": "GitHub Desktop"
+  },
+  {
+    "id": "2494",
+    "parent": "2493",
+    "role": "link",
+    "name": "GitHub Mobile"
+  },
+  {
+    "id": "2499",
+    "parent": "2498",
+    "role": "link",
+    "name": "Integrations"
+  },
+  {
+    "id": "2504",
+    "parent": "2503",
+    "role": "link",
+    "name": "MCP Registry"
+  },
+  {
+    "id": "2509",
+    "parent": "2508",
+    "role": "link",
+    "name": "Training"
+  },
+  {
+    "id": "2514",
+    "parent": "2513",
+    "role": "link",
+    "name": "Build with Copilot"
+  },
+  {
+    "id": "2521",
+    "parent": "2520",
+    "role": "link",
+    "name": "Docs"
+  },
+  {
+    "id": "2526",
+    "parent": "2525",
+    "role": "link",
+    "name": "Community Forum"
+  },
+  {
+    "id": "2531",
+    "parent": "2530",
+    "role": "link",
+    "name": "Professional Services"
+  },
+  {
+    "id": "2536",
+    "parent": "2535",
+    "role": "link",
+    "name": "Premium Support"
+  },
+  {
+    "id": "2541",
+    "parent": "2540",
+    "role": "link",
+    "name": "GitHub Status"
+  },
+  {
+    "id": "2546",
+    "parent": "2545",
+    "role": "link",
+    "name": "Contact GitHub"
+  },
+  {
+    "id": "2551",
+    "parent": "2550",
+    "role": "link",
+    "name": "Sitemap"
+  },
+  {
+    "id": "2558",
+    "parent": "2557",
+    "role": "link",
+    "name": "About"
+  },
+  {
+    "id": "2563",
+    "parent": "2562",
+    "role": "link",
+    "name": "Why GitHub"
+  },
+  {
+    "id": "2568",
+    "parent": "2567",
+    "role": "link",
+    "name": "Customer Stories"
+  },
+  {
+    "id": "2573",
+    "parent": "2572",
+    "role": "link",
+    "name": "Blog"
+  },
+  {
+    "id": "2578",
+    "parent": "2577",
+    "role": "link",
+    "name": "Careers"
+  },
+  {
+    "id": "2583",
+    "parent": "2582",
+    "role": "link",
+    "name": "Inclusion"
+  },
+  {
+    "id": "2588",
+    "parent": "2587",
+    "role": "link",
+    "name": "Partners"
+  },
+  {
+    "id": "2593",
+    "parent": "2592",
+    "role": "link",
+    "name": "Social Impact"
+  },
+  {
+    "id": "2598",
+    "parent": "2597",
+    "role": "link",
+    "name": "Shop"
+  },
+  {
+    "id": "2603",
+    "parent": "2602",
+    "role": "link",
+    "name": "What is Git?"
+  },
+  {
+    "id": "2615",
+    "parent": "2614",
+    "role": "link",
+    "name": "TERMS"
+  },
+  {
+    "id": "2618",
+    "parent": "2617",
+    "role": "link",
+    "name": "PRIVACY"
+  },
+  {
+    "id": "2632",
+    "parent": "2631",
+    "role": "link",
+    "name": "GitHub on LinkedIn"
+  },
+  {
+    "id": "2638",
+    "parent": "2637",
+    "role": "link",
+    "name": "GitHub on Instagram"
+  },
+  {
+    "id": "2644",
+    "parent": "2643",
+    "role": "link",
+    "name": "GitHub on YouTube"
+  },
+  {
+    "id": "2650",
+    "parent": "2649",
+    "role": "link",
+    "name": "GitHub on X"
+  },
+  {
+    "id": "2656",
+    "parent": "2655",
+    "role": "link",
+    "name": "GitHub on TikTok"
+  },
+  {
+    "id": "2662",
+    "parent": "2661",
+    "role": "link",
+    "name": "GitHub on Twitch"
+  },
+  {
+    "id": "2668",
+    "parent": "2667",
+    "role": "link",
+    "name": "GitHub’s organization on GitHub"
+  },
+  {
+    "id": "17",
+    "parent": "244",
+    "role": "button",
+    "name": "Close"
+  },
+  {
+    "id": "62",
+    "parent": "830",
+    "role": "textbox",
+    "name": "Enter your email"
+  },
+  {
+    "id": "1259",
+    "parent": "1258",
+    "role": "button",
+    "name": "Pause activity"
+  },
+  {
+    "id": "1378",
+    "parent": "1377",
+    "role": "link",
+    "name": "Learn more"
+  },
+  {
+    "id": "1382",
+    "parent": "1377",
+    "role": "link",
+    "name": "See plans and pricing"
+  },
+  {
+    "id": "1413",
+    "parent": "1412",
+    "role": "link",
+    "name": "Learn more"
+  },
+  {
+    "id": "1417",
+    "parent": "1412",
+    "role": "link",
+    "name": "See plans and pricing"
+  },
+  {
+    "id": "1460",
+    "parent": "1459",
+    "role": "link",
+    "name": "Explore Actions"
+  },
+  {
+    "id": "1489",
+    "parent": "1488",
+    "role": "link",
+    "name": "Explore Code Quality"
+  },
+  {
+    "id": "1518",
+    "parent": "1517",
+    "role": "link",
+    "name": "Explore Code Security"
+  },
+  {
+    "id": "1547",
+    "parent": "1546",
+    "role": "link",
+    "name": "Explore Secret Protection"
+  },
+  {
+    "id": "1576",
+    "parent": "1575",
+    "role": "link",
+    "name": "Explore Codespaces"
+  },
+  {
+    "id": "190",
+    "parent": "1811",
+    "role": "button",
+    "name": "Previous testimonial"
+  },
+  {
+    "id": "192",
+    "parent": "1811",
+    "role": "button",
+    "name": "Next testimonial"
+  },
+  {
+    "id": "2375",
+    "parent": "64",
+    "role": "button",
+    "name": "Sign up for GitHub"
+  },
+  {
+    "id": "2622",
+    "parent": "2621",
+    "role": "button",
+    "name": "MANAGE COOKIES"
+  },
+  {
+    "id": "2626",
+    "parent": "2625",
+    "role": "button",
+    "name": "DO NOT SHARE MY PERSONAL INFORMATION"
+  },
+  {
+    "id": "100",
+    "parent": "287",
+    "role": "button",
+    "name": "Products"
+  },
+  {
+    "id": "108",
+    "parent": "395",
+    "role": "button",
+    "name": "Developers"
+  },
+  {
+    "id": "118",
+    "parent": "491",
+    "role": "button",
+    "name": "Businesses"
+  },
+  {
+    "id": "128",
+    "parent": "621",
+    "role": "button",
+    "name": "Resources"
+  },
+  {
+    "id": "743",
+    "parent": "35",
+    "role": "link",
+    "name": "Pricing"
+  },
+  {
+    "id": "1818",
+    "parent": "1817",
+    "role": "button",
+    "name": "Go to testimonial 1"
+  },
+  {
+    "id": "1819",
+    "parent": "1817",
+    "role": "button",
+    "name": "Go to testimonial 2"
+  },
+  {
+    "id": "1820",
+    "parent": "1817",
+    "role": "button",
+    "name": "Go to testimonial 3"
+  },
+  {
+    "id": "1821",
+    "parent": "1817",
+    "role": "button",
+    "name": "Go to testimonial 4"
+  },
+  {
+    "id": "1822",
+    "parent": "1817",
+    "role": "button",
+    "name": "Go to testimonial 5"
+  },
+  {
+    "id": "2050",
+    "parent": "2049",
+    "role": "link",
+    "name": "Figma streamlines development and strengthens security"
+  },
+  {
+    "id": "2067",
+    "parent": "2066",
+    "role": "link",
+    "name": "Mercedes-Benz standardizes source code and automates onboarding"
+  },
+  {
+    "id": "2084",
+    "parent": "2083",
+    "role": "link",
+    "name": "Mercado Libre cuts coding time by 50%with GitHub Copilot"
+  },
+  {
+    "id": "63",
+    "parent": "2373",
+    "role": "textbox",
+    "name": "Enter your email"
+  },
+  {
+    "id": "910",
+    "parent": "909",
+    "role": "button",
+    "name": "Review changes"
+  },
+  {
+    "id": "914",
+    "parent": "913",
+    "role": "button",
+    "name": "Direct the fix"
+  },
+  {
+    "id": "918",
+    "parent": "917",
+    "role": "button",
+    "name": "Check the results"
+  },
+  {
+    "id": "922",
+    "parent": "921",
+    "role": "button",
+    "name": "Approve and merge"
+  },
+  {
+    "id": "926",
+    "parent": "925",
+    "role": "button",
+    "name": "See it shipped"
+  },
+  {
+    "id": "959",
+    "parent": "958",
+    "role": "link",
+    "name": "repo starred by StarkillerVv antoxa2584x/nfsu1-sw 7 minutes ago"
+  },
+  {
+    "id": "989",
+    "parent": "988",
+    "role": "link",
+    "name": "branch merged from colla69 colla69/seedborn 7 minutes ago"
+  },
+  {
+    "id": "1010",
+    "parent": "1009",
+    "role": "link",
+    "name": "push from Edx-X11 Edx-X11/Gromfetch yesterday"
+  },
+  {
+    "id": "1031",
+    "parent": "1030",
+    "role": "link",
+    "name": "pull request from robot-head robot-head/vesper 7 minutes ago"
+  },
+  {
+    "id": "1052",
+    "parent": "1051",
+    "role": "link",
+    "name": "repo starred by impeppy morluto/rea 7 minutes ago"
+  },
+  {
+    "id": "1082",
+    "parent": "1081",
+    "role": "link",
+    "name": "branch merged from simabkpknldps simabkpknldps/pok 7 minutes ago"
+  },
+  {
+    "id": "1103",
+    "parent": "1102",
+    "role": "link",
+    "name": "push from moshehoori moshehoori/eink-webhook 2 days ago"
+  },
+  {
+    "id": "1124",
+    "parent": "1123",
+    "role": "link",
+    "name": "pull request from Davinson13 nyxos-org-distri/nyxos-frontend 7 minutes ago"
+  },
+  {
+    "id": "1145",
+    "parent": "1144",
+    "role": "link",
+    "name": "repo starred by TeijiW glincker/levelrail 7 minutes ago"
+  },
+  {
+    "id": "1175",
+    "parent": "1174",
+    "role": "link",
+    "name": "branch merged from foremanjf80 meshdeck-os/meshdeck 7 minutes ago"
+  },
+  {
+    "id": "1196",
+    "parent": "1195",
+    "role": "link",
+    "name": "push from linchen-20200325 linchen-20200325/my-stock-dashboard 2 days ago"
+  },
+  {
+    "id": "1217",
+    "parent": "1216",
+    "role": "link",
+    "name": "pull request from seven332 okou-ai/okou 7 minutes ago"
+  },
+  {
+    "id": "1292",
+    "parent": "1291",
+    "role": "link",
+    "name": "Get started for free"
+  },
+  {
+    "id": "1296",
+    "parent": "1291",
+    "role": "link",
+    "name": "Learn more"
+  },
+  {
+    "id": "1341",
+    "parent": "1340",
+    "role": "button",
+    "name": "Play video"
+  }
+]

@@ -12,7 +12,7 @@ func TestBuildActionDefaults(t *testing.T) {
 		{Login, "link", []string{"Sign in", "Log In", "Iniciar sesión", "Entrar", "登录", "Войти", "Se connecter", "ログイン"}, []string{"Sign up", "Docs"}},
 		{Signup, "button", []string{"Sign up", "Create account", "Crear cuenta", "Cadastre-se", "注册", "Get started"}, []string{"Sign in"}},
 		{Cart, "link", []string{"Cart", "Shopping cart (2)", "Carrito", "Carrinho", "Panier", "Warenkorb", "Корзина"}, []string{"Carta de vinos"}},
-		{SearchInput, "searchbox", []string{"Search", "Buscar en el sitio", "Pesquisar", "Suche", "搜索"}, []string{"Email"}},
+		{SearchInput, "searchbox", []string{"Search", "Buscar en el sitio", "Pesquisar", "Suche", "搜索", "What can we help you find? suggestions appear below"}, []string{"Email"}},
 		{SearchSubmit, "button", []string{"Search", "Buscar", "Google Search", "百度一下"}, []string{"Search the web for anything"}},
 		{LanguageOrRegion, "button", []string{"Language", "Idioma", "Select your country", "English", "Español"}, []string{"Careers"}},
 		{CookieConsent, "button", []string{"Accept all", "Aceptar cookies", "I agree", "Aceitar", "Alle akzeptieren"}, []string{"Reject all", "Cookie settings"}},

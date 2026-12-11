@@ -1,0 +1,420 @@
+[
+  {
+    "id": "46",
+    "parent": "73",
+    "role": "link",
+    "name": "Skip to content"
+  },
+  {
+    "id": "78",
+    "parent": "77",
+    "role": "banner"
+  },
+  {
+    "id": "55",
+    "parent": "77",
+    "role": "main"
+  },
+  {
+    "id": "86",
+    "parent": "78",
+    "role": "navigation",
+    "name": "Main"
+  },
+  {
+    "id": "226",
+    "parent": "78",
+    "role": "navigation",
+    "name": "Search"
+  },
+  {
+    "id": "244",
+    "parent": "243",
+    "role": "link",
+    "name": "Get WordPress"
+  },
+  {
+    "id": "462",
+    "parent": "461",
+    "role": "navigation",
+    "name": "Footer"
+  },
+  {
+    "id": "80",
+    "parent": "79",
+    "role": "link",
+    "name": "WordPress.org"
+  },
+  {
+    "id": "227",
+    "parent": "226",
+    "role": "button",
+    "name": "Open menu"
+  },
+  {
+    "id": "251",
+    "parent": "249",
+    "role": "link",
+    "name": "Tuesday Dec 8, 2026 at 05:00 PM GMT+1"
+  },
+  {
+    "id": "267",
+    "parent": "56",
+    "role": "link",
+    "name": "Español de Colombia"
+  },
+  {
+    "id": "546",
+    "parent": "545",
+    "role": "link",
+    "name": "WordPress.org"
+  },
+  {
+    "id": "279",
+    "parent": "277",
+    "role": "link",
+    "name": "blocks"
+  },
+  {
+    "id": "282",
+    "parent": "277",
+    "role": "link",
+    "name": "theme"
+  },
+  {
+    "id": "294",
+    "parent": "293",
+    "role": "link",
+    "name": "Try the Block Editor"
+  },
+  {
+    "id": "304",
+    "parent": "302",
+    "role": "link",
+    "name": "plugins"
+  },
+  {
+    "id": "316",
+    "parent": "315",
+    "role": "link",
+    "name": "Explore WordPress 7.2"
+  },
+  {
+    "id": "367",
+    "parent": "366",
+    "role": "link",
+    "name": "Find an event near you"
+  },
+  {
+    "id": "398",
+    "parent": "397",
+    "role": "link",
+    "name": "More news"
+  },
+  {
+    "id": "447",
+    "parent": "446",
+    "role": "link",
+    "name": "Shop new arrivals"
+  },
+  {
+    "id": "454",
+    "parent": "453",
+    "role": "link",
+    "name": "Get started"
+  },
+  {
+    "id": "465",
+    "parent": "464",
+    "role": "link",
+    "name": "About"
+  },
+  {
+    "id": "468",
+    "parent": "467",
+    "role": "link",
+    "name": "News"
+  },
+  {
+    "id": "471",
+    "parent": "470",
+    "role": "link",
+    "name": "Hosting"
+  },
+  {
+    "id": "474",
+    "parent": "473",
+    "role": "link",
+    "name": "Privacy"
+  },
+  {
+    "id": "478",
+    "parent": "477",
+    "role": "link",
+    "name": "Showcase"
+  },
+  {
+    "id": "481",
+    "parent": "480",
+    "role": "link",
+    "name": "Themes"
+  },
+  {
+    "id": "484",
+    "parent": "483",
+    "role": "link",
+    "name": "Plugins"
+  },
+  {
+    "id": "487",
+    "parent": "486",
+    "role": "link",
+    "name": "Patterns"
+  },
+  {
+    "id": "491",
+    "parent": "490",
+    "role": "link",
+    "name": "Learn"
+  },
+  {
+    "id": "494",
+    "parent": "493",
+    "role": "link",
+    "name": "Documentation"
+  },
+  {
+    "id": "497",
+    "parent": "496",
+    "role": "link",
+    "name": "Developers"
+  },
+  {
+    "id": "500",
+    "parent": "499",
+    "role": "link",
+    "name": "WordPress.tv "
+  },
+  {
+    "id": "506",
+    "parent": "505",
+    "role": "link",
+    "name": "Get Involved"
+  },
+  {
+    "id": "509",
+    "parent": "508",
+    "role": "link",
+    "name": "Events"
+  },
+  {
+    "id": "512",
+    "parent": "511",
+    "role": "link",
+    "name": "Donate "
+  },
+  {
+    "id": "517",
+    "parent": "516",
+    "role": "link",
+    "name": "Merch "
+  },
+  {
+    "id": "523",
+    "parent": "522",
+    "role": "link",
+    "name": "WordPress.com "
+  },
+  {
+    "id": "528",
+    "parent": "527",
+    "role": "link",
+    "name": "Matt "
+  },
+  {
+    "id": "533",
+    "parent": "532",
+    "role": "link",
+    "name": "bbPress "
+  },
+  {
+    "id": "538",
+    "parent": "537",
+    "role": "link",
+    "name": "BuddyPress "
+  },
+  {
+    "id": "557",
+    "parent": "556",
+    "role": "link",
+    "name": "Visit our X (formerly Twitter) account"
+  },
+  {
+    "id": "563",
+    "parent": "562",
+    "role": "link",
+    "name": "Visit our Bluesky account"
+  },
+  {
+    "id": "569",
+    "parent": "568",
+    "role": "link",
+    "name": "Visit our Mastodon account"
+  },
+  {
+    "id": "575",
+    "parent": "574",
+    "role": "link",
+    "name": "Visit our Threads account"
+  },
+  {
+    "id": "581",
+    "parent": "580",
+    "role": "link",
+    "name": "Visit our Facebook page"
+  },
+  {
+    "id": "587",
+    "parent": "586",
+    "role": "link",
+    "name": "Visit our Instagram account"
+  },
+  {
+    "id": "593",
+    "parent": "592",
+    "role": "link",
+    "name": "Visit our LinkedIn account"
+  },
+  {
+    "id": "599",
+    "parent": "598",
+    "role": "link",
+    "name": "Visit our TikTok account"
+  },
+  {
+    "id": "605",
+    "parent": "604",
+    "role": "link",
+    "name": "Visit our YouTube channel"
+  },
+  {
+    "id": "611",
+    "parent": "610",
+    "role": "link",
+    "name": "Visit our Tumblr account"
+  },
+  {
+    "id": "345",
+    "parent": "344",
+    "role": "link",
+    "name": "Explore the Showcase"
+  },
+  {
+    "id": "381",
+    "parent": "380",
+    "role": "link",
+    "name": "Learn how to use WordPress"
+  },
+  {
+    "id": "384",
+    "parent": "383",
+    "role": "link",
+    "name": "Test WordPress out in your browser"
+  },
+  {
+    "id": "387",
+    "parent": "386",
+    "role": "link",
+    "name": "Search documentation"
+  },
+  {
+    "id": "390",
+    "parent": "389",
+    "role": "link",
+    "name": "Dig into the code"
+  },
+  {
+    "id": "404",
+    "parent": "403",
+    "role": "link",
+    "name": "WordPress 7.2 \"Vince\""
+  },
+  {
+    "id": "417",
+    "parent": "416",
+    "role": "link",
+    "name": "WordPress 7.2 Release Candidate 4"
+  },
+  {
+    "id": "430",
+    "parent": "429",
+    "role": "link",
+    "name": "WordPress 7.2 Release Candidate 3"
+  },
+  {
+    "id": "407",
+    "parent": "406",
+    "role": "link",
+    "name": "RELEASES"
+  },
+  {
+    "id": "420",
+    "parent": "419",
+    "role": "link",
+    "name": "GENERAL"
+  },
+  {
+    "id": "433",
+    "parent": "432",
+    "role": "link",
+    "name": "DEVELOPMENT"
+  },
+  {
+    "id": "98",
+    "parent": "97",
+    "role": "link",
+    "name": "Showcase"
+  },
+  {
+    "id": "102",
+    "parent": "101",
+    "role": "link",
+    "name": "Plugins"
+  },
+  {
+    "id": "106",
+    "parent": "105",
+    "role": "link",
+    "name": "Themes"
+  },
+  {
+    "id": "110",
+    "parent": "109",
+    "role": "link",
+    "name": "Hosting"
+  },
+  {
+    "id": "114",
+    "parent": "113",
+    "role": "link",
+    "name": "News"
+  },
+  {
+    "id": "118",
+    "parent": "117",
+    "role": "button",
+    "name": "Resources submenu"
+  },
+  {
+    "id": "173",
+    "parent": "172",
+    "role": "button",
+    "name": "About submenu"
+  },
+  {
+    "id": "216",
+    "parent": "215",
+    "role": "link",
+    "name": "Merch ︎"
+  }
+]

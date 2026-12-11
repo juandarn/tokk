@@ -1,0 +1,474 @@
+[
+  {
+    "id": "148",
+    "parent": "255",
+    "role": "banner"
+  },
+  {
+    "id": "264",
+    "parent": "257",
+    "role": "link",
+    "name": "Yahoo"
+  },
+  {
+    "id": "15",
+    "parent": "14",
+    "role": "link",
+    "name": "Revisar el correo"
+  },
+  {
+    "id": "13",
+    "parent": "310",
+    "role": "link",
+    "name": "Iniciar sesión"
+  },
+  {
+    "id": "996",
+    "parent": "736",
+    "role": "main",
+    "name": "Principales noticias e historias para ti"
+  },
+  {
+    "id": "5",
+    "parent": "268",
+    "role": "search"
+  },
+  {
+    "id": "302",
+    "parent": "301",
+    "role": "link",
+    "name": "Noticias"
+  },
+  {
+    "id": "305",
+    "parent": "304",
+    "role": "link",
+    "name": "Finanzas"
+  },
+  {
+    "id": "6",
+    "parent": "271",
+    "role": "searchbox",
+    "name": "Búsqueda para Buscar en la web"
+  },
+  {
+    "id": "281",
+    "parent": "280",
+    "role": "button",
+    "name": "Búsqueda para Buscar en la web"
+  },
+  {
+    "id": "289",
+    "parent": "288",
+    "role": "link",
+    "name": "Pasar hasta la barra de funciones"
+  },
+  {
+    "id": "292",
+    "parent": "291",
+    "role": "link",
+    "name": "Pasar a la columna izquierda"
+  },
+  {
+    "id": "295",
+    "parent": "294",
+    "role": "link",
+    "name": "Ir al contenido principal"
+  },
+  {
+    "id": "298",
+    "parent": "297",
+    "role": "link",
+    "name": "Pasar a la columna derecha"
+  },
+  {
+    "id": "155",
+    "parent": "154",
+    "role": "button",
+    "name": "Menú Más"
+  },
+  {
+    "id": "366",
+    "parent": "365",
+    "role": "link",
+    "name": "Lo esencial, al momento ¡Estamos en WhatsApp!"
+  },
+  {
+    "id": "376",
+    "parent": "375",
+    "role": "link",
+    "name": "Qué ver El asesinato de JonBenét Ramsey 2000Drama"
+  },
+  {
+    "id": "445",
+    "parent": "49",
+    "role": "link",
+    "name": "Mercados principales S\u0026P 500 7,046.57 Símbolo bursátil GSPC -2.91%"
+  },
+  {
+    "id": "741",
+    "parent": "740",
+    "role": "button",
+    "name": "Descartar"
+  },
+  {
+    "id": "749",
+    "parent": "744",
+    "role": "link",
+    "name": "Pruébala"
+  },
+  {
+    "id": "1007",
+    "parent": "1001",
+    "role": "button",
+    "name": "Pausar"
+  },
+  {
+    "id": "192",
+    "parent": "1010",
+    "role": "button",
+    "name": "Diapositiva anterior"
+  },
+  {
+    "id": "193",
+    "parent": "1010",
+    "role": "button",
+    "name": "Siguiente diapositiva"
+  },
+  {
+    "id": "22",
+    "parent": "47",
+    "role": "combobox",
+    "name": "Selecciona una liga"
+  },
+  {
+    "id": "812",
+    "parent": "811",
+    "role": "link",
+    "name": "Alza de tasas"
+  },
+  {
+    "id": "821",
+    "parent": "820",
+    "role": "link",
+    "name": "Luigi Mangione"
+  },
+  {
+    "id": "830",
+    "parent": "829",
+    "role": "link",
+    "name": "Atentado en Pasto"
+  },
+  {
+    "id": "839",
+    "parent": "838",
+    "role": "link",
+    "name": "Tucanes de Tijuana"
+  },
+  {
+    "id": "848",
+    "parent": "847",
+    "role": "link",
+    "name": "Dakota Johnson"
+  },
+  {
+    "id": "857",
+    "parent": "856",
+    "role": "link",
+    "name": "Thomas Markle"
+  },
+  {
+    "id": "866",
+    "parent": "865",
+    "role": "link",
+    "name": "Jensen Huang"
+  },
+  {
+    "id": "875",
+    "parent": "874",
+    "role": "link",
+    "name": "Cruz Azul - Chivas"
+  },
+  {
+    "id": "884",
+    "parent": "883",
+    "role": "link",
+    "name": "El Niño Costero"
+  },
+  {
+    "id": "893",
+    "parent": "892",
+    "role": "link",
+    "name": "Récord de Mbappé"
+  },
+  {
+    "id": "1429",
+    "parent": "1428",
+    "role": "link",
+    "name": "\"Nos quiso con tanta fuerza que cambió nuestras vidas para siempre\""
+  },
+  {
+    "id": "1442",
+    "parent": "1441",
+    "role": "link",
+    "name": "El detalle más extravagante del icónico look de Zendaya estaba en sus pies | FOTOS"
+  },
+  {
+    "id": "1455",
+    "parent": "1454",
+    "role": "link",
+    "name": "Revelan que redes de hombres conspiraban para drogar y abusar de mujeres"
+  },
+  {
+    "id": "759",
+    "parent": "758",
+    "role": "link",
+    "name": "Sismo de magnitud 4,6 genera pánico en Venezuela"
+  },
+  {
+    "id": "765",
+    "parent": "764",
+    "role": "link",
+    "name": "Tyson Fury y Anthony Joshua por fin se enfrentan en un ring: los detalles"
+  },
+  {
+    "id": "771",
+    "parent": "770",
+    "role": "link",
+    "name": "Así quedó conformada la final del Mundial Sub 17 2026"
+  },
+  {
+    "id": "784",
+    "parent": "781",
+    "role": "link",
+    "name": "¿El dolor de rodilla te está impidiendo hacer lo que quieres? Quizás pienses que el descanso es l"
+  },
+  {
+    "id": "789",
+    "parent": "788",
+    "role": "link",
+    "name": "Cómo elegir el mejor asiento en un avión"
+  },
+  {
+    "id": "795",
+    "parent": "794",
+    "role": "link",
+    "name": "Harry reafirma su deseo de reconciliarse con su familia: \"ojalá no tarde 10 años\""
+  },
+  {
+    "id": "901",
+    "parent": "900",
+    "role": "link",
+    "name": "Noticias"
+  },
+  {
+    "id": "918",
+    "parent": "917",
+    "role": "link",
+    "name": "Finanzas"
+  },
+  {
+    "id": "927",
+    "parent": "926",
+    "role": "link",
+    "name": "Deportes"
+  },
+  {
+    "id": "942",
+    "parent": "941",
+    "role": "link",
+    "name": "Correo"
+  },
+  {
+    "id": "955",
+    "parent": "954",
+    "role": "link",
+    "name": "Buscador"
+  },
+  {
+    "id": "966",
+    "parent": "965",
+    "role": "link",
+    "name": "Juegos"
+  },
+  {
+    "id": "974",
+    "parent": "973",
+    "role": "link",
+    "name": "Celebridades"
+  },
+  {
+    "id": "988",
+    "parent": "987",
+    "role": "link",
+    "name": "Vida y Estilo"
+  },
+  {
+    "id": "1481",
+    "parent": "1480",
+    "role": "link",
+    "name": "Ni una libra para los príncipes Guillermo y Harry: el rastro oculto tras los 6,6 millones de euros "
+  },
+  {
+    "id": "1538",
+    "parent": "1537",
+    "role": "link",
+    "name": "Una oenegé salvadoreña denuncia que el gobierno de Bukele \"asfixia\" a las organizaciones críticas"
+  },
+  {
+    "id": "1555",
+    "parent": "1554",
+    "role": "link",
+    "name": "El hallazgo de una variante genética neandertal revela una \"sorprendente señal\" de protección con"
+  },
+  {
+    "id": "1572",
+    "parent": "1571",
+    "role": "link",
+    "name": "El papa asegura que separados y divorciados tienen experiencias y dones que compartir"
+  },
+  {
+    "id": "1667",
+    "parent": "1666",
+    "role": "button",
+    "name": "Morroa, cambiar ubicación"
+  },
+  {
+    "id": "1672",
+    "parent": "1666",
+    "role": "link",
+    "name": "Ver pronóstico"
+  },
+  {
+    "id": "1720",
+    "parent": "1719",
+    "role": "link",
+    "name": "Twitter"
+  },
+  {
+    "id": "1724",
+    "parent": "1723",
+    "role": "link",
+    "name": "Facebook"
+  },
+  {
+    "id": "1728",
+    "parent": "1727",
+    "role": "link",
+    "name": "Instagram"
+  },
+  {
+    "id": "1733",
+    "parent": "1732",
+    "role": "link",
+    "name": "Condiciones"
+  },
+  {
+    "id": "1737",
+    "parent": "1732",
+    "role": "link",
+    "name": "Política de privacidad"
+  },
+  {
+    "id": "1740",
+    "parent": "1739",
+    "role": "link",
+    "name": "Panel de privacidad"
+  },
+  {
+    "id": "1743",
+    "parent": "1742",
+    "role": "link",
+    "name": "Anunciar"
+  },
+  {
+    "id": "1746",
+    "parent": "1745",
+    "role": "link",
+    "name": "Acerca de nuestros anuncios"
+  },
+  {
+    "id": "1749",
+    "parent": "1748",
+    "role": "link",
+    "name": "Empleos"
+  },
+  {
+    "id": "1752",
+    "parent": "1751",
+    "role": "link",
+    "name": "Ayuda"
+  },
+  {
+    "id": "1755",
+    "parent": "1754",
+    "role": "link",
+    "name": "Comentarios"
+  },
+  {
+    "id": "1758",
+    "parent": "1757",
+    "role": "link",
+    "name": "Productos y servicios"
+  },
+  {
+    "id": "1501",
+    "parent": "1500",
+    "role": "link",
+    "name": "Image for Taboola Advertising Unit"
+  },
+  {
+    "id": "1506",
+    "parent": "1500",
+    "role": "link",
+    "name": "Kiklervid in Taboola advertising section Sponsored: learn about this recommendation (opens dialog) S"
+  },
+  {
+    "id": "1115",
+    "parent": "1114",
+    "role": "link",
+    "name": "Sponsored: learn about this recommendation (opens dialog)"
+  },
+  {
+    "id": "1509",
+    "parent": "1508",
+    "role": "link",
+    "name": "Kiklervid in Taboola advertising section"
+  },
+  {
+    "id": "1521",
+    "parent": "1507",
+    "role": "link",
+    "name": "Santa Rosa: El CFD con Grupo Éxito que está dando de qué hablar en la web."
+  },
+  {
+    "id": "1130",
+    "parent": "1129",
+    "role": "link",
+    "name": "Image for Taboola Advertising Unit"
+  },
+  {
+    "id": "1135",
+    "parent": "1129",
+    "role": "link",
+    "name": "Bolender in Taboola advertising section Gana un ingreso extra con acciones de Bancolombia cfd"
+  },
+  {
+    "id": "1515",
+    "parent": "1514",
+    "role": "link",
+    "name": "Sponsored: learn about this recommendation (opens dialog)"
+  },
+  {
+    "id": "1138",
+    "parent": "1137",
+    "role": "link",
+    "name": "Bolender in Taboola advertising section"
+  },
+  {
+    "id": "1141",
+    "parent": "1137",
+    "role": "link",
+    "name": "Gana un ingreso extra con acciones de Bancolombia cfd"
+  }
+]
