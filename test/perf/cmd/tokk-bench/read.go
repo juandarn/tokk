@@ -32,7 +32,7 @@ func tokkRead(bin, sock, url string, page int) (bench.Sample, readReply, []byte)
 	}
 	args = append(args, url)
 	cmd := exec.CommandContext(ctx, bin, args...)
-	cmd.Env = append(os.Environ(), "TOKK_ADDR="+sock)
+	cmd.Env = append(os.Environ(), "TOKK_ADDR="+sock, "TOKK_NO_AUTOSTART=1")
 	var out, errb bytes.Buffer
 	cmd.Stdout, cmd.Stderr = &out, &errb
 
