@@ -38,6 +38,7 @@ type SiteTokens struct {
 	Tokk      Measure   `json:"tokk"`
 	Page1     Measure   `json:"tokk_page1"`
 	Pages     int       `json:"pages"`
+	Note      string    `json:"note,omitempty"`
 	Baselines []Measure `json:"baselines"`
 }
 
