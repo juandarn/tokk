@@ -48,7 +48,8 @@ Usage:
 
 Steps: [{"goto":"https://..."},{"click":"Add to cart"},{"type":["Name","Juan"]},
   {"select":["Guests","4"]},{"press":"Enter"},{"wait":"Booking confirmed"}]
-  A target is a name or {"role":"button","name":"Add","nth":2}. Any step may carry
+  A target is a name or {"role":"button","name":"Add","nth":2}; nth is 1-based
+  (1 is the first match in document order). Any step may carry
   "irreversible":true. Payment steps are denied until the approval flow exists.
 
 The daemon starts automatically on the first command that needs it (its log is
