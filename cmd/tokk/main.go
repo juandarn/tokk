@@ -8,6 +8,7 @@ import (
 	"os/signal"
 	"syscall"
 
+	"github.com/juandarn/tokk/internal/autostart"
 	"github.com/juandarn/tokk/internal/client"
 	"github.com/juandarn/tokk/internal/daemon"
 	"github.com/juandarn/tokk/internal/socket"
@@ -32,6 +33,13 @@ func runDaemon() int {
 		fmt.Fprintf(os.Stderr, "tokk daemon: %v\n", err)
 		return 1
 	}
+	release, err := autostart.HoldPID(autostart.PathsFor(path).Pid)
+	if err != nil {
+		l.Close()
+		fmt.Fprintf(os.Stderr, "tokk daemon: %v\n", err)
+		return 1
+	}
+	defer release()
 	br, err := daemon.NewBrowser()
 	if err != nil {
 		l.Close()

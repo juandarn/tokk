@@ -8,7 +8,9 @@ import (
 	"net/http/httptest"
 	"os"
 	"os/exec"
+	"strconv"
 	"strings"
+	"syscall"
 	"testing"
 
 	"github.com/go-rod/rod/lib/launcher"
@@ -62,7 +64,7 @@ func TestEveryNonOKResponseCarriesADocumentedReason(t *testing.T) {
 	bad := func(extraEnv string) func(sock string, args ...string) (int, string) {
 		return func(sock string, args ...string) (int, string) {
 			cmd := exec.Command(binary, args...)
-			cmd.Env = append(os.Environ(), "TOKK_ADDR="+sock)
+			cmd.Env = append(os.Environ(), "TOKK_ADDR="+sock, "TOKK_NO_AUTOSTART=1")
 			if extraEnv != "" {
 				cmd.Env = append(cmd.Env, extraEnv)
 			}
@@ -107,6 +109,46 @@ func TestEveryNonOKResponseCarriesADocumentedReason(t *testing.T) {
 			continue
 		}
 		check(tc.name, resp.Status, resp.Reason, resp.Message, exit)
+	}
+
+	// Auto-start and stop paths: the real binary with a runtime dir of its own.
+	{
+		run := func(t *testing.T, r runDir, env []string, args ...string) (int, protocol.Response) {
+			exit, stdout, _ := r.tokk(t, env, args...)
+			return exit, decode(t, stdout)
+		}
+		r := newRunDir(t)
+		os.Mkdir(r.dir, 0o700)
+		os.WriteFile(r.sock, []byte("not a socket"), 0o600) // the daemon cannot start over it
+		exit, resp := run(t, r, nil, "read", "https://a.com")
+		check("autostart: daemon cannot start", resp.Status, resp.Reason, resp.Message, exit)
+
+		r = newRunDir(t)
+		exit, resp = run(t, r, []string{"TOKK_AUTOSTART_TIMEOUT=1ns"}, "read", "https://a.com")
+		check("autostart: readiness timeout", resp.Status, resp.Reason, resp.Message, exit)
+
+		r = newRunDir(t)
+		exit, resp = run(t, r, nil, "daemon", "stop")
+		check("stop: nothing running", resp.Status, resp.Reason, resp.Message, exit)
+
+		r = newRunDir(t)
+		os.Mkdir(r.dir, 0o700)
+		sleeper := exec.Command("sleep", "60")
+		if err := sleeper.Start(); err != nil {
+			t.Fatal(err)
+		}
+		defer func() { sleeper.Process.Kill(); sleeper.Wait() }()
+		held, err := os.OpenFile(r.pidFile(), os.O_RDWR|os.O_CREATE, 0o600)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer held.Close()
+		if err := syscall.Flock(int(held.Fd()), syscall.LOCK_EX|syscall.LOCK_NB); err != nil {
+			t.Fatal(err)
+		}
+		held.WriteString(strconv.Itoa(sleeper.Process.Pid) + "\n")
+		exit, resp = run(t, r, []string{"TOKK_STOP_TIMEOUT=300ms"}, "daemon", "stop")
+		check("stop: daemon will not release the lock", resp.Status, resp.Reason, resp.Message, exit)
 	}
 
 	// Daemon paths: a real daemon and a real browser.
