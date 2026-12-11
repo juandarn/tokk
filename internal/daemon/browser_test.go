@@ -94,7 +94,7 @@ func TestMain(m *testing.M) {
 }
 
 // readOutline runs the real client against the real daemon and browser.
-func readOutline(t *testing.T, target string) (exit int, stdout, stderr string) {
+func readOutline(t *testing.T, target string, extra ...string) (exit int, stdout, stderr string) {
 	t.Helper()
 	if sockAddr == "" {
 		t.Skip("no Chrome/Chromium found")
@@ -106,7 +106,7 @@ func readOutline(t *testing.T, target string) (exit int, stdout, stderr string) 
 		}
 		return ""
 	}
-	exit = client.Run([]string{"read", "--mode", "outline", target}, env, &out, &errb)
+	exit = client.Run(append([]string{"read", "--mode", "outline"}, append(extra, target)...), env, &out, &errb)
 	return exit, out.String(), errb.String()
 }
 
@@ -189,6 +189,42 @@ func TestReadOutlineNavigationFailuresAreFailedWithAReason(t *testing.T) {
 				t.Fatalf("stderr = %q, want %q", stderr, want)
 			}
 		})
+	}
+}
+
+func linksJSON(from, to int) string {
+	var parts []string
+	for i := from; i <= to; i++ {
+		parts = append(parts, fmt.Sprintf(`{"role":"link","name":"Link %d"}`, i))
+	}
+	return "[" + strings.Join(parts, ",") + "]"
+}
+
+func TestReadOutlineOf5000LinksIsCappedAtSixtyAndPageable(t *testing.T) {
+	target := site.URL + "/links?n=5000"
+	tests := []struct {
+		name  string
+		extra []string
+		tail  string
+		want  string // outline array
+		exit  int
+	}{
+		{"page 1 by default", nil, `"tokens":493,"truncated":true,"page":1,"pages":84,"next_page":2`, linksJSON(1, 60), 0},
+		{"page 2", []string{"--page", "2"}, `"tokens":500,"truncated":true,"page":2,"pages":84,"next_page":3`, linksJSON(61, 120), 0},
+		{"last page", []string{"--page", "84"}, `"tokens":175,"truncated":false,"page":84,"pages":84`, linksJSON(4981, 5000), 0},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			exit, stdout, stderr := readOutline(t, target, tt.extra...)
+			want := `{"v":1,"status":"ok","url":"` + target + `","outline":` + tt.want + `,` + tt.tail + "}\n"
+			if exit != tt.exit || stdout != want || stderr != "" {
+				t.Fatalf("exit=%d stdout=%.300s...\nwant   =%.300s...\n stderr=%q", exit, stdout, want, stderr)
+			}
+		})
+	}
+	exit, stdout, _ := readOutline(t, target, "--page", "85")
+	if want := `{"v":1,"status":"invalid_input","reason":"bad_page","message":"page 85 is out of range; valid: 1-84"}` + "\n"; exit != 2 || stdout != want {
+		t.Fatalf("exit=%d stdout=%s", exit, stdout)
 	}
 }
 

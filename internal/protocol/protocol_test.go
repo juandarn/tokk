@@ -41,6 +41,21 @@ func TestEncodeExactWireFormat(t *testing.T) {
 			`{"v":1,"status":"invalid_input","reason":"unknown_flag","message":"bad"}` + "\n",
 		},
 		{
+			"first of several pages is truncated and points at the next one",
+			Response{V: 1, Status: StatusOK, URL: "u", Outline: []Node{{Role: "main"}}, Tokens: 4, Truncated: true, Page: 1, Pages: 3, NextPage: 2},
+			`{"v":1,"status":"ok","url":"u","outline":[{"role":"main"}],"tokens":4,"truncated":true,"page":1,"pages":3,"next_page":2}` + "\n",
+		},
+		{
+			"last page says truncated false and has no next page",
+			Response{V: 1, Status: StatusOK, URL: "u", Outline: []Node{{Role: "main"}}, Tokens: 4, Page: 3, Pages: 3},
+			`{"v":1,"status":"ok","url":"u","outline":[{"role":"main"}],"tokens":4,"truncated":false,"page":3,"pages":3}` + "\n",
+		},
+		{
+			"page request",
+			Request{V: 1, Cmd: "read", Mode: "outline", URL: "u", Page: 2},
+			`{"v":1,"cmd":"read","mode":"outline","url":"u","page":2}` + "\n",
+		},
+		{
 			"failed response keeps the final url after the reason and message",
 			Response{V: 1, Status: StatusFailed, Reason: "http_404", Message: "main document answered 404", URL: "https://a.com/x"},
 			`{"v":1,"status":"failed","reason":"http_404","message":"main document answered 404","url":"https://a.com/x"}` + "\n",

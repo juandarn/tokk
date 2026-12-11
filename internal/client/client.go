@@ -19,7 +19,7 @@ var Version = "0.1.0-m1"
 const usage = `tokk gives AI agents a real browser.
 
 Usage:
-  tokk read --mode outline [--format json|text] <url>
+  tokk read --mode outline [--format json|text] [--page N] <url>
   tokk daemon run
   tokk --version
 
@@ -66,6 +66,8 @@ func read(args []string, getenv func(string) string, stdout, stderr io.Writer) i
 	fs.SetOutput(io.Discard)
 	mode := fs.String("mode", "outline", "read mode")
 	format := fs.String("format", "json", "output format: json or text")
+	page := fs.Int("page", 0, "1-based page of a truncated outline")
+	pageSet := false
 
 	// Flags are valid before and after the positional URL.
 	var pos []string
@@ -97,7 +99,11 @@ func read(args []string, getenv func(string) string, stdout, stderr io.Writer) i
 		return invalid(stdout, stderr, protocol.ReasonUnsupportedFormat, fmt.Sprintf("unsupported format %q; valid: json, text", *format))
 	}
 
-	resp, err := call(getenv, protocol.Request{V: protocol.Version, Cmd: "read", Mode: *mode, URL: pos[0]})
+	fs.Visit(func(f *flag.Flag) { pageSet = pageSet || f.Name == "page" })
+	if pageSet && *page < 1 {
+		return invalid(stdout, stderr, protocol.ReasonBadPage, fmt.Sprintf("page must be 1 or greater, got %d", *page))
+	}
+	resp, err := call(getenv, protocol.Request{V: protocol.Version, Cmd: "read", Mode: *mode, URL: pos[0], Page: *page})
 	if err != nil {
 		fmt.Fprintf(stderr, "tokk: %s\n", err.Message)
 		resp = protocol.Response{V: protocol.Version, Status: protocol.StatusDaemonError, Reason: err.Reason, Message: err.Message}
@@ -147,6 +153,9 @@ func render(w io.Writer, format string, resp protocol.Response) {
 	if format == "text" && resp.Status == protocol.StatusOK {
 		for _, n := range resp.Outline {
 			fmt.Fprintf(w, "%s %q\n", n.Role, n.Name)
+		}
+		if resp.Truncated {
+			fmt.Fprintf(w, "# truncated: page %d of %d; next: --page %d\n", resp.Page, resp.Pages, resp.NextPage)
 		}
 		return
 	}

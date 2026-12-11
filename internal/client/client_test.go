@@ -215,6 +215,40 @@ func TestFlagsAreAcceptedBeforeAndAfterTheURL(t *testing.T) {
 	}
 }
 
+func TestPageFlagIsSentAndValidated(t *testing.T) {
+	sock, request := fakeDaemon(t, `{"v":1,"status":"ok","outline":[],"tokens":0}`+"\n")
+	exit, _, _ := run(map[string]string{"TOKK_ADDR": sock}, "read", "--page", "2", "https://a.com")
+	if exit != 0 {
+		t.Fatalf("exit = %d", exit)
+	}
+	if got, want := <-request, `{"v":1,"cmd":"read","mode":"outline","url":"https://a.com","page":2}`+"\n"; got != want {
+		t.Fatalf("request = %q, want %q", got, want)
+	}
+	tests := []struct{ name, page, reason, msg string }{
+		{"zero", "0", "bad_page", "page must be 1 or greater, got 0"},
+		{"negative", "-3", "bad_page", "page must be 1 or greater, got -3"},
+		{"not a number", "abc", "bad_flag_value", `invalid value "abc" for flag -page: parse error`},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			exit, stdout, stderr := run(map[string]string{"TOKK_ADDR": "/nonexistent/tokk.sock"}, "read", "--page", tt.page, "https://a.com")
+			quoted, _ := json.Marshal(tt.msg)
+			want := `{"v":1,"status":"invalid_input","reason":"` + tt.reason + `","message":` + string(quoted) + `}` + "\n"
+			if exit != 2 || stdout != want || stderr != "tokk: "+tt.msg+"\n" {
+				t.Fatalf("exit=%d stdout=%q stderr=%q", exit, stdout, stderr)
+			}
+		})
+	}
+}
+
+func TestTextFormatSaysWhereToContinueWhenTruncated(t *testing.T) {
+	sock, _ := fakeDaemon(t, `{"v":1,"status":"ok","outline":[{"role":"link","name":"A"}],"tokens":9,"truncated":true,"page":1,"pages":84,"next_page":2}`+"\n")
+	exit, stdout, _ := run(map[string]string{"TOKK_ADDR": sock}, "read", "--format", "text", "https://a.com")
+	if want := "link \"A\"\n# truncated: page 1 of 84; next: --page 2\n"; exit != 0 || stdout != want {
+		t.Fatalf("exit=%d stdout=%q want %q", exit, stdout, want)
+	}
+}
+
 func TestTextFormat(t *testing.T) {
 	sock, _ := fakeDaemon(t, `{"v":1,"status":"ok","outline":[{"role":"heading","name":"Hi","level":1},{"role":"main"}],"tokens":9}`+"\n")
 	exit, stdout, _ := run(map[string]string{"TOKK_ADDR": sock}, "read", "--format", "text", "https://a.com")
