@@ -98,6 +98,13 @@ func (t *Tab) URL() string {
 	return info.URL
 }
 
+// ResponseURL is the URL of the last main-frame document response.
+func (t *Tab) ResponseURL() string {
+	t.tr.mu.Lock()
+	defer t.tr.mu.Unlock()
+	return t.tr.url
+}
+
 func unavailable(what string, err error) *protocol.Error {
 	return &protocol.Error{Reason: protocol.ReasonBrowserUnavailable, Message: fmt.Sprintf("%s: %v", what, err)}
 }
@@ -223,6 +230,8 @@ type tracker struct {
 	loading bool
 	loader  proto.NetworkLoaderID // loader of the last main-frame document response
 	status  int                   // its HTTP status
+	url     string                // its URL, after redirects
+	dcl     proto.NetworkLoaderID // loader of the last document that fired DOMContentLoaded
 	changed chan struct{}
 }
 
@@ -271,7 +280,7 @@ func (tr *tracker) watch(browser *rod.Browser, p *rod.Page) (wait func()) {
 		func(e *proto.NetworkRequestWillBeSent, from proto.TargetSessionID) {
 			if own[from] && counted[e.Type] {
 				tr.mu.Lock()
-				tr.pending[e.RequestID] = request{session: from, frame: e.FrameID, document: e.Type == proto.NetworkResourceTypeDocument}
+				tr.pending[e.RequestID] = request{session: from, frame: e.FrameID, document: e.Type == proto.NetworkResourceTypeDocument, since: time.Now()}
 				tr.bump()
 				tr.mu.Unlock()
 			}
@@ -289,7 +298,15 @@ func (tr *tracker) watch(browser *rod.Browser, p *rod.Page) (wait func()) {
 		func(e *proto.NetworkResponseReceived, from proto.TargetSessionID) {
 			if from == p.SessionID && e.Type == proto.NetworkResourceTypeDocument && e.FrameID == p.FrameID {
 				tr.mu.Lock()
-				tr.loader, tr.status = e.LoaderID, e.Response.Status
+				tr.loader, tr.status, tr.url = e.LoaderID, e.Response.Status, e.Response.URL
+				tr.bump()
+				tr.mu.Unlock()
+			}
+		},
+		func(e *proto.PageLifecycleEvent, from proto.TargetSessionID) {
+			if from == p.SessionID && e.FrameID == p.FrameID && e.Name == "DOMContentLoaded" {
+				tr.mu.Lock()
+				tr.dcl = e.LoaderID
 				tr.bump()
 				tr.mu.Unlock()
 			}
@@ -307,6 +324,7 @@ func (tr *tracker) watch(browser *rod.Browser, p *rod.Page) (wait func()) {
 	)
 	// Attach only once subscribed, so no frame is missed.
 	_ = frames.Call(p)
+	_ = proto.PageSetLifecycleEventsEnabled{Enabled: true}.Call(p)
 	return wait
 }
 
@@ -314,6 +332,7 @@ type request struct {
 	session  proto.TargetSessionID
 	frame    proto.PageFrameID
 	document bool
+	since    time.Time
 }
 
 func (tr *tracker) drop(match func(request) bool) {
@@ -341,7 +360,41 @@ func (tr *tracker) setLoading(v bool) {
 	tr.mu.Unlock()
 }
 
-func (tr *tracker) idle() bool { return !tr.loading && len(tr.pending) == 0 } // tr.mu held
+// idleIn is how long until the tab counts as idle: 0 when it already does, -1
+// when only an event can change it. Requests older than longPoll are long polls
+// or stuck trackers and do not count; a load still in progress does. tr.mu held.
+func (tr *tracker) idleIn() time.Duration {
+	if tr.loading {
+		return -1
+	}
+	var left time.Duration
+	for _, r := range tr.pending {
+		left = max(left, longPoll-time.Since(r.since))
+	}
+	return left
+}
+
+// awaitIdle blocks until the tab is idle or ctx ends.
+func (tr *tracker) awaitIdle(ctx context.Context) bool {
+	for {
+		tr.mu.Lock()
+		left, ch := tr.idleIn(), tr.changed
+		tr.mu.Unlock()
+		if left == 0 {
+			return true
+		}
+		var aged <-chan time.Time // a request turns into a long poll without an event
+		if left > 0 {
+			aged = time.After(left)
+		}
+		select {
+		case <-ch:
+		case <-aged:
+		case <-ctx.Done():
+			return false
+		}
+	}
+}
 
 // await blocks until cond (called with the lock held) is true or ctx ends.
 func (tr *tracker) await(ctx context.Context, cond func() bool) bool {
@@ -363,7 +416,7 @@ func (tr *tracker) await(ctx context.Context, cond func() bool) bool {
 func (tr *tracker) isIdle() bool {
 	tr.mu.Lock()
 	defer tr.mu.Unlock()
-	return tr.idle()
+	return tr.idleIn() == 0
 }
 
 // nextChange blocks until the tracker changes or ctx ends.

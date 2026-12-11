@@ -3,22 +3,20 @@ package daemon
 import (
 	"context"
 	"errors"
-	"fmt"
 	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
 
 	"github.com/go-rod/rod"
-	"github.com/go-rod/rod/lib/proto"
 
+	"github.com/juandarn/tokk/internal/act"
 	"github.com/juandarn/tokk/internal/page"
 	"github.com/juandarn/tokk/internal/protocol"
 )
 
 const (
-	defaultNavTimeout = 30 * time.Second
-	livenessTimeout   = 3 * time.Second
+	livenessTimeout = 3 * time.Second
 	// A Chromium closed while still starting on a loaded machine has taken 9s to
 	// exit. Keep this under the 15s `daemon stop` timeout.
 	stopGrace = 12 * time.Second
@@ -41,12 +39,11 @@ func (f *fatalError) Unwrap() []error { return []error{f.pe, ErrFatal} }
 // Browser owns one headless Chromium process shared by all requests and
 // relaunches it once when it dies.
 type Browser struct {
-	mu         sync.Mutex
-	l          *chromeProc
-	b          *rod.Browser
-	gen        int // bumped on every relaunch
-	launch     func() (*chromeProc, *rod.Browser, error)
-	navTimeout time.Duration
+	mu     sync.Mutex
+	l      *chromeProc
+	b      *rod.Browser
+	gen    int // bumped on every relaunch
+	launch func() (*chromeProc, *rod.Browser, error)
 }
 
 // NewBrowser launches Chromium.
@@ -55,7 +52,7 @@ func NewBrowser() (*Browser, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &Browser{l: l, b: b, launch: launchChromium, navTimeout: defaultNavTimeout}, nil
+	return &Browser{l: l, b: b, launch: launchChromium}, nil
 }
 
 // Close shuts Chromium down and removes its profile directory.
@@ -175,98 +172,51 @@ func suspectsBrowser(err error) bool {
 // requests never share cookies. Result.URL is the post-redirect URL. If the
 // browser turns out to be dead, it is relaunched and the read retried once.
 func (br *Browser) Outline(ctx context.Context, url string) (Result, error) {
-	b, gen := br.current()
-	res, err := br.outlineOn(ctx, b, url)
-	if err == nil || !suspectsBrowser(err) || alive(b) {
+	res, gen, err := br.outlineOnce(ctx, url)
+	if err == nil || !suspectsBrowser(err) {
 		return res, err
 	}
-	if rerr := br.relaunch(gen); rerr != nil {
+	lost, rerr := br.Revive(gen)
+	if rerr != nil {
 		return Result{URL: url}, rerr
 	}
-	b, _ = br.current()
-	return br.outlineOn(ctx, b, url)
-}
-
-// mainDoc records the last main-frame document response seen by the page.
-type mainDoc struct {
-	mu     sync.Mutex
-	status int
-	url    string
-	seen   chan struct{}
-	once   sync.Once
-}
-
-func (d *mainDoc) record(status int, url string) {
-	d.mu.Lock()
-	d.status, d.url = status, url
-	d.mu.Unlock()
-	d.once.Do(func() { close(d.seen) })
-}
-
-func (d *mainDoc) get() (int, string) {
-	d.mu.Lock()
-	defer d.mu.Unlock()
-	return d.status, d.url
-}
-
-func (br *Browser) outlineOn(ctx context.Context, b *rod.Browser, url string) (Result, error) {
-	res := Result{URL: url}
-	timeout := &protocol.Error{Reason: protocol.ReasonTimeout, Message: fmt.Sprintf("page did not load within %s", br.navTimeout)}
-	ictx, cancel := context.WithTimeout(ctx, br.navTimeout)
-	defer cancel()
-	defer context.AfterFunc(b.GetContext(), cancel)() // fail fast if the browser dies
-	inc, err := b.Context(ictx).Incognito()
-	if err != nil {
-		return res, unavailable("new context", err)
+	if !lost {
+		return res, err
 	}
-	defer inc.Close()
-	p, err := inc.Page(proto.TargetCreateTarget{})
-	if err != nil {
-		return res, unavailable("new page", err)
-	}
-	if err := (proto.NetworkEnable{}).Call(p); err != nil {
-		return res, unavailable("enable network", err)
-	}
-	doc := &mainDoc{seen: make(chan struct{})}
-	go p.EachEvent(func(e *proto.NetworkResponseReceived) {
-		if e.Type == proto.NetworkResourceTypeDocument && e.FrameID == p.FrameID {
-			doc.record(e.Response.Status, e.Response.URL)
-		}
-	})()
-
-	navErr := p.Navigate(url)
-	if navErr == nil {
-		navErr = p.WaitLoad()
-	}
-	if errors.Is(ictx.Err(), context.DeadlineExceeded) {
-		return res, timeout
-	}
-	if navErr != nil && !strings.Contains(navErr.Error(), "ERR_HTTP_RESPONSE_CODE_FAILURE") {
-		return res, navigationError(navErr)
-	}
-	select { // the response event always precedes load; wait for its delivery
-	case <-doc.seen:
-	case <-ictx.Done():
-		if errors.Is(ictx.Err(), context.DeadlineExceeded) {
-			return res, timeout
-		}
-		return res, navigationError(ictx.Err())
-	}
-	status, final := doc.get()
-	res.URL = final
-	if info, err := p.Info(); err == nil && strings.HasPrefix(info.URL, "http") && status < 400 {
-		res.URL = info.URL
-	}
-	if status >= 400 {
-		return res, &protocol.Error{Reason: fmt.Sprintf("http_%d", status), Message: fmt.Sprintf("main document answered HTTP %d", status)}
-	}
-	out, err := page.Outline(p)
-	res.Nodes, res.Unnamed = out.Nodes, out.Unnamed
+	res, _, err = br.outlineOnce(ctx, url)
 	return res, err
 }
 
-func unavailable(what string, err error) *protocol.Error {
-	return &protocol.Error{Reason: protocol.ReasonBrowserUnavailable, Message: fmt.Sprintf("%s: %v", what, err)}
+func (br *Browser) outlineOnce(ctx context.Context, url string) (Result, int, error) {
+	res := Result{URL: url}
+	tab, gen, err := br.NewTab(ctx)
+	if err != nil {
+		if errors.Is(ctx.Err(), context.DeadlineExceeded) {
+			err = &protocol.Error{Reason: protocol.ReasonTimeout, Message: page.NeverCommitted}
+		}
+		return res, gen, err
+	}
+	defer tab.Close()
+	nav := tab.Do(ctx, act.Step{Kind: act.Goto, URL: url}, page.StepOpts{Quiet: true})
+	if nav.Status != protocol.StatusOK {
+		if strings.HasPrefix(nav.Reason, "http_") {
+			res.URL = tab.ResponseURL()
+		}
+		return res, gen, &protocol.Error{Reason: nav.Reason, Message: nav.Message}
+	}
+	// The budget may be spent by now: what loaded is still outlined.
+	octx, cancel := context.WithTimeout(context.WithoutCancel(ctx), finalTimeout)
+	defer cancel()
+	out, err := tab.Outline(octx)
+	if err != nil {
+		return res, gen, &protocol.Error{Reason: protocol.ReasonOutlineFailed, Message: err.Error()}
+	}
+	if u := tab.URL(); strings.HasPrefix(u, "http") {
+		res.URL = u
+	}
+	if out.Empty != "" {
+		return res, gen, &protocol.Error{Reason: out.Empty, Message: page.EmptyMessage(out.Empty)}
+	}
+	res.Nodes, res.Unnamed, res.NotSettled = out.Nodes, out.Unnamed, nav.NotSettled
+	return res, gen, nil
 }
-
-func navigationError(err error) *protocol.Error { return page.NavigationError(err) }

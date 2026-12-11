@@ -104,6 +104,7 @@ func TestMain(m *testing.M) {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		fmt.Fprint(w, "<!doctype html><h1>Order placed</h1>")
 	})
+	readinessRoutes(mux)
 	site = httptest.NewServer(mux)
 
 	code := 0
@@ -167,15 +168,6 @@ func TestReadOutlineShopFixtureExactOutput(t *testing.T) {
 		`{"role":"img","name":"Product photo"},{"role":"button","name":"Shadow buy"}],"tokens":92}` + "\n"
 	if exit != 0 || stdout != want || stderr != "" {
 		t.Fatalf("exit=%d\n stdout=%s\nwant   =%s\n stderr=%q", exit, stdout, want, stderr)
-	}
-}
-
-func TestReadOutlineEmptyPageIsAnEmptyArray(t *testing.T) {
-	target := snippetURL("")
-	exit, stdout, stderr := readOutline(t, target)
-	want := `{"v":1,"status":"ok","url":"` + target + `","outline":[],"tokens":0}` + "\n"
-	if exit != 0 || stdout != want || stderr != "" {
-		t.Fatalf("exit=%d stdout=%s want=%s stderr=%q", exit, stdout, want, stderr)
 	}
 }
 
@@ -291,13 +283,11 @@ func TestReadOutlineFollowsARedirectAndReportsTheFinalURL(t *testing.T) {
 	}
 }
 
-func TestReadOutlineTimesOutWithReasonTimeout(t *testing.T) {
-	testBrowser.SetNavTimeout(time.Second)
-	t.Cleanup(func() { testBrowser.SetNavTimeout(30 * time.Second) })
+func TestReadOutlineTimesOutOnlyWhenTheDocumentNeverCommits(t *testing.T) {
 	target := site.URL + "/hang"
-	exit, stdout, stderr := readOutline(t, target)
-	want := failedJSON("timeout", "page did not load within 1s", target)
-	if exit != 1 || stdout != want || stderr != "tokk: failed: page did not load within 1s\n" {
+	const msg = "the document did not respond before the timeout"
+	exit, stdout, stderr := readOutline(t, target, "--timeout", "1")
+	if want := failedJSON("timeout", msg, target); exit != 1 || stdout != want || stderr != "tokk: failed: "+msg+"\n" {
 		t.Fatalf("exit=%d\n stdout=%s\nwant   =%s\n stderr=%q", exit, stdout, want, stderr)
 	}
 }

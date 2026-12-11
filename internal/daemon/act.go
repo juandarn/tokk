@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"time"
 
 	"github.com/juandarn/tokk/internal/act"
@@ -153,7 +154,7 @@ func (s *Server) act(ctx context.Context, req protocol.Request) protocol.Respons
 
 	resp := protocol.Response{V: protocol.Version, Status: protocol.StatusOK, Session: sess.id, Change: st.Change, Steps: results}
 	if notSettled {
-		resp.Notes = []string{"page_not_settled"}
+		resp.Notes = []string{protocol.NotePageNotSettled}
 	}
 	if ferr != nil && st.Change == "" {
 		st.Change = protocol.ChangeDiff
@@ -161,6 +162,14 @@ func (s *Server) act(ctx context.Context, req protocol.Request) protocol.Respons
 	resp.Change = st.Change
 	resp.State = &protocol.PageState{URL: st.URL}
 	s.fillState(sess, &resp, st)
+	if bad == nil && st.Empty != "" {
+		resp.Reason, resp.Message = st.Empty, page.EmptyMessage(st.Empty)
+		resp.Status = protocol.StatusFailed
+		// A step other than goto already did something: not a plain failure.
+		if slices.ContainsFunc(steps, func(s act.Step) bool { return s.Kind != act.Goto }) {
+			resp.Status = protocol.StatusPartial
+		}
+	}
 	if bad != nil {
 		resp.Reason, resp.Message = bad.Reason, bad.Message
 		resp.State.Candidates, resp.State.Closest, resp.State.CoveredBy = bad.Candidates, bad.Closest, bad.CoveredBy
@@ -227,12 +236,16 @@ func (s *Server) readSession(ctx context.Context, req protocol.Request) protocol
 			return fail(protocol.StatusInvalidInput, perr.Reason, perr.Message)
 		}
 	}
+	budget, berr := budgetFor(req.TimeoutMS)
+	if berr != nil {
+		return *berr
+	}
 	sess, done, errResp := s.begin(ctx, req.Session)
 	if errResp != nil {
 		return *errResp
 	}
 	defer done()
-	actx, cancel := context.WithTimeout(ctx, defaultActBudget)
+	actx, cancel := context.WithTimeout(ctx, budget)
 	defer cancel()
 	s.sess.mu.Lock()
 	sess.cancel = cancel
@@ -241,6 +254,7 @@ func (s *Server) readSession(ctx context.Context, req protocol.Request) protocol
 	if req.Mode == "diff" {
 		return s.readDiff(sess, req.Page)
 	}
+	notSettled := false
 	if req.URL != "" {
 		out := sess.tab.Do(actx, act.Step{Kind: act.Goto, URL: req.URL}, page.StepOpts{Quiet: true, Approve: s.approver})
 		if out.Status != protocol.StatusOK {
@@ -253,8 +267,12 @@ func (s *Server) readSession(ctx context.Context, req protocol.Request) protocol
 			resp.Session, resp.URL = sess.id, sess.tab.URL()
 			return resp
 		}
+		notSettled = out.NotSettled
 	}
-	res, err := sess.tab.Outline(actx)
+	// The budget may be spent by now: what loaded is still outlined.
+	octx, ocancel := context.WithTimeout(ctx, finalTimeout)
+	defer ocancel()
+	res, err := sess.tab.Outline(octx)
 	if err != nil {
 		if r := s.reviveAfter(sess); r != nil {
 			return *r
@@ -263,7 +281,12 @@ func (s *Server) readSession(ctx context.Context, req protocol.Request) protocol
 		resp.Session = sess.id
 		return resp
 	}
-	resp := paginate(Result{URL: sess.tab.URL(), Nodes: res.Nodes, Unnamed: res.Unnamed}, req.Page)
+	if res.Empty != "" {
+		resp := fail(protocol.StatusFailed, res.Empty, page.EmptyMessage(res.Empty))
+		resp.Session, resp.URL = sess.id, sess.tab.URL()
+		return resp
+	}
+	resp := paginate(Result{URL: sess.tab.URL(), Nodes: res.Nodes, Unnamed: res.Unnamed, NotSettled: notSettled}, req.Page)
 	resp.Session = sess.id
 	return resp
 }

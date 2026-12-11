@@ -6,6 +6,8 @@
   const MAX_NAME = 80;
   const MAX_VALUE = 60;
   const MAX_CLOSEST = 5;
+  const MIN_TEXT = 50;
+  const MAX_REWRITES = 3;
 
   const LANDMARKS = {
     nav: 'navigation', main: 'main', aside: 'complementary', footer: 'contentinfo',
@@ -226,14 +228,26 @@
     if (dirty) build();
   };
 
-  const outline = () => {
+  // emptiness says why the page has nothing usable to outline, '' when it has:
+  // a named entry, or entries next to at least MIN_TEXT characters of text.
+  const emptiness = () => {
     refresh();
+    if (entries.some((e) => e.name)) return '';
+    const body = document.body;
+    const text = body ? clean(body.innerText) : '';
+    if (text.length >= MIN_TEXT) return entries.length ? '' : 'no_outline';
+    if (document.readyState === 'loading' || text) return 'not_rendered';
+    return body && body.querySelector(':not(script,style,template,noscript,link,meta)') ? 'not_rendered' : 'empty_page';
+  };
+
+  const outline = () => {
+    const empty = emptiness();
     const nodes = entries.map((e) => {
       const n = { role: e.role, name: shown(e.name) };
       if (e.level) n.level = e.level;
       return n;
     });
-    return { nodes, unnamed };
+    return { nodes, unnamed, empty };
   };
 
   // ---- state and diff ---------------------------------------------------
@@ -454,15 +468,38 @@
   };
 
   // ---- waiting without sleeping ----------------------------------------
-  // quiet resolves after ms without mutations, or at the cap.
+  // quiet resolves after ms without mutations, or at the cap. A node rewritten
+  // over MAX_REWRITES times (ticker, spinner) stops counting; new elements count.
   const quiet = (ms, cap) => new Promise((resolveQuiet) => {
     let t;
-    const obs = new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => end('quiet'), ms); });
+    const rewrites = new WeakMap();
+    const counts = (r) => {
+      if (Array.from(r.addedNodes).some((n) => n.nodeType === 1)) return true;
+      const n = (rewrites.get(r.target) || 0) + 1;
+      rewrites.set(r.target, n);
+      return n <= MAX_REWRITES;
+    };
+    const obs = new MutationObserver((records) => {
+      if (!records.filter(counts).length) return;
+      clearTimeout(t);
+      t = setTimeout(() => end('quiet'), ms);
+    });
     const end = (v) => { clearTimeout(t); clearTimeout(c); obs.disconnect(); resolveQuiet(v); };
     obs.observe(document, mutationInit);
     t = setTimeout(() => end('quiet'), ms);
     const c = setTimeout(() => end('cap'), cap);
   });
+
+  // content waits, for at most cap, until a blank page renders and settles.
+  const content = (ms, cap) => {
+    if (!emptiness()) return null;
+    return new Promise((resolveContent) => {
+      const end = () => { clearTimeout(t); obs.disconnect(); resolveContent(); };
+      const obs = new MutationObserver(() => { if (!emptiness()) end(); });
+      const t = setTimeout(end, cap);
+      obs.observe(document, mutationInit);
+    }).then(() => quiet(ms, cap));
+  };
 
   const appeared = (spec) => {
     refresh();
@@ -491,6 +528,6 @@
 
   return (globalThis.__tokk = {
     doc, outline, resolve, payName, payNamed, activated, check, stable, reaches, describe,
-    prepareText, chooseOption, quiet, waitFor, waitTarget, mark, diff,
+    prepareText, chooseOption, quiet, content, waitFor, waitTarget, mark, diff,
   });
 })()

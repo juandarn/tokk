@@ -28,6 +28,8 @@ type Result struct {
 	URL     string
 	Nodes   []protocol.Node
 	Unnamed int // nameless interactive elements left out of Nodes
+	// NotSettled says the page was still loading or changing when outlined.
+	NotSettled bool
 }
 
 // Server handles one request per connection.
@@ -38,10 +40,11 @@ type Server struct {
 	onQueue func()        // test hook: an operation is waiting for a free slot
 	fatal   atomic.Pointer[error]
 
-	backend  Sessioner // nil when the Reader cannot open sessions
-	sess     *sessions
-	now      func() time.Time
-	approver page.Approver // the approval seam; see page.DenyAll
+	backend     Sessioner // nil when the Reader cannot open sessions
+	sess        *sessions
+	now         func() time.Time
+	approver    page.Approver // the approval seam; see page.DenyAll
+	connTimeout time.Duration // bounds reading the request and writing the answer
 }
 
 // New returns a Server backed by r, configured by opts over DefaultConfig.
@@ -60,7 +63,7 @@ func New(r Reader, opts ...Option) *Server {
 	if cfg.MaxSessions < 1 {
 		cfg.MaxSessions = def.MaxSessions
 	}
-	s := &Server{reader: r, cfg: cfg, slots: make(chan struct{}, cfg.MaxConcurrent), now: time.Now, approver: page.DenyAll}
+	s := &Server{reader: r, cfg: cfg, slots: make(chan struct{}, cfg.MaxConcurrent), now: time.Now, approver: page.DenyAll, connTimeout: connTimeout}
 	if b, ok := r.(Sessioner); ok {
 		s.backend, s.sess = b, newSessions()
 	}
@@ -126,7 +129,7 @@ func (s *Server) acceptLoop(ctx context.Context, l net.Listener, wg *sync.WaitGr
 
 func (s *Server) handle(ctx context.Context, c net.Conn, halt context.CancelCauseFunc) {
 	defer c.Close()
-	_ = c.SetDeadline(time.Now().Add(connTimeout))
+	_ = c.SetDeadline(time.Now().Add(s.connTimeout))
 	var req protocol.Request
 	var resp protocol.Response
 	if err := protocol.Decode(c, &req); err != nil {
@@ -139,6 +142,7 @@ func (s *Server) handle(ctx context.Context, c net.Conn, halt context.CancelCaus
 	} else {
 		resp = s.dispatch(ctx, req)
 	}
+	_ = c.SetWriteDeadline(time.Now().Add(s.connTimeout)) // a long --timeout may outlive the first one
 	_ = protocol.Encode(c, resp)
 	if p := s.fatal.Load(); p != nil {
 		halt(*p)
@@ -181,12 +185,18 @@ func (s *Server) dispatch(ctx context.Context, req protocol.Request) protocol.Re
 	case u.Host == "":
 		return fail(protocol.StatusInvalidInput, protocol.ReasonInvalidURL, badURL)
 	}
+	budget, berr := budgetFor(req.TimeoutMS)
+	if berr != nil {
+		return *berr
+	}
 	release, ok := s.slot(ctx)
 	if !ok {
 		return fail(protocol.StatusFailed, protocol.ReasonBrowserUnavailable, "daemon is shutting down")
 	}
 	defer release()
-	res, err := s.reader.Outline(ctx, req.URL)
+	rctx, cancel := context.WithTimeout(ctx, budget)
+	defer cancel()
+	res, err := s.reader.Outline(rctx, req.URL)
 	if err != nil {
 		resp := fail(protocol.StatusFailed, protocol.ReasonOutlineFailed, err.Error())
 		var pe *protocol.Error
@@ -245,6 +255,9 @@ func paginate(res Result, page int) protocol.Response {
 	resp := protocol.Response{
 		V: protocol.Version, Status: protocol.StatusOK, URL: res.URL,
 		Outline: nodes, Tokens: len(payload) / 4, Unnamed: res.Unnamed,
+	}
+	if res.NotSettled {
+		resp.Notes = []string{protocol.NotePageNotSettled}
 	}
 	if pages > 1 {
 		resp.Page, resp.Pages = page, pages

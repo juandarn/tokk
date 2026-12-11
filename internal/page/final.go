@@ -18,6 +18,7 @@ type State struct {
 	Diff    []protocol.DiffEntry
 	Outline []protocol.Node
 	Unnamed int
+	Empty   string // see Result.Empty; only set with an outline
 }
 
 // Final reports the state after an act and takes it as the base of the next
@@ -32,7 +33,7 @@ func (t *Tab) Final(ctx context.Context, navigated bool) (State, error) {
 		if err := t.value(ctx, "globalThis.__tokk.outline()", &out); err != nil {
 			return st, err
 		}
-		st.Change, st.Outline, st.Unnamed = protocol.ChangeOutline, out.Nodes, out.Unnamed
+		st.Change, st.Outline, st.Unnamed, st.Empty = protocol.ChangeOutline, out.Nodes, out.Unnamed, out.Empty
 	} else {
 		st.Change = protocol.ChangeDiff
 		if err := t.value(ctx, "globalThis.__tokk.diff()", &st.Diff); err != nil {

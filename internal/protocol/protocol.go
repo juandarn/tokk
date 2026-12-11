@@ -50,6 +50,11 @@ const (
 	ReasonBrowserUnavailable = "browser_unavailable"
 	ReasonOutlineFailed      = "outline_failed"
 
+	// failed (nothing to outline; partial when an act ran other steps)
+	ReasonEmptyPage   = "empty_page"
+	ReasonNotRendered = "not_rendered"
+	ReasonNoOutline   = "no_outline"
+
 	// failed (act steps; a failed step after others ran makes the act partial)
 	ReasonTargetNotFound = "target_not_found"
 	ReasonNotVisible     = "not_visible"
@@ -119,6 +124,7 @@ const (
 var Reasons = []string{
 	ReasonDNS, ReasonConnectionRefused, ReasonTLS, ReasonTimeout, ReasonNetworkError,
 	ReasonResponseTooLarge, ReasonBrowserUnavailable, ReasonOutlineFailed,
+	ReasonEmptyPage, ReasonNotRendered, ReasonNoOutline,
 	ReasonMissingSubcommand, ReasonUnknownSubcommand, ReasonUsage, ReasonUnknownFlag,
 	ReasonMissingFlagValue, ReasonBadFlagValue, ReasonMissingURL, ReasonTooManyURLs,
 	ReasonInvalidURL, ReasonUnsupportedScheme, ReasonUnknownCommand, ReasonUnsupportedMode,
@@ -207,6 +213,9 @@ type Node struct {
 	Name  string `json:"name,omitempty"`
 	Level int    `json:"level,omitempty"`
 }
+
+// NotePageNotSettled says the page was still loading or changing.
+const NotePageNotSettled = "page_not_settled"
 
 // Response is returned by the daemon and printed by the client. Every
 // response with a status other than ok carries a Reason and a Message.
@@ -316,18 +325,19 @@ func (r Response) MarshalJSON() ([]byte, error) {
 		nodes = []Node{}
 	}
 	out := struct {
-		V         int    `json:"v"`
-		Status    string `json:"status"`
-		Session   string `json:"session,omitempty"`
-		URL       string `json:"url,omitempty"`
-		Outline   []Node `json:"outline"`
-		Tokens    int    `json:"tokens"`
-		Unnamed   int    `json:"unnamed,omitempty"`
-		Truncated *bool  `json:"truncated,omitempty"`
-		Page      int    `json:"page,omitempty"`
-		Pages     int    `json:"pages,omitempty"`
-		NextPage  int    `json:"next_page,omitempty"`
-	}{V: r.V, Status: r.Status, Session: r.Session, URL: r.URL, Outline: nodes, Tokens: r.Tokens, Unnamed: r.Unnamed}
+		V         int      `json:"v"`
+		Status    string   `json:"status"`
+		Session   string   `json:"session,omitempty"`
+		URL       string   `json:"url,omitempty"`
+		Notes     []string `json:"notes,omitempty"`
+		Outline   []Node   `json:"outline"`
+		Tokens    int      `json:"tokens"`
+		Unnamed   int      `json:"unnamed,omitempty"`
+		Truncated *bool    `json:"truncated,omitempty"`
+		Page      int      `json:"page,omitempty"`
+		Pages     int      `json:"pages,omitempty"`
+		NextPage  int      `json:"next_page,omitempty"`
+	}{V: r.V, Status: r.Status, Session: r.Session, URL: r.URL, Notes: r.Notes, Outline: nodes, Tokens: r.Tokens, Unnamed: r.Unnamed}
 	if r.Pages > 1 {
 		out.Truncated, out.Page, out.Pages, out.NextPage = &r.Truncated, r.Page, r.Pages, r.NextPage
 	}

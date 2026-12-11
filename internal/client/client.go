@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strconv"
 	"strings"
 	"time"
 
@@ -39,8 +40,8 @@ var Version = "0.2.0-m2"
 const usage = `tokk gives AI agents a real browser.
 
 Usage:
-  tokk read [--mode outline] [--format json|text] [--page N] <url>
-  tokk read -s <session> [--mode outline|diff] [--page N] [<url>]
+  tokk read [--mode outline] [--format json|text] [--page N] [--timeout SECONDS] <url>
+  tokk read -s <session> [--mode outline|diff] [--page N] [--timeout SECONDS] [<url>]
   tokk act [-s <session>] [--timeout SECONDS] [--steps <json>|@file|-] [<json>]
   tokk session open | close <id> | list
   tokk daemon run | stop
@@ -50,6 +51,10 @@ Steps: [{"goto":"https://..."},{"click":"Add to cart"},{"type":["Name","Juan"]},
   {"select":["Guests","4"]},{"press":"Enter"},{"wait":"Booking confirmed"}]
   A target is a name or {"role":"button","name":"Add","nth":2}. Any step may carry
   "irreversible":true. Payment steps are denied until the approval flow exists.
+
+--timeout (or TOKK_TIMEOUT) is in seconds, default 30, at most 300. A page that
+responded is never a timeout: you get what loaded.
+Note page_not_settled: the page is still loading or changing; the result is usable; read again with -s if something is missing.
 
 The daemon starts automatically on the first command that needs it (its log is
 daemon.log next to the socket). Stop it with ` + "`tokk daemon stop`" + `.
@@ -109,6 +114,7 @@ func read(args []string, getenv func(string) string, stdout, stderr io.Writer) i
 	page := fs.Int("page", 0, "1-based page of a truncated outline")
 	session := fs.String("session", getenv("TOKK_SESSION"), "read a session instead of a throwaway page")
 	fs.StringVar(session, "s", getenv("TOKK_SESSION"), "shortcut for --session")
+	timeout := fs.Float64("timeout", 0, "budget of the read in seconds (default 30)")
 	pageSet := false
 
 	// Flags are valid before and after the positional URL.
@@ -154,19 +160,33 @@ func read(args []string, getenv func(string) string, stdout, stderr io.Writer) i
 	if len(pos) == 1 {
 		req.URL = pos[0]
 	}
-	resp, err := call(getenv, req, callDeadline)
-	if err != nil {
-		fmt.Fprintf(stderr, "tokk: %s\n", err.Message)
-		resp = protocol.Response{V: protocol.Version, Status: protocol.StatusDaemonError, Reason: err.Reason, Message: err.Message}
-	} else if resp.Status != protocol.StatusOK {
-		if resp.Reason == "" {
-			resp.Reason = protocol.ReasonBadReply
-			resp.Message = fmt.Sprintf("daemon answered status %q without a reason", resp.Status)
-		}
-		fmt.Fprintf(stderr, "tokk: %s: %s\n", resp.Status, resp.Message)
+	deadline, terr := applyTimeout(&req, fs, *timeout, getenv)
+	if terr != nil {
+		return invalid(stdout, stderr, terr.Reason, terr.Message)
 	}
-	render(stdout, outFormat, resp)
-	return protocol.ExitCode(resp.Status)
+	return exchange(req, deadline, getenv, outFormat, stdout, stderr)
+}
+
+// applyTimeout puts --timeout (else TOKK_TIMEOUT) into req and returns how long
+// the client waits for the daemon.
+func applyTimeout(req *protocol.Request, fs *flag.FlagSet, secs float64, getenv func(string) string) (time.Duration, *protocol.Error) {
+	set := false
+	fs.Visit(func(f *flag.Flag) { set = set || f.Name == "timeout" })
+	if env := getenv("TOKK_TIMEOUT"); !set && env != "" {
+		v, err := strconv.ParseFloat(env, 64)
+		if err != nil {
+			return 0, &protocol.Error{Reason: protocol.ReasonBadTimeout, Message: fmt.Sprintf("TOKK_TIMEOUT must be a number of seconds, got %q", env)}
+		}
+		secs, set = v, true
+	}
+	if !set {
+		return callDeadline, nil
+	}
+	if secs <= 0 {
+		return 0, &protocol.Error{Reason: protocol.ReasonBadTimeout, Message: "timeout must be a positive number of seconds"}
+	}
+	req.TimeoutMS = int(secs * 1000)
+	return max(callDeadline, time.Duration(secs*float64(time.Second))+30*time.Second), nil
 }
 
 // resolveFormat applies flag > TOKK_FORMAT > terminal detection. A non-empty
@@ -292,6 +312,9 @@ func render(w io.Writer, format string, resp protocol.Response) {
 		return
 	}
 	if format == "text" && resp.Status == protocol.StatusOK {
+		for _, n := range resp.Notes {
+			fmt.Fprintf(w, "# note: %s\n", n)
+		}
 		for _, n := range resp.Outline {
 			if n.Level > 0 {
 				fmt.Fprintf(w, "%s[%d] %q\n", n.Role, n.Level, n.Name)

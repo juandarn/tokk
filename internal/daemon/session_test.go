@@ -202,7 +202,7 @@ func TestIdleSessionsCloseAfterTheTTLAndSaySo(t *testing.T) {
 	}
 
 	// Using the session resets its idle time.
-	if exit, out, _ := tokkOn(t, sock, "read", "-s", id); exit != 0 {
+	if exit, out, _ := tokkOn(t, sock, "read", "-s", id, "--mode", "diff"); exit != 0 {
 		t.Fatalf("read: %s", out)
 	}
 	advance(9 * time.Minute)
@@ -229,7 +229,7 @@ func TestAnExpiredSessionIsRefusedEvenBeforeTheSweepRuns(t *testing.T) {
 	sock, advance, _ := serverWithClock(t, daemon.WithSessionTTL(time.Minute))
 	id := openSessionOn(t, sock)
 	advance(59 * time.Second)
-	if exit, stdout, _ := tokkOn(t, sock, "read", "-s", id); exit != 0 {
+	if exit, stdout, _ := tokkOn(t, sock, "read", "-s", id, "--mode", "diff"); exit != 0 {
 		t.Fatalf("one second inside the TTL the session must work: exit=%d %s", exit, stdout)
 	}
 	advance(time.Minute) // the read reset the clock: exactly the TTL idle
