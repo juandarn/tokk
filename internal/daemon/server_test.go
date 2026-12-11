@@ -266,6 +266,35 @@ func TestServeFailsClearlyWhenTheResponseWouldExceedTheMessageLimit(t *testing.T
 	}
 }
 
+func TestServeAnswersDaemonErrorAndStopsOnAFatalReaderError(t *testing.T) {
+	fatal := &fatalError{pe: &protocol.Error{Reason: "browser_relaunch_failed", Message: "browser died and could not be relaunched: boom"}}
+	f := &fakeReader{err: fatal, errURL: "https://a.com/x"}
+	path := sockPath(t)
+	l, err := socket.Listen(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	served := make(chan error, 1)
+	go func() { served <- New(f).Serve(context.Background(), l) }()
+
+	got := send(t, path, `{"v":1,"cmd":"read","mode":"outline","url":"https://a.com/x"}`)
+	want := protocol.Response{V: 1, Status: "daemon_error", Reason: "browser_relaunch_failed", Message: "browser died and could not be relaunched: boom", URL: "https://a.com/x"}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("\n got %+v\nwant %+v", got, want)
+	}
+	select {
+	case err := <-served:
+		if !errors.Is(err, ErrFatal) || err.Error() != "browser died and could not be relaunched: boom" {
+			t.Fatalf("Serve returned %v, want a fatal error", err)
+		}
+	case <-time.After(5 * time.Second):
+		t.Fatal("Serve kept running after a fatal reader error")
+	}
+	if _, err := socket.Dial(path); err == nil {
+		t.Fatal("socket still accepts connections after a fatal error")
+	}
+}
+
 func TestServeAcceptsUnknownRequestFields(t *testing.T) {
 	f := &fakeReader{nodes: []protocol.Node{{Role: "main"}}}
 	path := startServer(t, f)
