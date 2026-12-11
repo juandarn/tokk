@@ -292,6 +292,15 @@ func (t *Tab) doElement(ctx context.Context, s act.Step, o StepOpts) Outcome {
 	switch s.Kind {
 	case act.Click:
 		x, y, out := t.clickPoint(ctx, el, chk)
+		if out != nil && out.Reason == protocol.ReasonCovered {
+			// It may be in view but under a sticky header or bar, where scrolling
+			// "if needed" leaves it. Centre it and look once more.
+			fn := "function(){this.scrollIntoView({block:'center',inline:'center',behavior:'instant'})}"
+			if err := t.call(ctx, el, fn, nil); err != nil {
+				return failure(ctx, "scrolling into view", err)
+			}
+			x, y, out = t.clickPoint(ctx, el, chk)
+		}
 		if out != nil {
 			return *out
 		}
@@ -413,7 +422,14 @@ func (t *Tab) clickPoint(ctx context.Context, el proto.RuntimeRemoteObjectID, c 
 		return hidden()
 	}
 	x, y = (minX+maxX)/2, (minY+maxY)/2
-	hit, err := proto.DOMGetNodeForLocation{X: int(x), Y: int(y)}.Call(t.p.Context(ctx))
+	// Box quads and mouse events are relative to the viewport, but the CDP hit
+	// test takes document coordinates: add how far the page is scrolled.
+	var scroll [2]float64
+	if err := t.call(ctx, el, "function(){return [scrollX,scrollY]}", &scroll); err != nil {
+		o := failure(ctx, "hit testing", err)
+		return 0, 0, &o
+	}
+	hit, err := proto.DOMGetNodeForLocation{X: int(x + scroll[0]), Y: int(y + scroll[1])}.Call(t.p.Context(ctx))
 	if err != nil {
 		if ctx.Err() != nil {
 			o := failure(ctx, "hit testing", err)
