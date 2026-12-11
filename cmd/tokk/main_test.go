@@ -4,11 +4,13 @@ import (
 	"bufio"
 	"bytes"
 	"errors"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"syscall"
 	"testing"
@@ -164,5 +166,58 @@ func TestDaemonLifecycleAndRead(t *testing.T) {
 	}
 	if exit, _, _ := tokk(t, sock, "read", "--mode", "outline", site.URL); exit != 6 {
 		t.Fatalf("read after shutdown exit = %d, want 6", exit)
+	}
+}
+
+// fakeDaemon answers every connection with reply, like a real daemon would.
+func fakeDaemon(t *testing.T, reply string) string {
+	t.Helper()
+	sock := shortSock(t)
+	l, err := net.Listen("unix", sock)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { l.Close() })
+	go func() {
+		for {
+			c, err := l.Accept()
+			if err != nil {
+				return
+			}
+			bufio.NewReader(c).ReadString('\n')
+			c.Write([]byte(reply))
+			c.Close()
+		}
+	}()
+	return sock
+}
+
+func TestFormatFollowsTheTerminal(t *testing.T) {
+	script, err := exec.LookPath("script")
+	if err != nil {
+		t.Skip("no script(1) to allocate a pseudo-terminal")
+	}
+	sock := fakeDaemon(t, `{"v":1,"status":"ok","url":"u","outline":[{"role":"heading","name":"Hi","level":1}],"tokens":9}`+"\n")
+
+	// Piped stdout: json.
+	exit, stdout, _ := tokk(t, sock, "read", "https://a.com")
+	if want := `{"v":1,"status":"ok","url":"u","outline":[{"role":"heading","name":"Hi","level":1}],"tokens":9}` + "\n"; exit != 0 || stdout != want {
+		t.Fatalf("piped: exit=%d stdout=%q", exit, stdout)
+	}
+
+	// Real pseudo-terminal: text.
+	args := []string{"-q", "/dev/null", binary, "read", "https://a.com"} // BSD/macOS syntax
+	if runtime.GOOS == "linux" {
+		args = []string{"-qec", binary + " read https://a.com", "/dev/null"}
+	}
+	cmd := exec.Command(script, args...)
+	cmd.Env = append(os.Environ(), "TOKK_ADDR="+sock)
+	out, err := cmd.Output()
+	if err != nil {
+		t.Fatalf("script: %v", err)
+	}
+	// script(1) echoes a "^D" for its closed stdin before the program output.
+	if want := "heading[1] \"Hi\"\r\n"; !strings.HasSuffix(string(out), want) || strings.Contains(string(out), `{"v"`) {
+		t.Fatalf("terminal: stdout=%q want suffix %q", out, want)
 	}
 }

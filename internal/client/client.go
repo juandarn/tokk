@@ -7,6 +7,7 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"os"
 	"strings"
 	"time"
 
@@ -16,6 +17,20 @@ import (
 
 // callDeadline bounds one whole request/response exchange with the daemon.
 var callDeadline = 90 * time.Second
+
+// isTerminal reports whether w is a character device such as a TTY.
+var isTerminal = func(w io.Writer) bool {
+	f, ok := w.(*os.File)
+	if !ok {
+		return false
+	}
+	fi, err := f.Stat()
+	if err != nil || fi.Mode()&os.ModeCharDevice == 0 {
+		return false
+	}
+	null, err := os.Stat(os.DevNull)
+	return err != nil || !os.SameFile(fi, null) // /dev/null is a character device but not a terminal
+}
 
 // Version is the client version, overridable with -ldflags.
 var Version = "0.1.0-m1"
@@ -69,7 +84,7 @@ func read(args []string, getenv func(string) string, stdout, stderr io.Writer) i
 	fs := flag.NewFlagSet("read", flag.ContinueOnError)
 	fs.SetOutput(io.Discard)
 	mode := fs.String("mode", "outline", "read mode")
-	format := fs.String("format", "json", "output format: json or text")
+	format := fs.String("format", "", "output format: json or text (default: text on a terminal, else json)")
 	page := fs.Int("page", 0, "1-based page of a truncated outline")
 	pageSet := false
 
@@ -99,8 +114,9 @@ func read(args []string, getenv func(string) string, stdout, stderr io.Writer) i
 	if *mode != "outline" {
 		return invalid(stdout, stderr, protocol.ReasonUnsupportedMode, fmt.Sprintf("unsupported mode %q; valid: outline", *mode))
 	}
-	if *format != "json" && *format != "text" {
-		return invalid(stdout, stderr, protocol.ReasonUnsupportedFormat, fmt.Sprintf("unsupported format %q; valid: json, text", *format))
+	outFormat, ferr := resolveFormat(*format, getenv("TOKK_FORMAT"), stdout)
+	if ferr != "" {
+		return invalid(stdout, stderr, protocol.ReasonUnsupportedFormat, ferr)
 	}
 
 	fs.Visit(func(f *flag.Flag) { pageSet = pageSet || f.Name == "page" })
@@ -118,8 +134,28 @@ func read(args []string, getenv func(string) string, stdout, stderr io.Writer) i
 		}
 		fmt.Fprintf(stderr, "tokk: %s: %s\n", resp.Status, resp.Message)
 	}
-	render(stdout, *format, resp)
+	render(stdout, outFormat, resp)
 	return protocol.ExitCode(resp.Status)
+}
+
+// resolveFormat applies flag > TOKK_FORMAT > terminal detection. A non-empty
+// second result is the validation error.
+func resolveFormat(flagVal, envVal string, stdout io.Writer) (string, string) {
+	switch {
+	case flagVal != "":
+		if flagVal != "json" && flagVal != "text" {
+			return "", fmt.Sprintf("unsupported format %q; valid: json, text", flagVal)
+		}
+		return flagVal, ""
+	case envVal != "":
+		if envVal != "json" && envVal != "text" {
+			return "", fmt.Sprintf("unsupported TOKK_FORMAT %q; valid: json, text", envVal)
+		}
+		return envVal, ""
+	case isTerminal(stdout):
+		return "text", ""
+	}
+	return "json", ""
 }
 
 func call(getenv func(string) string, req protocol.Request) (protocol.Response, *protocol.Error) {
@@ -157,6 +193,10 @@ func call(getenv func(string) string, req protocol.Request) (protocol.Response, 
 func render(w io.Writer, format string, resp protocol.Response) {
 	if format == "text" && resp.Status == protocol.StatusOK {
 		for _, n := range resp.Outline {
+			if n.Level > 0 {
+				fmt.Fprintf(w, "%s[%d] %q\n", n.Role, n.Level, n.Name)
+				continue
+			}
 			fmt.Fprintf(w, "%s %q\n", n.Role, n.Name)
 		}
 		if resp.Truncated {

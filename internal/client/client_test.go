@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"bytes"
 	"encoding/json"
+	"io"
 	"net"
 	"os"
 	"path/filepath"
@@ -286,8 +287,50 @@ func TestTextFormatSaysWhereToContinueWhenTruncated(t *testing.T) {
 func TestTextFormat(t *testing.T) {
 	sock, _ := fakeDaemon(t, `{"v":1,"status":"ok","outline":[{"role":"heading","name":"Hi","level":1},{"role":"main"}],"tokens":9}`+"\n")
 	exit, stdout, _ := run(map[string]string{"TOKK_ADDR": sock}, "read", "--format", "text", "https://a.com")
-	if want := "heading \"Hi\"\nmain \"\"\n"; exit != 0 || stdout != want {
+	if want := "heading[1] \"Hi\"\nmain \"\"\n"; exit != 0 || stdout != want {
 		t.Fatalf("exit=%d stdout=%q want %q", exit, stdout, want)
+	}
+}
+
+func TestFormatPrecedenceFlagThenEnvThenTerminalDetection(t *testing.T) {
+	const reply = `{"v":1,"status":"ok","url":"u","outline":[{"role":"main"}],"tokens":4}` + "\n"
+	const asJSON = reply
+	const asText = "main \"\"\n"
+	tests := []struct {
+		name string
+		tty  bool
+		env  string
+		args []string
+		want string
+	}{
+		{"not a terminal defaults to json", false, "", nil, asJSON},
+		{"a terminal defaults to text", true, "", nil, asText},
+		{"env text beats a non-terminal", false, "text", nil, asText},
+		{"env json beats a terminal", true, "json", nil, asJSON},
+		{"flag json beats env text", false, "text", []string{"--format", "json"}, asJSON},
+		{"flag text beats env json on a terminal", true, "json", []string{"--format", "text"}, asText},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			old := isTerminal
+			isTerminal = func(io.Writer) bool { return tt.tty }
+			t.Cleanup(func() { isTerminal = old })
+			sock, _ := fakeDaemon(t, reply)
+			args := append([]string{"read"}, append(tt.args, "https://a.com")...)
+			exit, stdout, _ := run(map[string]string{"TOKK_ADDR": sock, "TOKK_FORMAT": tt.env}, args...)
+			if exit != 0 || stdout != tt.want {
+				t.Fatalf("exit=%d stdout=%q want %q", exit, stdout, tt.want)
+			}
+		})
+	}
+}
+
+func TestInvalidTokkFormatIsRejectedEvenWithoutAFlag(t *testing.T) {
+	exit, stdout, stderr := run(map[string]string{"TOKK_ADDR": "/nonexistent/tokk.sock", "TOKK_FORMAT": "xml"}, "read", "https://a.com")
+	msg := `unsupported TOKK_FORMAT "xml"; valid: json, text`
+	want := `{"v":1,"status":"invalid_input","reason":"unsupported_format","message":` + `"unsupported TOKK_FORMAT \"xml\"; valid: json, text"}` + "\n"
+	if exit != 2 || stdout != want || stderr != "tokk: "+msg+"\n" {
+		t.Fatalf("exit=%d stdout=%q stderr=%q", exit, stdout, stderr)
 	}
 }
 
