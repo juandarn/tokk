@@ -284,11 +284,6 @@ type Machine struct {
 // the machine's state (for example "approve" in queued).
 var ErrNotApplicable = errors.New("approval: event does not apply in this state")
 
-// Apply feeds one event to the machine.
-func (m *Machine) Apply(ev Event) (Outcome, error) {
-	panic("not implemented")
-}
-
 // Record is what the daemon knows about a key or an approval id.
 type Record struct {
 	StepsHash        string
@@ -311,9 +306,4 @@ type LookupQuery struct {
 type Resolution struct {
 	Step int // 0 to 7
 	Out  Outcome
-}
-
-// Lookup implements the ordered lookup of a key or --resume (steps 0 to 7).
-func Lookup(q LookupQuery) Resolution {
-	panic("not implemented")
 }
