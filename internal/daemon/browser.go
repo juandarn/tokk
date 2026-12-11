@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/go-rod/rod"
@@ -21,6 +22,10 @@ const (
 	livenessTimeout   = 3 * time.Second
 	stopGrace         = 3 * time.Second
 )
+
+// forcedKills counts stops that fell back to the launcher Kill. Tests read it
+// to prove the graceful CDP close path was used.
+var forcedKills atomic.Int64
 
 // ErrFatal marks a failure the daemon cannot recover from. The server answers
 // daemon_error and stops serving, so the process exits non-zero and a
@@ -89,6 +94,7 @@ func stop(l *launcher.Launcher, b *rod.Browser) error {
 	select {
 	case <-exited:
 	case <-time.After(stopGrace):
+		forcedKills.Add(1)
 		l.Kill()
 		<-exited
 	}
