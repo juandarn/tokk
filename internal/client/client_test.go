@@ -15,7 +15,17 @@ import (
 
 func run(env map[string]string, args ...string) (exit int, stdout, stderr string) {
 	var out, errb bytes.Buffer
-	exit = Run(args, func(k string) string { return env[k] }, &out, &errb)
+	// The test binary must never auto-start itself as a daemon.
+	getenv := func(k string) string {
+		if v, ok := env[k]; ok {
+			return v
+		}
+		if k == "TOKK_NO_AUTOSTART" {
+			return "1"
+		}
+		return ""
+	}
+	exit = Run(args, getenv, &out, &errb)
 	return exit, out.String(), errb.String()
 }
 
@@ -72,7 +82,7 @@ func TestInvalidInputExitsTwoWithJSONOnStdoutAndDiagnosticOnStderr(t *testing.T)
 		{"two urls", []string{"read", "https://a.com", "https://b.com"}, "too_many_urls", "expected exactly one URL argument"},
 		{"unsupported mode", []string{"read", "--mode", "actions", "https://a.com"}, "unsupported_mode", `unsupported mode "actions"; valid: outline`},
 		{"unsupported format", []string{"read", "--format", "xml", "https://a.com"}, "unsupported_format", `unsupported format "xml"; valid: json, text`},
-		{"daemon without run", []string{"daemon"}, "usage", "usage: tokk daemon run"},
+		{"daemon without run", []string{"daemon"}, "usage", "usage: tokk daemon run|stop"},
 		{"mode flag without value", []string{"read", "https://a.com", "--mode"}, "missing_flag_value", "flag needs an argument: -mode"},
 	}
 	for _, tt := range tests {

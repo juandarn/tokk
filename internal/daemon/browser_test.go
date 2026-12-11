@@ -413,7 +413,7 @@ func TestDaemonErrorWhenTheBrowserCannotBeRelaunched(t *testing.T) {
 	}
 }
 
-func TestCloseStopsChromiumPromptlyAndLeavesNoProcess(t *testing.T) {
+func TestCloseStopsChromiumGracefullyAndLeavesNoProcess(t *testing.T) {
 	if testBrowser == nil {
 		t.Skip("no Chrome/Chromium found")
 	}
@@ -422,12 +422,21 @@ func TestCloseStopsChromiumPromptlyAndLeavesNoProcess(t *testing.T) {
 		t.Fatal(err)
 	}
 	pid := br.PID()
-	start := time.Now()
-	if err := br.Close(); err != nil {
-		t.Logf("close: %v", err) // the browser may already be tearing down
+	kills := daemon.ForcedKills()
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		if err := br.Close(); err != nil {
+			t.Logf("close: %v", err) // the browser may already be tearing down
+		}
+	}()
+	select {
+	case <-done:
+	case <-time.After(30 * time.Second): // hang detector only
+		t.Fatal("Close did not return")
 	}
-	if took := time.Since(start); took > 500*time.Millisecond {
-		t.Fatalf("Close took %s, want under 500ms", took)
+	if got := daemon.ForcedKills(); got != kills {
+		t.Fatal("Close fell back to the launcher Kill (unconditional 1s sleep); it must close over CDP")
 	}
 	if err := syscall.Kill(pid, 0); err == nil {
 		t.Fatalf("chromium pid %d is still alive after Close", pid)

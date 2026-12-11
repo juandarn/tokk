@@ -65,6 +65,8 @@ const (
 	ReasonVersionMismatch       = "version_mismatch"
 	ReasonBrowserRelaunchFailed = "browser_relaunch_failed"
 	ReasonBadAddress            = "bad_address"
+	ReasonAutostartFailed       = "autostart_failed"
+	ReasonStopFailed            = "stop_failed"
 )
 
 // Reasons lists every fixed reason code. http_<status> codes are matched by
@@ -77,7 +79,7 @@ var Reasons = []string{
 	ReasonInvalidURL, ReasonUnsupportedScheme, ReasonUnknownCommand, ReasonUnsupportedMode,
 	ReasonUnsupportedFormat, ReasonBadPage, ReasonEmptyMessage, ReasonMalformedMessage,
 	ReasonNotRunning, ReasonNoReply, ReasonBadReply, ReasonVersionMismatch,
-	ReasonBrowserRelaunchFailed, ReasonBadAddress,
+	ReasonBrowserRelaunchFailed, ReasonBadAddress, ReasonAutostartFailed, ReasonStopFailed,
 }
 
 // IsReason reports whether r is a documented reason code: one of Reasons or

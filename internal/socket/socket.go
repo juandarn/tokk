@@ -60,6 +60,10 @@ func Listen(path string) (net.Listener, error) {
 
 var currentUID = os.Getuid
 
+// CheckDir reports whether dir is a safe runtime directory: a real directory
+// (not a symlink), owned by the current user, with mode exactly 0700.
+func CheckDir(dir string) error { return checkDir(dir) }
+
 // checkDir requires dir to be a real directory (not a symlink), owned by the
 // current user, with mode exactly 0700.
 func checkDir(dir string) error {
