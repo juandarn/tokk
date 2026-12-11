@@ -149,3 +149,40 @@ func TestACardFieldInAnOutOfProcessFrameIsGated(t *testing.T) {
 		t.Fatalf("exit=%d, want denied: %s", exit, stdout)
 	}
 }
+
+func TestAPaymentNameDoesNotGateAPlainNavigationLink(t *testing.T) {
+	id := openSession(t)
+	page := snippetURL(`<a href="/search?q=airpods" aria-label="Comprar, AirPods 5">Comprar</a>`)
+	act(t, id, fmt.Sprintf(`[{"goto":%q}]`, page))
+	exit, stdout := act(t, id, `[{"click":"Comprar, AirPods 5"}]`)
+	if r := result(t, stdout); exit != 0 || r.State.URL != site.URL+"/search?q=airpods" {
+		t.Fatalf("a navigation link must run and navigate: exit=%d %s", exit, stdout)
+	}
+
+	// listen makes a click reach /order, so a leaking gate is seen by the server.
+	const listen = `<script>document.querySelector('a,button').addEventListener('click',()=>fetch('/order'))</script>`
+	denied := []struct{ name, html, target string }{
+		{"href is #", `<a href="#">Pagar</a>` + listen, "Pagar"},
+		{"href is a fragment", `<a href="#pay">Pagar</a>` + listen, "Pagar"},
+		{"href is empty", `<a href="">Pagar</a>` + listen, "Pagar"},
+		{"href is javascript:", `<a href="javascript:void(0)">Pagar</a>` + listen, "Pagar"},
+		{"link with role=button", `<a href="/order" role="button">Pagar</a>`, "Pagar"},
+		{"link with inline onclick", `<a href="/order" onclick="fetch('/order')">Pagar</a>`, "Pagar"},
+		{"button", `<button>Buy now</button>` + listen, "Buy now"},
+		{"link inside a payment region", `<section><p>Order total: $10</p><a href="/order">Pagar</a></section>`, "Pagar"},
+	}
+	for _, tt := range denied {
+		t.Run(tt.name, func(t *testing.T) {
+			before := orderHits.Load()
+			id := openSession(t)
+			act(t, id, fmt.Sprintf(`[{"goto":%q}]`, snippetURL(tt.html)))
+			exit, stdout := act(t, id, fmt.Sprintf(`[{"click":%q}]`, tt.target))
+			if r := result(t, stdout); exit != 3 || r.Reason != "approval_not_implemented" {
+				t.Fatalf("exit=%d, want denied: %s", exit, stdout)
+			}
+			if got := orderHits.Load(); got != before {
+				t.Fatalf("the gated step reached the server (%d hits)", got-before)
+			}
+		})
+	}
+}

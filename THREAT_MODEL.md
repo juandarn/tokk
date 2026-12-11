@@ -44,6 +44,7 @@ The host owner and the host OS (including launchd, the keychain and file permiss
 
 ## Residual risks
 - **Heuristic classification.** The approval covers only steps classified as irreversible. A GET action or a name outside the list can bypass it, and an agent can build a purchase from steps that are not classified.
+- **Charging links.** A GET link that charges on click, outside a payment region, is not gated, even with a payment name.
 - **Only payments are gated.** Non-payment destructive actions (delete, send) are not gated unless the agent flags them with `"irreversible": true`.
 - **Digest window.** A residual window of milliseconds remains between digest recomputation and dispatch.
 - **Held requests.** Detection by observed requests is best effort. The page can time out its own request while waiting for the owner, and GET actions such as `/confirm?token=` are not detected.

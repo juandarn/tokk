@@ -363,6 +363,13 @@
     return payName(e ? e.name : el.textContent);
   };
 
+  // A plain navigation link only loads another page, so its name does not gate it.
+  const navigates = (el) => {
+    const href = (el.getAttribute('href') || '').trim();
+    return el.tagName === 'A' && href !== '' && !href.startsWith('#') && /^https?:$/.test(el.protocol)
+      && !el.hasAttribute('onclick') && norm(el.getAttribute('role')) !== 'button';
+  };
+
   // The element Enter or Space would activate: for Enter in a form field, the
   // form's default submit button.
   const activated = (enter) => {
@@ -490,7 +497,7 @@
   });
 
   return (globalThis.__tokk = {
-    doc, outline, resolve, payName, payNamed, activated, check, stable, reaches, describe,
+    doc, outline, resolve, payName, payNamed, navigates, activated, check, stable, reaches, describe,
     prepareText, chooseOption, quiet, waitFor, waitTarget, mark, diff,
   });
 })()
