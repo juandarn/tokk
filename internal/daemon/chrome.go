@@ -37,6 +37,7 @@ func chromeArgs() (args []string, userDataDir string) {
 		Delete("disable-popup-blocking").
 		Delete("enable-automation").
 		Set("disable-features", "TranslateUI").
+		Set("window-size", "1280,800").
 		Set("remote-debugging-pipe")
 	return l.FormatArgs(), l.Get(flags.UserDataDir)
 }
@@ -109,7 +110,8 @@ func launchChromium() (*chromeProc, *rod.Browser, error) {
 	if err != nil {
 		return nil, nil, fmt.Errorf("launch browser: %w", err)
 	}
-	b := rod.New().Client(cdp.New().Start(c))
+	// rod emulates an old laptop by default (Chrome 114, no client hints).
+	b := rod.New().NoDefaultDevice().Client(cdp.New().Start(c))
 	if err := b.Connect(); err != nil {
 		c.Kill()
 		c.Cleanup()
