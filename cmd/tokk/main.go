@@ -28,6 +28,11 @@ func runDaemon() int {
 		fmt.Fprintf(os.Stderr, "tokk daemon: %v\n", err)
 		return 2
 	}
+	cfg, err := daemon.LoadConfig(os.Getenv)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "tokk daemon: %v\n", err)
+		return 2
+	}
 	l, err := socket.Listen(path)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "tokk daemon: %v\n", err)
@@ -51,7 +56,7 @@ func runDaemon() int {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	fmt.Fprintf(os.Stderr, "tokk daemon: listening on %s\n", path)
-	if err := daemon.New(br).Serve(ctx, l); err != nil {
+	if err := daemon.New(br, daemon.WithConfig(cfg)).Serve(ctx, l); err != nil {
 		fmt.Fprintf(os.Stderr, "tokk daemon: %v\n", err)
 		return 1
 	}

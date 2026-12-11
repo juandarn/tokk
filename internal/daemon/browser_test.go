@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"html"
 	"net"
 	"net/http"
 	"net/http/httptest"
@@ -33,6 +34,7 @@ var (
 	hangEntered = make(chan struct{}, 1)
 	onceEntered = make(chan struct{}, 1)
 	onceCalls   atomic.Int32 // reset by the test that uses /once
+	orderHits   atomic.Int32 // requests that reached /order
 )
 
 // TestMain starts a real Chromium behind a daemon on a temp socket, once for
@@ -86,6 +88,22 @@ func TestMain(m *testing.M) {
 		}
 		fmt.Fprint(w, "</body>")
 	})
+	mux.HandleFunc("/search", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		fmt.Fprintf(w, "<!doctype html><title>Results</title><h1>Results for %s</h1>", html.EscapeString(r.URL.Query().Get("q")))
+	})
+	// A slow answer, so a step that does not wait for it misses its effect.
+	mux.HandleFunc("/slow-data", func(w http.ResponseWriter, r *http.Request) {
+		time.Sleep(900 * time.Millisecond)
+		fmt.Fprint(w, "data")
+	})
+	// /order is the irreversible endpoint: every hit is counted so tests can
+	// prove a denied step never reached it.
+	mux.HandleFunc("/order", func(w http.ResponseWriter, r *http.Request) {
+		orderHits.Add(1)
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		fmt.Fprint(w, "<!doctype html><h1>Order placed</h1>")
+	})
 	site = httptest.NewServer(mux)
 
 	code := 0
@@ -108,7 +126,7 @@ func TestMain(m *testing.M) {
 		}
 		ctx, cancel := context.WithCancel(context.Background())
 		done := make(chan struct{})
-		go func() { defer close(done); _ = daemon.New(br).Serve(ctx, l) }()
+		go func() { defer close(done); _ = daemon.New(br, daemon.WithMaxSessions(1000)).Serve(ctx, l) }() // tests leave sessions open
 		code = m.Run()
 		cancel()
 		<-done

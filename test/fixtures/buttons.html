@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Buttons</title>
+  <style>@keyframes slide { from { left: 0 } to { left: 300px } }</style>
+</head>
+<body>
+  <h1>Buttons</h1>
+  <section><h2>Starters</h2><button class="add">Add</button></section>
+  <section><h2>Mains</h2><button class="add">Add</button></section>
+  <button disabled>Locked</button>
+  <button style="opacity:0">Ghost</button>
+  <button style="position:relative;animation:slide 2s linear infinite alternate">Mover</button>
+  <p><a href="/form.html">Go to booking</a></p>
+  <div style="height:3000px"></div>
+  <button id="vanish">Vanish</button>
+  <script>
+    document.querySelectorAll('.add').forEach((b) => b.addEventListener('click', () => { b.textContent = 'Added'; }));
+    // Scrolling the button into view removes it before the click can land.
+    window.addEventListener('scroll', () => { document.getElementById('vanish')?.remove(); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Booking</title></head>
+<body>
+  <main>
+    <h1>Booking</h1>
+    <form id="draft" onsubmit="return false">
+      <label for="name">Name</label>
+      <input id="name" type="text">
+      <label for="guests">Guests</label>
+      <select id="guests">
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+        <option>4</option>
+        <option disabled>5</option>
+      </select>
+      <label><input id="sub" type="checkbox"> Subscribe</label>
+      <label for="pw">Password</label>
+      <input id="pw" type="password">
+      <button id="save" type="button">Save draft</button>
+    </form>
+    <h2 id="e-name">Name: none</h2>
+    <h2 id="e-guests">Guests: none</h2>
+    <form id="order" method="post" action="/order"><button type="submit">Reserve table</button></form>
+    <form id="note" method="post" action="/order"><input type="text" aria-label="Note"></form>
+    <button type="button" id="del">Delete account</button>
+    <form role="search" method="get" action="/search">
+      <input type="search" name="q" aria-label="Search site">
+      <button type="submit">Send</button>
+    </form>
+  </main>
+  <script>
+    const echo = (input, out, label) => (e) => {
+      document.getElementById(out).textContent = label + ': ' + input.value + (e.isTrusted ? ' trusted' : ' synthetic');
+    };
+    const name = document.getElementById('name');
+    name.addEventListener('input', echo(name, 'e-name', 'Name'));
+    const guests = document.getElementById('guests');
+    guests.addEventListener('change', echo(guests, 'e-guests', 'Guests'));
+    document.getElementById('save').addEventListener('click', () => {
+      const s = document.createElement('div');
+      s.setAttribute('role', 'status');
+      s.textContent = 'Draft saved';
+      document.querySelector('main').appendChild(s);
+      const b = document.getElementById('save');
+      b.textContent = 'Saved';
+      b.disabled = true;
+    });
+  </script>
+</body>
+</html>

@@ -12,6 +12,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/juandarn/tokk/internal/page"
 	"github.com/juandarn/tokk/internal/protocol"
 )
 
@@ -32,20 +33,41 @@ type Result struct {
 // Server handles one request per connection.
 type Server struct {
 	reader  Reader
-	slots   chan struct{} // semaphore bounding concurrent reads
-	onQueue func()        // test hook: a read is waiting for a free slot
+	cfg     Config
+	slots   chan struct{} // semaphore bounding concurrent operations (max_concurrent)
+	onQueue func()        // test hook: an operation is waiting for a free slot
 	fatal   atomic.Pointer[error]
+
+	backend  Sessioner // nil when the Reader cannot open sessions
+	sess     *sessions
+	now      func() time.Time
+	approver page.Approver // the approval seam; see page.DenyAll
 }
 
-// New returns a Server backed by r.
-func New(r Reader) *Server {
-	return &Server{reader: r, slots: make(chan struct{}, MaxConcurrentReads)}
+// New returns a Server backed by r, configured by opts over DefaultConfig.
+func New(r Reader, opts ...Option) *Server {
+	cfg := DefaultConfig()
+	for _, o := range opts {
+		o(&cfg)
+	}
+	def := DefaultConfig()
+	if cfg.MaxConcurrent < 1 {
+		cfg.MaxConcurrent = def.MaxConcurrent
+	}
+	if cfg.SessionTTL <= 0 {
+		cfg.SessionTTL = def.SessionTTL
+	}
+	if cfg.MaxSessions < 1 {
+		cfg.MaxSessions = def.MaxSessions
+	}
+	s := &Server{reader: r, cfg: cfg, slots: make(chan struct{}, cfg.MaxConcurrent), now: time.Now, approver: page.DenyAll}
+	if b, ok := r.(Sessioner); ok {
+		s.backend, s.sess = b, newSessions()
+	}
+	return s
 }
 
 const connTimeout = 60 * time.Second
-
-// MaxConcurrentReads bounds how many pages are open in the browser at once.
-const MaxConcurrentReads = 4
 
 // PageSize is the outline budget: entries per response (design "Output budgets").
 const PageSize = 60
@@ -59,6 +81,11 @@ func (s *Server) Serve(ctx context.Context, l net.Listener) error {
 	// AfterFunc starts no goroutine unless sctx is cancelled, so returning
 	// early on an Accept error leaks nothing.
 	defer context.AfterFunc(sctx, func() { l.Close() })()
+	if s.sess != nil {
+		jdone := make(chan struct{})
+		go func() { defer close(jdone); s.janitor(sctx) }()
+		defer func() { halt(nil); <-jdone }()
+	}
 	var wg sync.WaitGroup
 	err := s.acceptLoop(sctx, l, &wg, halt)
 	wg.Wait()
@@ -125,8 +152,19 @@ func fail(status, reason, msg string) protocol.Response {
 const badURL = "url must be an absolute http or https URL"
 
 func (s *Server) dispatch(ctx context.Context, req protocol.Request) protocol.Response {
-	if req.Cmd != "read" {
-		return fail(protocol.StatusInvalidInput, protocol.ReasonUnknownCommand, fmt.Sprintf("unknown command %q; valid: read", req.Cmd))
+	switch {
+	case req.Cmd == "read" && req.Session != "" && s.sess != nil:
+		return s.readSession(ctx, req)
+	case req.Cmd == "act" && s.sess != nil:
+		return s.act(ctx, req)
+	case req.Cmd == "session" && s.sess != nil:
+		return s.sessionCmd(ctx, req)
+	case req.Cmd != "read":
+		valid := "read"
+		if s.sess != nil {
+			valid = "read, act, session"
+		}
+		return fail(protocol.StatusInvalidInput, protocol.ReasonUnknownCommand, fmt.Sprintf("unknown command %q; valid: %s", req.Cmd, valid))
 	}
 	if req.Mode != "outline" {
 		return fail(protocol.StatusInvalidInput, protocol.ReasonUnsupportedMode, fmt.Sprintf("unsupported mode %q; valid: outline", req.Mode))
@@ -143,19 +181,11 @@ func (s *Server) dispatch(ctx context.Context, req protocol.Request) protocol.Re
 	case u.Host == "":
 		return fail(protocol.StatusInvalidInput, protocol.ReasonInvalidURL, badURL)
 	}
-	select {
-	case s.slots <- struct{}{}:
-	default:
-		if s.onQueue != nil {
-			s.onQueue()
-		}
-		select {
-		case s.slots <- struct{}{}:
-		case <-ctx.Done():
-			return fail(protocol.StatusFailed, protocol.ReasonBrowserUnavailable, "daemon is shutting down")
-		}
+	release, ok := s.slot(ctx)
+	if !ok {
+		return fail(protocol.StatusFailed, protocol.ReasonBrowserUnavailable, "daemon is shutting down")
 	}
-	defer func() { <-s.slots }()
+	defer release()
 	res, err := s.reader.Outline(ctx, req.URL)
 	if err != nil {
 		resp := fail(protocol.StatusFailed, protocol.ReasonOutlineFailed, err.Error())
@@ -171,6 +201,24 @@ func (s *Server) dispatch(ctx context.Context, req protocol.Request) protocol.Re
 		return resp
 	}
 	return paginate(res, req.Page)
+}
+
+// slot takes one of the max_concurrent operation slots, waiting for one if
+// all are taken. It fails only when ctx ends first.
+func (s *Server) slot(ctx context.Context) (release func(), ok bool) {
+	select {
+	case s.slots <- struct{}{}:
+	default:
+		if s.onQueue != nil {
+			s.onQueue()
+		}
+		select {
+		case s.slots <- struct{}{}:
+		case <-ctx.Done():
+			return nil, false
+		}
+	}
+	return func() { <-s.slots }, true
 }
 
 // paginate cuts the outline to one page of PageSize entries and builds the

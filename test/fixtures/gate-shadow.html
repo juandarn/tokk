@@ -1,0 +1,8 @@
+<!doctype html>
+<meta charset="utf-8">
+<div id="host"></div>
+<button type="button" onclick="fetch('/order')">Continue</button>
+<script>
+  document.getElementById('host').attachShadow({ mode: 'closed' }).innerHTML =
+    '<input type="text" autocomplete="cc-number">';
+</script>

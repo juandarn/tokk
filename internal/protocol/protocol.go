@@ -22,7 +22,18 @@ const (
 	StatusOK           = "ok"
 	StatusFailed       = "failed"
 	StatusInvalidInput = "invalid_input"
+	StatusDenied       = "denied"
+	StatusAmbiguous    = "ambiguous"
+	StatusSessionError = "session_error"
 	StatusDaemonError  = "daemon_error"
+	StatusPartial      = "partial"
+	StatusBusy         = "busy"
+)
+
+// Change kinds of an act result.
+const (
+	ChangeDiff    = "diff"
+	ChangeOutline = "outline"
 )
 
 // Reason codes. Every non-ok response carries exactly one of these (or
@@ -38,6 +49,40 @@ const (
 	ReasonResponseTooLarge   = "response_too_large"
 	ReasonBrowserUnavailable = "browser_unavailable"
 	ReasonOutlineFailed      = "outline_failed"
+
+	// failed (act steps; a failed step after others ran makes the act partial)
+	ReasonTargetNotFound = "target_not_found"
+	ReasonNotVisible     = "not_visible"
+	ReasonDisabled       = "disabled"
+	ReasonCovered        = "covered"
+	ReasonNotStable      = "not_stable"
+	ReasonNotEditable    = "not_editable"
+	ReasonNotASelect     = "not_a_select"
+	ReasonOptionNotFound = "option_not_found"
+	ReasonOptionDisabled = "option_disabled"
+	ReasonWaitTimeout    = "wait_timeout"
+	ReasonStaleTarget    = "stale_target"
+
+	// invalid_input (act payload and session commands)
+	ReasonMissingSteps      = "missing_steps"
+	ReasonUnreadablePayload = "unreadable_payload"
+	ReasonBadSteps          = "bad_steps"
+	ReasonEmptySteps        = "empty_steps"
+	ReasonUnknownStep       = "unknown_step"
+	ReasonUnsupportedStep   = "unsupported_step"
+	ReasonBadStep           = "bad_step"
+	ReasonUnknownKey        = "unknown_key"
+	ReasonBadTimeout        = "bad_timeout"
+	ReasonMissingSession    = "missing_session"
+
+	// session_error, busy, ambiguous, denied
+	ReasonSessionNotFound  = "session_not_found"
+	ReasonSessionExpired   = "session_expired"
+	ReasonSessionLimit     = "session_limit"
+	ReasonSessionLost      = "session_lost"
+	ReasonSessionBusy      = "session_busy"
+	ReasonAmbiguousTarget  = "ambiguous_target"
+	ReasonApprovalNotReady = "approval_not_implemented"
 
 	// invalid_input
 	ReasonMissingSubcommand = "missing_subcommand"
@@ -80,6 +125,14 @@ var Reasons = []string{
 	ReasonUnsupportedFormat, ReasonBadPage, ReasonEmptyMessage, ReasonMalformedMessage,
 	ReasonNotRunning, ReasonNoReply, ReasonBadReply, ReasonVersionMismatch,
 	ReasonBrowserRelaunchFailed, ReasonBadAddress, ReasonAutostartFailed, ReasonStopFailed,
+	ReasonTargetNotFound, ReasonNotVisible, ReasonDisabled, ReasonCovered, ReasonNotStable,
+	ReasonNotEditable, ReasonNotASelect, ReasonOptionNotFound, ReasonOptionDisabled,
+	ReasonWaitTimeout, ReasonStaleTarget,
+	ReasonMissingSteps, ReasonUnreadablePayload, ReasonBadSteps, ReasonEmptySteps,
+	ReasonUnknownStep, ReasonUnsupportedStep, ReasonBadStep, ReasonUnknownKey,
+	ReasonBadTimeout, ReasonMissingSession,
+	ReasonSessionNotFound, ReasonSessionExpired, ReasonSessionLimit, ReasonSessionLost,
+	ReasonSessionBusy, ReasonAmbiguousTarget, ReasonApprovalNotReady,
 }
 
 // IsReason reports whether r is a documented reason code: one of Reasons or
@@ -112,6 +165,40 @@ type Request struct {
 	Mode string `json:"mode,omitempty"`
 	URL  string `json:"url,omitempty"`
 	Page int    `json:"page,omitempty"` // 1-based; 0 means the first page
+
+	// Session commands and act. Op is open, close or list for Cmd "session".
+	Op        string  `json:"op,omitempty"`
+	Session   string  `json:"session,omitempty"`
+	Steps     RawJSON `json:"steps,omitempty"`
+	TimeoutMS int     `json:"timeout_ms,omitempty"`
+}
+
+// RawJSON is a JSON document embedded as is. Unlike json.RawMessage it keeps
+// Request comparable.
+type RawJSON string
+
+// MarshalJSON writes valid JSON unchanged and anything else as a JSON string,
+// so the daemon can reject the text with a reason instead of the client
+// failing to send it.
+func (j RawJSON) MarshalJSON() ([]byte, error) {
+	if j == "" {
+		return []byte("null"), nil
+	}
+	if json.Valid([]byte(j)) {
+		return []byte(j), nil
+	}
+	return json.Marshal(string(j))
+}
+
+// UnmarshalJSON keeps a document unchanged and unquotes a JSON string.
+func (j *RawJSON) UnmarshalJSON(b []byte) error {
+	var s string
+	if len(b) > 0 && b[0] == '"' && json.Unmarshal(b, &s) == nil {
+		*j = RawJSON(s)
+		return nil
+	}
+	*j = RawJSON(b)
+	return nil
 }
 
 // Node is one outline entry. Name is untrusted page data.
@@ -139,15 +226,90 @@ type Response struct {
 	Page      int  `json:"page,omitempty"`
 	Pages     int  `json:"pages,omitempty"`
 	NextPage  int  `json:"next_page,omitempty"`
+
+	// Sessions and act. Session is also set on a read of a session. A response
+	// with Steps is an act result; one with Sessions is a session list; one
+	// with only Session (and no URL or outline) is a session open or close.
+	Session  string        `json:"session,omitempty"`
+	Sessions []SessionInfo `json:"sessions,omitempty"`
+	Change   string        `json:"change,omitempty"`
+	Steps    []StepResult  `json:"steps,omitempty"`
+	Notes    []string      `json:"notes,omitempty"`
+	// State is the act "page" object. Everything from the page goes in here.
+	State *PageState `json:"-"`
 }
 
-// MarshalJSON makes a successful response always carry "outline" (never null
-// or absent, even when empty) and "tokens"; paging fields appear only when
-// Pages > 1, with "truncated" always explicit. Error responses omit all of it.
+// SessionInfo is one row of `session list`.
+type SessionInfo struct {
+	Session     string `json:"session"`
+	URL         string `json:"url"`
+	IdleSeconds int    `json:"idle_s"`
+}
+
+// StepResult is the outcome of one act step.
+type StepResult struct {
+	I       int    `json:"i"`
+	Step    string `json:"step"`
+	Status  string `json:"status"`
+	Reason  string `json:"reason,omitempty"`
+	Message string `json:"message,omitempty"`
+}
+
+// DiffEntry is one change of the page since the end of the previous act.
+// Op is "+" (added), "-" (removed) or "~" (changed). Untrusted page data.
+type DiffEntry struct {
+	Op    string `json:"op"`
+	Role  string `json:"role"`
+	Name  string `json:"name,omitempty"`
+	State string `json:"state,omitempty"`
+	Was   string `json:"was,omitempty"` // previous name when only the name changed
+}
+
+// Candidate is one element an ambiguous target could mean. Nth is its 1-based
+// position among the elements with the same role and name, in document order.
+type Candidate struct {
+	Role string `json:"role"`
+	Name string `json:"name"`
+	Nth  int    `json:"nth"`
+}
+
+// PageState is the "page" object of an act result: everything that comes from
+// the page, kept apart from the daemon's own fields. Untrusted.
+type PageState struct {
+	URL        string      `json:"url"`
+	Diff       []DiffEntry `json:"diff,omitempty"`
+	Outline    []Node      `json:"outline,omitempty"`
+	Candidates []Candidate `json:"candidates,omitempty"`
+	Closest    []string    `json:"closest,omitempty"`
+	CoveredBy  string      `json:"covered_by,omitempty"`
+}
+
+// MarshalJSON picks the wire shape (act, session list, session open/close, or
+// read). A successful read always carries "outline" and "tokens"; paging only
+// when Pages > 1, then with "truncated" explicit.
 func (r Response) MarshalJSON() ([]byte, error) {
+	switch {
+	case r.Steps != nil:
+		return r.marshalAct()
+	case r.Status == StatusOK && r.Sessions != nil:
+		return json.Marshal(struct {
+			V        int           `json:"v"`
+			Status   string        `json:"status"`
+			Sessions []SessionInfo `json:"sessions"`
+		}{r.V, r.Status, r.Sessions})
+	case r.Status == StatusOK && r.Session != "" && r.Outline == nil && r.URL == "":
+		return json.Marshal(struct {
+			V       int    `json:"v"`
+			Status  string `json:"status"`
+			Session string `json:"session"`
+		}{r.V, r.Status, r.Session})
+	}
 	if r.Status != StatusOK {
 		type plain Response
-		return json.Marshal(plain(r))
+		return json.Marshal(struct {
+			plain
+			State *PageState `json:"page,omitempty"`
+		}{plain(r), r.State})
 	}
 	nodes := r.Outline
 	if nodes == nil {
@@ -156,6 +318,7 @@ func (r Response) MarshalJSON() ([]byte, error) {
 	out := struct {
 		V         int    `json:"v"`
 		Status    string `json:"status"`
+		Session   string `json:"session,omitempty"`
 		URL       string `json:"url,omitempty"`
 		Outline   []Node `json:"outline"`
 		Tokens    int    `json:"tokens"`
@@ -164,7 +327,7 @@ func (r Response) MarshalJSON() ([]byte, error) {
 		Page      int    `json:"page,omitempty"`
 		Pages     int    `json:"pages,omitempty"`
 		NextPage  int    `json:"next_page,omitempty"`
-	}{V: r.V, Status: r.Status, URL: r.URL, Outline: nodes, Tokens: r.Tokens, Unnamed: r.Unnamed}
+	}{V: r.V, Status: r.Status, Session: r.Session, URL: r.URL, Outline: nodes, Tokens: r.Tokens, Unnamed: r.Unnamed}
 	if r.Pages > 1 {
 		out.Truncated, out.Page, out.Pages, out.NextPage = &r.Truncated, r.Page, r.Pages, r.NextPage
 	}
@@ -216,8 +379,18 @@ func ExitCode(status string) int {
 		return 0
 	case StatusInvalidInput:
 		return 2
+	case StatusDenied:
+		return 3
+	case StatusAmbiguous:
+		return 4
+	case StatusSessionError:
+		return 5
 	case StatusDaemonError:
 		return 6
+	case StatusPartial:
+		return 8
+	case StatusBusy:
+		return 9
 	default:
 		return 1
 	}
