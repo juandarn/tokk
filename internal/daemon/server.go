@@ -17,7 +17,14 @@ import (
 // Reader produces page outlines. The production implementation drives
 // Chromium; tests use fakes.
 type Reader interface {
-	Outline(ctx context.Context, url string) ([]protocol.Node, error)
+	Outline(ctx context.Context, url string) (Result, error)
+}
+
+// Result is a successful read: the final URL after redirects and the nodes.
+// On failure Outline still sets URL to the best URL known (may be empty).
+type Result struct {
+	URL   string
+	Nodes []protocol.Node
 }
 
 // Server handles one request per connection.
@@ -95,20 +102,23 @@ func (s *Server) dispatch(ctx context.Context, req protocol.Request) protocol.Re
 	case u.Host == "":
 		return fail(protocol.StatusInvalidInput, protocol.ReasonInvalidURL, badURL)
 	}
-	nodes, err := s.reader.Outline(ctx, req.URL)
+	res, err := s.reader.Outline(ctx, req.URL)
 	if err != nil {
+		resp := fail(protocol.StatusFailed, protocol.ReasonOutlineFailed, err.Error())
 		var pe *protocol.Error
 		if errors.As(err, &pe) {
-			return fail(protocol.StatusFailed, pe.Reason, pe.Message)
+			resp.Reason, resp.Message = pe.Reason, pe.Message
 		}
-		return fail(protocol.StatusFailed, protocol.ReasonOutlineFailed, err.Error())
+		resp.URL = res.URL
+		return resp
 	}
+	nodes := res.Nodes
 	if nodes == nil {
 		nodes = []protocol.Node{}
 	}
 	payload, _ := json.Marshal(nodes)
 	return protocol.Response{
-		V: protocol.Version, Status: protocol.StatusOK, URL: req.URL,
+		V: protocol.Version, Status: protocol.StatusOK, URL: res.URL,
 		Outline: nodes, Tokens: len(payload) / 4,
 	}
 }
