@@ -4,6 +4,7 @@
 *.out
 /tokk
 /dist/
+/bin/
 coverage.txt
 coverage.html
 

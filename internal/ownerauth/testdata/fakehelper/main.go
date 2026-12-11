@@ -8,6 +8,7 @@ import (
 	"os/signal"
 	"strings"
 	"syscall"
+	"time"
 )
 
 func main() {
@@ -46,6 +47,8 @@ func main() {
 	case "echo_args":
 		fmt.Printf("{\"v\":1,\"result\":\"denied\",\"detail\":%q}\n", strings.Join(os.Args[1:], "|"))
 		os.Exit(3)
+	case "approved_padded": // valid JSON that only parses if the overflow is silently cut
+		fmt.Print(`{"v":1,"result":"approved"}`, strings.Repeat(" ", 1<<20), "\n")
 	case "huge":
 		fmt.Print(strings.Repeat("x", 1<<20))
 	case "hang": // exits cleanly on SIGTERM, like the real helper
@@ -58,7 +61,7 @@ func main() {
 	case "stubborn": // ignores SIGTERM, must be killed
 		signal.Ignore(syscall.SIGTERM)
 		fmt.Fprintln(os.Stderr, "ready")
-		select {}
+		time.Sleep(time.Hour) // select{} would trip Go's deadlock detector and exit
 	case "hang_then_approve_on_term": // answers approved when told to stop
 		ch := make(chan os.Signal, 1)
 		signal.Notify(ch, syscall.SIGTERM)

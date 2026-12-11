@@ -78,6 +78,7 @@ func TestApproveFailsClosed(t *testing.T) {
 		{"crash without output", "crash"},
 		{"crash after printing approved", "crash_after_approved"},
 		{"oversized output", "huge"},
+		{"approved padded past the output cap", "approved_padded"},
 		{"unknown fake mode", "no_such_mode"},
 	}
 	for _, tt := range tests {
