@@ -222,6 +222,14 @@ The agent must read `status` in the JSON first; the exit code is a summary. Code
 
 **Precedence** when an `act` or a `--jobs` can return several statuses: 7 > 3 > 10 > 12 > 11 > 1 > 8 > 0 (section 9). In `--jobs`, codes outside that list (2, 4 `ambiguous`, 5, 6, 9 `busy`) count as a job failure.
 
+**Reason codes.** Every non-`ok` response, from the daemon or from the client, carries a snake_case `reason` and a human `message`. A non-`ok` response without a `reason` is a bug. The codes of the read path (milestone 1):
+
+| `status` | `reason` |
+|---|---|
+| `failed` | `dns`, `connection_refused`, `tls`, `timeout`, `network_error` (any other navigation error), `http_<status>` (main document answered 400 to 599), `response_too_large`, `browser_unavailable`, `outline_failed` |
+| `invalid_input` | `missing_subcommand`, `unknown_subcommand`, `usage`, `unknown_flag`, `missing_flag_value`, `bad_flag_value`, `missing_url`, `too_many_urls`, `invalid_url`, `unsupported_scheme`, `unknown_command`, `unsupported_mode`, `unsupported_format`, `bad_page`, `empty_message`, `malformed_message`, `version_mismatch` |
+| `daemon_error` | `not_running`, `no_reply`, `bad_reply`, `version_mismatch`, `bad_address`, `browser_relaunch_failed` |
+
 ### Output budgets
 Every mode has a cap, so that a result never blows up the context:
 | Mode | Default cap |

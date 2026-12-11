@@ -58,31 +58,50 @@ func (s *Server) handle(ctx context.Context, c net.Conn) {
 	var req protocol.Request
 	var resp protocol.Response
 	if err := protocol.Decode(c, &req); err != nil {
-		resp = fail(protocol.StatusInvalidInput, err.Error())
+		var pe *protocol.Error
+		reason := protocol.ReasonMalformedMessage
+		if errors.As(err, &pe) {
+			reason = pe.Reason
+		}
+		resp = fail(protocol.StatusInvalidInput, reason, err.Error())
 	} else {
 		resp = s.dispatch(ctx, req)
 	}
 	_ = protocol.Encode(c, resp)
 }
 
-func fail(status, msg string) protocol.Response {
-	return protocol.Response{V: protocol.Version, Status: status, Error: msg}
+func fail(status, reason, msg string) protocol.Response {
+	return protocol.Response{V: protocol.Version, Status: status, Reason: reason, Message: msg}
 }
+
+const badURL = "url must be an absolute http or https URL"
 
 func (s *Server) dispatch(ctx context.Context, req protocol.Request) protocol.Response {
 	if req.Cmd != "read" {
-		return fail(protocol.StatusInvalidInput, fmt.Sprintf("unknown command %q; valid: read", req.Cmd))
+		return fail(protocol.StatusInvalidInput, protocol.ReasonUnknownCommand, fmt.Sprintf("unknown command %q; valid: read", req.Cmd))
 	}
 	if req.Mode != "outline" {
-		return fail(protocol.StatusInvalidInput, fmt.Sprintf("unsupported mode %q; valid: outline", req.Mode))
+		return fail(protocol.StatusInvalidInput, protocol.ReasonUnsupportedMode, fmt.Sprintf("unsupported mode %q; valid: outline", req.Mode))
+	}
+	if req.URL == "" {
+		return fail(protocol.StatusInvalidInput, protocol.ReasonMissingURL, badURL)
 	}
 	u, err := url.Parse(req.URL)
-	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
-		return fail(protocol.StatusInvalidInput, "url must be an absolute http or https URL")
+	switch {
+	case err != nil || u.Scheme == "":
+		return fail(protocol.StatusInvalidInput, protocol.ReasonInvalidURL, badURL)
+	case u.Scheme != "http" && u.Scheme != "https":
+		return fail(protocol.StatusInvalidInput, protocol.ReasonUnsupportedScheme, badURL)
+	case u.Host == "":
+		return fail(protocol.StatusInvalidInput, protocol.ReasonInvalidURL, badURL)
 	}
 	nodes, err := s.reader.Outline(ctx, req.URL)
 	if err != nil {
-		return fail(protocol.StatusFailed, err.Error())
+		var pe *protocol.Error
+		if errors.As(err, &pe) {
+			return fail(protocol.StatusFailed, pe.Reason, pe.Message)
+		}
+		return fail(protocol.StatusFailed, protocol.ReasonOutlineFailed, err.Error())
 	}
 	if nodes == nil {
 		nodes = []protocol.Node{}

@@ -70,11 +70,11 @@ func TestBinaryExitCodes(t *testing.T) {
 		wantStdout string // exact, or prefix when it ends with "…"
 	}{
 		{"version", []string{"--version"}, 0, "tokk 0.1.0-m1 (schema v1)\n"},
-		{"unknown subcommand", []string{"dance"}, 2, `{"v":1,"status":"invalid_input","error":"unknown subcommand \"dance\"; valid: read, daemon run"}` + "\n"},
-		{"unknown flag", []string{"read", "--bogus", "https://a.com"}, 2, `{"v":1,"status":"invalid_input","error":"flag provided but not defined: -bogus"}` + "\n"},
-		{"daemon without run", []string{"daemon"}, 2, `{"v":1,"status":"invalid_input","error":"usage: tokk daemon run"}` + "\n"},
-		{"daemon run with extra argument", []string{"daemon", "run", "now"}, 2, `{"v":1,"status":"invalid_input","error":"usage: tokk daemon run"}` + "\n"},
-		{"daemon down", []string{"read", "--mode", "outline", "https://a.com"}, 6, `{"v":1,"status":"daemon_error","error":"daemon not reachable at ` + sock + `…`},
+		{"unknown subcommand", []string{"dance"}, 2, `{"v":1,"status":"invalid_input","reason":"unknown_subcommand","message":"unknown subcommand \"dance\"; valid: read, daemon run"}` + "\n"},
+		{"unknown flag", []string{"read", "--bogus", "https://a.com"}, 2, `{"v":1,"status":"invalid_input","reason":"unknown_flag","message":"flag provided but not defined: -bogus"}` + "\n"},
+		{"daemon without run", []string{"daemon"}, 2, `{"v":1,"status":"invalid_input","reason":"usage","message":"usage: tokk daemon run"}` + "\n"},
+		{"daemon run with extra argument", []string{"daemon", "run", "now"}, 2, `{"v":1,"status":"invalid_input","reason":"usage","message":"usage: tokk daemon run"}` + "\n"},
+		{"daemon down", []string{"read", "--mode", "outline", "https://a.com"}, 6, `{"v":1,"status":"daemon_error","reason":"not_running","message":"daemon not reachable at ` + sock + `…`},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
