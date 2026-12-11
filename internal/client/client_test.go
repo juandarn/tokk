@@ -1,28 +1,19 @@
 package client
 
 import (
+	"bufio"
 	"bytes"
-	"context"
 	"encoding/json"
+	"net"
 	"os"
 	"path/filepath"
-	"strings"
 	"testing"
-
-	"github.com/juandarn/tokk/internal/daemon"
-	"github.com/juandarn/tokk/internal/protocol"
-	"github.com/juandarn/tokk/internal/socket"
 )
 
-type fakeReader struct{ nodes []protocol.Node }
-
-func (f fakeReader) Outline(context.Context, string) ([]protocol.Node, error) { return f.nodes, nil }
-
-func run(t *testing.T, env map[string]string, args ...string) (int, string, string) {
-	t.Helper()
+func run(env map[string]string, args ...string) (exit int, stdout, stderr string) {
 	var out, errb bytes.Buffer
-	code := Run(args, func(k string) string { return env[k] }, &out, &errb)
-	return code, out.String(), errb.String()
+	exit = Run(args, func(k string) string { return env[k] }, &out, &errb)
+	return exit, out.String(), errb.String()
 }
 
 func shortSock(t *testing.T) string {
@@ -35,92 +26,204 @@ func shortSock(t *testing.T) string {
 	return filepath.Join(dir, "tokk.sock")
 }
 
-func TestInvalidInput(t *testing.T) {
-	env := map[string]string{"TOKK_ADDR": "/nonexistent/tokk.sock"}
+// fakeDaemon is a process-boundary fake: it accepts one connection, records
+// the request line the client sent, and answers with a canned reply.
+func fakeDaemon(t *testing.T, reply string) (sock string, request <-chan string) {
+	t.Helper()
+	sock = shortSock(t)
+	l, err := net.Listen("unix", sock)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := make(chan string, 1)
+	go func() {
+		defer l.Close()
+		c, err := l.Accept()
+		if err != nil {
+			return
+		}
+		defer c.Close()
+		line, _ := bufio.NewReader(c).ReadString('\n')
+		got <- line
+		if reply != "" {
+			c.Write([]byte(reply))
+		}
+	}()
+	t.Cleanup(func() { l.Close() })
+	return sock, got
+}
+
+func TestInvalidInputExitsTwoWithJSONOnStdoutAndDiagnosticOnStderr(t *testing.T) {
+	const noDaemon = "/nonexistent/tokk.sock" // proves the daemon is never needed to reject bad input
 	tests := []struct {
-		name string
-		args []string
+		name    string
+		args    []string
+		wantErr string
 	}{
-		{"no args", nil},
-		{"unknown subcommand", []string{"dance"}},
-		{"unknown flag", []string{"read", "--bogus", "https://a.com"}},
-		{"missing url", []string{"read", "--mode", "outline"}},
-		{"extra arg", []string{"read", "--mode", "outline", "https://a.com", "extra"}},
-		{"bad mode", []string{"read", "--mode", "actions", "https://a.com"}},
-		{"bad format", []string{"read", "--format", "xml", "https://a.com"}},
-		{"daemon without run", []string{"daemon"}},
+		{"no arguments", nil, "missing subcommand; valid: read, daemon run"},
+		{"unknown subcommand", []string{"dance"}, `unknown subcommand "dance"; valid: read, daemon run`},
+		{"unknown flag", []string{"read", "--bogus", "https://a.com"}, "flag provided but not defined: -bogus"},
+		{"unknown flag after the url", []string{"read", "https://a.com", "--bogus"}, "flag provided but not defined: -bogus"},
+		{"missing url", []string{"read", "--mode", "outline"}, "expected exactly one URL argument"},
+		{"two urls", []string{"read", "https://a.com", "https://b.com"}, "expected exactly one URL argument"},
+		{"unsupported mode", []string{"read", "--mode", "actions", "https://a.com"}, `unsupported mode "actions"; valid: outline`},
+		{"unsupported format", []string{"read", "--format", "xml", "https://a.com"}, `unsupported format "xml"; valid: json, text`},
+		{"daemon without run", []string{"daemon"}, "usage: tokk daemon run"},
+		{"mode flag without value", []string{"read", "https://a.com", "--mode"}, "flag needs an argument: -mode"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			code, stdout, stderr := run(t, env, tt.args...)
-			if code != 2 {
-				t.Fatalf("exit %d, want 2", code)
-			}
-			var resp protocol.Response
-			if err := json.Unmarshal([]byte(stdout), &resp); err != nil {
-				t.Fatalf("stdout not JSON: %q", stdout)
-			}
-			if resp.Status != protocol.StatusInvalidInput || resp.V != 1 || resp.Error == "" {
-				t.Errorf("response %+v", resp)
-			}
-			if stderr == "" {
-				t.Error("expected diagnostic on stderr")
+			exit, stdout, stderr := run(map[string]string{"TOKK_ADDR": noDaemon}, tt.args...)
+			quoted, _ := json.Marshal(tt.wantErr)
+			wantOut := `{"v":1,"status":"invalid_input","error":` + string(quoted) + `}` + "\n"
+			if exit != 2 || stdout != wantOut || stderr != "tokk: "+tt.wantErr+"\n" {
+				t.Fatalf("exit=%d\n stdout=%q\nwant   =%q\n stderr=%q", exit, stdout, wantOut, stderr)
 			}
 		})
 	}
 }
 
-func TestNoDaemonExits6(t *testing.T) {
-	env := map[string]string{"TOKK_ADDR": shortSock(t)}
-	code, stdout, stderr := run(t, env, "read", "--mode", "outline", "https://a.com")
-	if code != 6 {
-		t.Fatalf("exit %d, want 6", code)
+func TestDaemonDownExitsSixAsDaemonError(t *testing.T) {
+	missing := shortSock(t) // the path does not exist
+	stale := shortSock(t)   // a socket file with nobody listening
+	l, err := net.Listen("unix", stale)
+	if err != nil {
+		t.Fatal(err)
 	}
-	var resp protocol.Response
-	if err := json.Unmarshal([]byte(stdout), &resp); err != nil || resp.Status != protocol.StatusDaemonError {
-		t.Fatalf("stdout %q err %v", stdout, err)
+	l.(*net.UnixListener).SetUnlinkOnClose(false)
+	l.Close()
+
+	for name, sock := range map[string]string{"socket file missing": missing, "stale socket file": stale} {
+		t.Run(name, func(t *testing.T) {
+			exit, stdout, stderr := run(map[string]string{"TOKK_ADDR": sock}, "read", "--mode", "outline", "https://a.com")
+			wantErr := "daemon not reachable at " + sock + " (start it with `tokk daemon run`): dial unix " + sock + ": connect: "
+			if exit != 6 {
+				t.Fatalf("exit = %d, want 6", exit)
+			}
+			if !bytes.HasPrefix([]byte(stdout), []byte(`{"v":1,"status":"daemon_error","error":"`+wantErr)) || stdout[len(stdout)-3:] != "\"}\n" {
+				t.Fatalf("stdout = %q", stdout)
+			}
+			if !bytes.HasPrefix([]byte(stderr), []byte("tokk: "+wantErr)) {
+				t.Fatalf("stderr = %q", stderr)
+			}
+		})
 	}
-	if stderr == "" {
-		t.Error("expected diagnostic on stderr")
+}
+
+func TestSendsExactlyOneVersionedRequest(t *testing.T) {
+	sock, request := fakeDaemon(t, `{"v":1,"status":"ok","url":"https://a.com/x","outline":[],"tokens":0}`+"\n")
+	exit, _, _ := run(map[string]string{"TOKK_ADDR": sock}, "read", "--mode", "outline", "https://a.com/x")
+	if exit != 0 {
+		t.Fatalf("exit = %d", exit)
+	}
+	if got, want := <-request, `{"v":1,"cmd":"read","mode":"outline","url":"https://a.com/x"}`+"\n"; got != want {
+		t.Fatalf("request = %q, want %q", got, want)
+	}
+}
+
+func TestExitCodeFollowsDaemonStatus(t *testing.T) {
+	tests := []struct {
+		name       string
+		reply      string
+		wantExit   int
+		wantStdout string
+		wantStderr string
+	}{
+		{
+			"ok prints the response and exits 0",
+			`{"v":1,"status":"ok","url":"u","outline":[{"role":"button","name":"Pay"}],"tokens":4}` + "\n",
+			0,
+			`{"v":1,"status":"ok","url":"u","outline":[{"role":"button","name":"Pay"}],"tokens":4}` + "\n",
+			"",
+		},
+		{
+			"failed exits 1",
+			`{"v":1,"status":"failed","error":"navigate: boom"}` + "\n",
+			1,
+			`{"v":1,"status":"failed","error":"navigate: boom"}` + "\n",
+			"tokk: failed: navigate: boom\n",
+		},
+		{
+			"invalid_input from the daemon exits 2",
+			`{"v":1,"status":"invalid_input","error":"nope"}` + "\n",
+			2,
+			`{"v":1,"status":"invalid_input","error":"nope"}` + "\n",
+			"tokk: invalid_input: nope\n",
+		},
+		{
+			"an unknown status is a failure, never success",
+			`{"v":1,"status":"mystery"}` + "\n",
+			1,
+			`{"v":1,"status":"mystery"}` + "\n",
+			"tokk: mystery: \n",
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			sock, _ := fakeDaemon(t, tt.reply)
+			exit, stdout, stderr := run(map[string]string{"TOKK_ADDR": sock}, "read", "https://a.com")
+			if exit != tt.wantExit || stdout != tt.wantStdout || stderr != tt.wantStderr {
+				t.Fatalf("exit=%d stdout=%q stderr=%q", exit, stdout, stderr)
+			}
+		})
+	}
+}
+
+func TestBrokenDaemonRepliesExitSix(t *testing.T) {
+	tests := []struct{ name, reply string }{
+		{"daemon hangs up without replying", ""},
+		{"daemon replies with garbage", "not json\n"},
+		{"daemon speaks another protocol version", `{"v":2,"status":"ok"}` + "\n"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			sock, _ := fakeDaemon(t, tt.reply)
+			exit, stdout, stderr := run(map[string]string{"TOKK_ADDR": sock}, "read", "https://a.com")
+			if exit != 6 || !bytes.HasPrefix([]byte(stdout), []byte(`{"v":1,"status":"daemon_error","error":"read response: `)) || stderr == "" {
+				t.Fatalf("exit=%d stdout=%q stderr=%q", exit, stdout, stderr)
+			}
+		})
+	}
+}
+
+func TestFlagsAreAcceptedBeforeAndAfterTheURL(t *testing.T) {
+	argsets := map[string][]string{
+		"flags first":       {"read", "--mode", "outline", "--format", "json", "https://a.com/"},
+		"flags last":        {"read", "https://a.com/", "--mode", "outline", "--format", "json"},
+		"flags around":      {"read", "--format", "json", "https://a.com/", "--mode", "outline"},
+		"after double dash": {"read", "--", "https://a.com/"},
+	}
+	for name, args := range argsets {
+		t.Run(name, func(t *testing.T) {
+			sock, request := fakeDaemon(t, `{"v":1,"status":"ok","outline":[],"tokens":0}`+"\n")
+			exit, _, _ := run(map[string]string{"TOKK_ADDR": sock}, args...)
+			if exit != 0 {
+				t.Fatalf("exit = %d", exit)
+			}
+			if got, want := <-request, `{"v":1,"cmd":"read","mode":"outline","url":"https://a.com/"}`+"\n"; got != want {
+				t.Fatalf("request = %q", got)
+			}
+		})
+	}
+}
+
+func TestTextFormat(t *testing.T) {
+	sock, _ := fakeDaemon(t, `{"v":1,"status":"ok","outline":[{"role":"heading","name":"Hi","level":1},{"role":"main"}],"tokens":9}`+"\n")
+	exit, stdout, _ := run(map[string]string{"TOKK_ADDR": sock}, "read", "--format", "text", "https://a.com")
+	if want := "heading \"Hi\"\nmain \"\"\n"; exit != 0 || stdout != want {
+		t.Fatalf("exit=%d stdout=%q want %q", exit, stdout, want)
 	}
 }
 
 func TestVersionAndHelp(t *testing.T) {
-	for _, flag := range []string{"--version", "-h", "--help"} {
-		code, stdout, _ := run(t, nil, flag)
-		if code != 0 || strings.TrimSpace(stdout) == "" {
-			t.Errorf("%s: exit %d stdout %q", flag, code, stdout)
+	exit, stdout, stderr := run(nil, "--version")
+	if exit != 0 || stdout != "tokk 0.1.0-m1 (schema v1)\n" || stderr != "" {
+		t.Fatalf("--version: exit=%d stdout=%q stderr=%q", exit, stdout, stderr)
+	}
+	for _, args := range [][]string{{"-h"}, {"--help"}, {"read", "-h"}} {
+		exit, stdout, stderr := run(nil, args...)
+		if exit != 0 || stdout != usage || stderr != "" {
+			t.Fatalf("%v: exit=%d stdout=%q stderr=%q", args, exit, stdout, stderr)
 		}
-	}
-}
-
-func TestReadAgainstDaemon(t *testing.T) {
-	path := shortSock(t)
-	l, err := socket.Listen(path)
-	if err != nil {
-		t.Fatal(err)
-	}
-	ctx, cancel := context.WithCancel(context.Background())
-	done := make(chan struct{})
-	go func() {
-		defer close(done)
-		_ = daemon.New(fakeReader{nodes: []protocol.Node{{Role: "button", Name: "Pay now"}}}).Serve(ctx, l)
-	}()
-	t.Cleanup(func() { cancel(); <-done })
-
-	// --format and flags may come after the URL, per the design.
-	code, stdout, _ := run(t, map[string]string{"TOKK_ADDR": path}, "read", "https://a.com/", "--mode", "outline", "--format", "json")
-	if code != 0 {
-		t.Fatalf("exit %d stdout %s", code, stdout)
-	}
-	var resp protocol.Response
-	if err := json.Unmarshal([]byte(stdout), &resp); err != nil {
-		t.Fatal(err)
-	}
-	if resp.Status != "ok" || len(resp.Outline) != 1 || resp.Outline[0].Name != "Pay now" {
-		t.Fatalf("response %+v", resp)
-	}
-	if strings.Count(strings.TrimSpace(stdout), "\n") != 0 {
-		t.Errorf("stdout must be a single JSON line: %q", stdout)
 	}
 }
