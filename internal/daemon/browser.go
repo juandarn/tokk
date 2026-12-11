@@ -19,6 +19,7 @@ import (
 const (
 	defaultNavTimeout = 30 * time.Second
 	livenessTimeout   = 3 * time.Second
+	stopGrace         = 3 * time.Second
 )
 
 // ErrFatal marks a failure the daemon cannot recover from. The server answers
@@ -78,10 +79,19 @@ func (br *Browser) Close() error {
 	return stop(br.l, br.b)
 }
 
+// stop closes the browser over CDP and waits for the process to exit. The
+// launcher's Kill always sleeps 1s first, so it is only used if the browser
+// ignores the close request.
 func stop(l *launcher.Launcher, b *rod.Browser) error {
 	err := b.Close()
-	l.Kill()
-	l.Cleanup()
+	exited := make(chan struct{})
+	go func() { l.Cleanup(); close(exited) }()
+	select {
+	case <-exited:
+	case <-time.After(stopGrace):
+		l.Kill()
+		<-exited
+	}
 	return err
 }
 
