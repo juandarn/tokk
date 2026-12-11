@@ -14,10 +14,8 @@ import (
 )
 
 const (
-	quietWindow = 300 * time.Millisecond // no mutations for this long counts as settled
-	settleCap   = 5 * time.Second        // per-step cap on settling
-	targetGrace = 2 * time.Second        // how long a later step waits for its target to appear
-	defaultWait = 5 * time.Second        // cap of a wait step
+	targetGrace = 2 * time.Second // how long a later step waits for its target to appear
+	defaultWait = 5 * time.Second // cap of a wait step
 )
 
 // Approval describes an irreversible step that wants to run.
@@ -78,7 +76,7 @@ func okOutcome() Outcome { return Outcome{Status: protocol.StatusOK} }
 // failure maps an error from a CDP call to an outcome: the act's deadline, a
 // dead page or browser, or a plain failure.
 func failure(ctx context.Context, what string, err error) Outcome {
-	if ctx.Err() != nil {
+	if errors.Is(ctx.Err(), context.DeadlineExceeded) {
 		return failed(protocol.ReasonTimeout, "the act ran out of time during %s", what)
 	}
 	var pe *protocol.Error
@@ -95,6 +93,11 @@ func (t *Tab) Do(ctx context.Context, s act.Step, o StepOpts) Outcome {
 	}
 	ctx, done := bounded(ctx, t.life)
 	defer done()
+	if s.Kind == act.Goto && s.TimeoutMS > 0 {
+		var cancel context.CancelFunc
+		ctx, cancel = context.WithTimeout(ctx, time.Duration(s.TimeoutMS)*time.Millisecond)
+		defer cancel()
+	}
 	before := t.docID(ctx)
 	var out Outcome
 	switch s.Kind {
@@ -110,84 +113,25 @@ func (t *Tab) Do(ctx context.Context, s act.Step, o StepOpts) Outcome {
 	if out.Status != protocol.StatusOK {
 		return out
 	}
-	out.NotSettled = t.settle(ctx, o.Quiet)
-	if ctx.Err() != nil {
+	out.NotSettled = t.settle(ctx, o.Quiet) || out.NotSettled
+	switch err := ctx.Err(); {
+	case err == nil:
+	case !errors.Is(err, context.DeadlineExceeded):
+		return failed(protocol.ReasonBrowserUnavailable, "the browser or the session closed while the page settled")
+	case s.Kind != act.Goto: // a committed goto keeps what loaded
 		return failed(protocol.ReasonTimeout, "the act ran out of time while the page settled")
 	}
 	if after := t.docID(ctx); s.Kind == act.Goto || before != after {
 		out.Navigated = true
+	}
+	if out.Navigated && o.Quiet {
+		t.awaitContent(ctx)
 	}
 	return out
 }
 
 func denied(d *Denial) Outcome {
 	return Outcome{Status: protocol.StatusDenied, Reason: d.Reason, Message: d.Message}
-}
-
-// settle waits until the main frame and the network are idle and, if quiet,
-// the DOM has not mutated for quietWindow. It reports whether the cap ran out.
-func (t *Tab) settle(ctx context.Context, quiet bool) (notSettled bool) {
-	sctx, cancel := context.WithTimeout(ctx, settleCap)
-	defer cancel()
-	for {
-		if !t.tr.await(sctx, func() bool { return t.tr.idle() }) {
-			return true
-		}
-		if !quiet {
-			return false
-		}
-		var res string
-		expr := fmt.Sprintf("globalThis.__tokk.quiet(%d,%d)", quietWindow.Milliseconds(), settleCap.Milliseconds())
-		err := t.value(sctx, expr, &res)
-		switch {
-		case err == nil && res == "cap":
-			return true
-		case err == nil && t.tr.isIdle():
-			return false
-		case err == nil:
-			continue
-		case sctx.Err() != nil:
-			return true
-		case gone(err):
-			// A navigation tore the document down under the call: wait for the next
-			// loading event, then check again.
-			if !t.tr.nextChange(sctx) {
-				return true
-			}
-		default:
-			return false // the page cannot answer; the next call reports why
-		}
-	}
-}
-
-func (t *Tab) doGoto(ctx context.Context, s act.Step) Outcome {
-	gctx := ctx
-	if s.TimeoutMS > 0 {
-		var cancel context.CancelFunc
-		gctx, cancel = context.WithTimeout(ctx, time.Duration(s.TimeoutMS)*time.Millisecond)
-		defer cancel()
-	}
-	nav, err := proto.PageNavigate{URL: s.URL}.Call(t.p.Context(gctx))
-	if err != nil {
-		return failure(gctx, "navigation", NavigationError(err))
-	}
-	if nav.ErrorText != "" && !strings.Contains(nav.ErrorText, "ERR_HTTP_RESPONSE_CODE_FAILURE") {
-		pe := NavigationError(errors.New(nav.ErrorText))
-		return failed(pe.Reason, "%s", pe.Message)
-	}
-	if nav.LoaderID == "" {
-		return okOutcome() // same-document navigation: nothing loads
-	}
-	if !t.tr.await(gctx, func() bool { return t.tr.loader == nav.LoaderID && !t.tr.loading }) {
-		return failed(protocol.ReasonTimeout, "the page did not finish loading in time")
-	}
-	t.tr.mu.Lock()
-	status := t.tr.status
-	t.tr.mu.Unlock()
-	if status >= 400 {
-		return failed(fmt.Sprintf("http_%d", status), "main document answered HTTP %d", status)
-	}
-	return okOutcome()
 }
 
 type spec struct {

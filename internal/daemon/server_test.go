@@ -80,6 +80,32 @@ func send(t *testing.T, path string, raw string) protocol.Response {
 	return resp
 }
 
+// slowReader answers only after the connection deadline has passed.
+type slowReader struct{ after <-chan time.Time }
+
+func (r slowReader) Outline(_ context.Context, url string) (Result, error) {
+	<-r.after
+	return Result{URL: url, Nodes: []protocol.Node{{Role: "main"}}}, nil
+}
+
+func TestServeAnswersARequestThatOutlivesTheConnectionDeadline(t *testing.T) {
+	path := sockPath(t)
+	l, err := socket.Listen(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	done := make(chan struct{})
+	s := New(slowReader{time.After(300 * time.Millisecond)})
+	s.connTimeout = 100 * time.Millisecond
+	go func() { defer close(done); _ = s.Serve(ctx, l) }()
+	t.Cleanup(func() { cancel(); <-done })
+	got := send(t, path, `{"v":1,"cmd":"read","mode":"outline","url":"https://example.com/"}`)
+	if got.Status != "ok" {
+		t.Fatalf("got %+v", got)
+	}
+}
+
 func TestServeReadOutlineReturnsTheReaderOutline(t *testing.T) {
 	f := &fakeReader{nodes: []protocol.Node{{Role: "button", Name: "Pay now"}, {Role: "heading", Name: "Hi", Level: 1}}}
 	path := startServer(t, f)

@@ -32,9 +32,6 @@ func (s *Server) Sweep() { s.sweep() }
 // SetOnQueue installs a hook that fires when an operation waits for a slot.
 func (s *Server) SetOnQueue(f func()) { s.onQueue = f }
 
-// SetNavTimeout lets tests shorten the navigation deadline.
-func (br *Browser) SetNavTimeout(d time.Duration) { br.navTimeout = d }
-
 // PID is the process id of the current Chromium, so tests can kill it.
 func (br *Browser) PID() int {
 	br.mu.Lock()
