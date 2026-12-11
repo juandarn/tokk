@@ -7,7 +7,9 @@ import (
 	"net"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
+	"time"
 )
 
 func run(env map[string]string, args ...string) (exit int, stdout, stderr string) {
@@ -191,6 +193,38 @@ func TestBrokenDaemonRepliesExitSix(t *testing.T) {
 				t.Fatalf("exit=%d stdout=%q stderr=%q", exit, stdout, stderr)
 			}
 		})
+	}
+}
+
+func TestSilentDaemonTimesOutWithExitSix(t *testing.T) {
+	// The fake accepts and reads the request but never answers nor closes.
+	sock := shortSock(t)
+	l, err := net.Listen("unix", sock)
+	if err != nil {
+		t.Fatal(err)
+	}
+	release := make(chan struct{})
+	go func() {
+		c, err := l.Accept()
+		if err != nil {
+			return
+		}
+		defer c.Close()
+		bufio.NewReader(c).ReadString('\n')
+		<-release // hold the connection open without replying
+	}()
+	t.Cleanup(func() { close(release); l.Close() })
+	old := callDeadline
+	callDeadline = 200 * time.Millisecond
+	t.Cleanup(func() { callDeadline = old })
+
+	exit, stdout, stderr := run(map[string]string{"TOKK_ADDR": sock}, "read", "https://a.com")
+	wantPrefix := `{"v":1,"status":"daemon_error","reason":"no_reply","message":"read response: read message: read unix `
+	if exit != 6 || !strings.HasPrefix(stdout, wantPrefix) || !strings.HasSuffix(stdout, `: i/o timeout"}`+"\n") {
+		t.Fatalf("exit=%d stdout=%q", exit, stdout)
+	}
+	if !strings.HasPrefix(stderr, "tokk: read response: read message: read unix ") {
+		t.Fatalf("stderr=%q", stderr)
 	}
 }
 
