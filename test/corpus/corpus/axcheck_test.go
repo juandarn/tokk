@@ -38,6 +38,41 @@ func TestClassifyAction(t *testing.T) {
 	}
 }
 
+func TestClassifyActionIgnoresExposedControlsAndHeadlines(t *testing.T) {
+	search := Action{Type: SearchInput, Roles: []string{"searchbox", "textbox", "combobox"}, NameRegex: "search"}
+	tests := []struct {
+		name  string
+		nodes []AXNode
+		want  AXStatus
+	}{
+		{"search button that opens a box", []AXNode{{ID: "1", Role: "button", Name: "Search"}}, AXAbsent},
+		{"search link", []AXNode{{ID: "1", Role: "link", Name: "Search documentation"}}, AXAbsent},
+		{"search tab", []AXNode{{ID: "1", Role: "tab", Name: "Popular searches"}}, AXAbsent},
+		{"text inside an exposed button", []AXNode{
+			{ID: "1", Role: "button"}, {ID: "2", ParentID: "1", Role: "generic"}, {ID: "3", ParentID: "2", Role: "StaticText", Name: "Search"},
+		}, AXAbsent},
+		{"headline", []AXNode{{ID: "1", Role: "heading", Name: "Elephants join search for water"}}, AXAbsent},
+		{"headline text boxes", []AXNode{
+			{ID: "1", Role: "heading"}, {ID: "2", ParentID: "1", Role: "StaticText", Name: "Elephants join search for"},
+			{ID: "3", ParentID: "2", Role: "InlineTextBox", Name: "Elephants join search for"},
+		}, AXAbsent},
+		{"clickable div stays ax_missing", []AXNode{
+			{ID: "1", Role: "generic"}, {ID: "2", ParentID: "1", Role: "StaticText", Name: "Search"},
+		}, AXMissingStatus},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, ex, err := ClassifyAction(tt.nodes, search, func(AXNode) bool { return true })
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got != tt.want {
+				t.Fatalf("got %q (%s), want %q", got, ex, tt.want)
+			}
+		})
+	}
+}
+
 func TestClassifyActionMinCount(t *testing.T) {
 	nodes := []AXNode{
 		{ID: "1", Role: "link", Name: "Home"}, {ID: "2", Role: "link", Name: "Shop"},

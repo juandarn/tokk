@@ -55,8 +55,12 @@ func ClassifyAction(nodes []AXNode, a Action, clickable func(AXNode) bool) (AXSt
 	if a.Need() > 1 {
 		return AXAbsent, "", nil
 	}
+	byID := index(nodes)
 	for _, n := range nodes {
 		if n.Ignored || n.Name == "" || m.RoleOK(n.Role) || utf8.RuneCountInString(n.Name) > maxMissingNameLen {
+			continue
+		}
+		if exposedOrHeadline(n, byID) {
 			continue
 		}
 		if m.MatchName(n.Name) && clickable(n) {
@@ -66,15 +70,36 @@ func ClassifyAction(nodes []AXNode, a Action, clickable func(AXNode) bool) (AXSt
 	return AXAbsent, "", nil
 }
 
+func index(nodes []AXNode) map[string]AXNode {
+	byID := make(map[string]AXNode, len(nodes))
+	for _, n := range nodes {
+		byID[n.ID] = n
+	}
+	return byID
+}
+
+// exposedOrHeadline reports whether n is, or sits inside, a control the AX tree
+// already exposes (so nothing is missing) or a heading (prose, not an action).
+func exposedOrHeadline(n AXNode, byID map[string]AXNode) bool {
+	for i := 0; i < 64; i++ {
+		if interactiveRoles[n.Role] || n.Role == "heading" || n.Role == "menuitemcheckbox" || n.Role == "menuitemradio" || n.Role == "treeitem" {
+			return true
+		}
+		p, ok := byID[n.ParentID]
+		if !ok {
+			return false
+		}
+		n = p
+	}
+	return false
+}
+
 const maxNavNameLen = 40
 
 // NavLinkNames returns up to limit distinct short link names found under a
 // navigation or banner landmark, in tree order.
 func NavLinkNames(nodes []AXNode, limit int) []string {
-	byID := make(map[string]AXNode, len(nodes))
-	for _, n := range nodes {
-		byID[n.ID] = n
-	}
+	byID := index(nodes)
 	inNav := func(n AXNode) bool {
 		for i := 0; i < 64 && n.ParentID != ""; i++ {
 			p, ok := byID[n.ParentID]
