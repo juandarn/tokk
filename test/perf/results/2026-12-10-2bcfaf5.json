@@ -1,0 +1,987 @@
+{
+  "date": "2026-12-10",
+  "commit": "2bcfaf5",
+  "dirty": false,
+  "command": "go run ./test/perf/cmd/tokk-bench -warm 10 -rounds 3",
+  "machine": {
+    "chip": "Apple M5",
+    "macos": "26.5",
+    "chrome": "Google Chrome 158.0.8127.109",
+    "go": "go1.26.5",
+    "num_cpu": 10,
+    "mem_gb": 16,
+    "network": "uncontrolled public internet from the host machine: no throttling, no pinned DNS or CDN edge, other apps share the link. Absolute latency varies run to run; compare ratios."
+  },
+  "warm_reads": 10,
+  "daemon_max_concurrent_reads": 4,
+  "latency": [
+    {
+      "url": "https://example.com/",
+      "cold": {
+        "ms": 519.732,
+        "status": "ok",
+        "exit_code": 0
+      },
+      "warm": [
+        {
+          "ms": 474.602,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 648.116,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 508.532,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 582.459,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 466.386,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 566.802,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 526.507,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 474.93,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 516.743,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 504.56,
+          "status": "ok",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "url": "https://news.ycombinator.com/",
+      "cold": {
+        "ms": 1489.758,
+        "status": "ok",
+        "exit_code": 0
+      },
+      "warm": [
+        {
+          "ms": 1023.993,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1808.499,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1323.155,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1276.355,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1267.445,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1242.033,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1468.637,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1280.293,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1120.013,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1445.52,
+          "status": "ok",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Barranquilla",
+      "cold": {
+        "ms": 1766.928,
+        "status": "ok",
+        "exit_code": 0
+      },
+      "warm": [
+        {
+          "ms": 1782.804,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1832.193,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1866.059,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1883.292,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1938.917,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1720.795,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1761.746,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1643.356,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1625.638,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1504.59,
+          "status": "ok",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/juandarn/tokk",
+      "cold": {
+        "ms": 1944.028,
+        "status": "ok",
+        "exit_code": 0
+      },
+      "warm": [
+        {
+          "ms": 3558.623,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 2143.201,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 2748.838,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1763.439,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1788.203,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1680.281,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 2138.608,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1827.828,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1955.25,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1684.638,
+          "status": "ok",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "url": "https://www.mercadolibre.com.co/",
+      "cold": {
+        "ms": 3143.083,
+        "status": "ok",
+        "exit_code": 0
+      },
+      "warm": [
+        {
+          "ms": 6082.247,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 5349.08,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 3949.463,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 5919.782,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 5249.825,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 2935.023,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 4169.895,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 5271.455,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 4542.056,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 5629.553,
+          "status": "ok",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "url": "https://www.avianca.com/",
+      "cold": {
+        "ms": 2717.431,
+        "status": "ok",
+        "exit_code": 0
+      },
+      "warm": [
+        {
+          "ms": 3180.293,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 2372.652,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 2564.35,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 2476.367,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 2737.946,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 2140.368,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 2490.091,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 2212.991,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 3144.487,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 9621.043,
+          "status": "ok",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "url": "https://www.bbc.com/mundo",
+      "cold": {
+        "ms": 2764.771,
+        "status": "ok",
+        "exit_code": 0
+      },
+      "warm": [
+        {
+          "ms": 5555.37,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 2468.605,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 2853.565,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 2195.978,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 2259.767,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 2955.449,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 2528.04,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 2573.462,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 2426.456,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 11484.502,
+          "status": "ok",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "url": "https://developer.mozilla.org/",
+      "cold": {
+        "ms": 1478.016,
+        "status": "ok",
+        "exit_code": 0
+      },
+      "warm": [
+        {
+          "ms": 1617.854,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1333.246,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 899.562,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1129.402,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1387.455,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1043.114,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 1195.226,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 922.66,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 969.398,
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "ms": 16654.218,
+          "status": "ok",
+          "exit_code": 0
+        }
+      ]
+    }
+  ],
+  "tokens": [
+    {
+      "url": "https://example.com/",
+      "tokk": {
+        "name": "tokk",
+        "bytes": 110,
+        "tokens": 27
+      },
+      "tokk_page1": {
+        "name": "tokk page 1",
+        "bytes": 110,
+        "tokens": 27
+      },
+      "pages": 1,
+      "baselines": [
+        {
+          "name": "raw HTML",
+          "bytes": 577,
+          "tokens": 144
+        },
+        {
+          "name": "CDP AX tree",
+          "bytes": 19440,
+          "tokens": 4860
+        },
+        {
+          "name": "innerText",
+          "bytes": 1301,
+          "tokens": 325
+        },
+        {
+          "name": "Playwright MCP snapshot",
+          "bytes": 1659,
+          "tokens": 414
+        },
+        {
+          "name": "agent-browser snapshot",
+          "bytes": 1488,
+          "tokens": 372
+        },
+        {
+          "name": "agent-browser snapshot -i",
+          "bytes": 29,
+          "tokens": 7
+        }
+      ]
+    },
+    {
+      "url": "https://news.ycombinator.com/",
+      "tokk": {
+        "name": "tokk",
+        "bytes": 8732,
+        "tokens": 2183
+      },
+      "tokk_page1": {
+        "name": "tokk page 1",
+        "bytes": 2553,
+        "tokens": 638
+      },
+      "pages": 4,
+      "baselines": [
+        {
+          "name": "raw HTML",
+          "bytes": 32435,
+          "tokens": 8108
+        },
+        {
+          "name": "CDP AX tree",
+          "bytes": 567821,
+          "tokens": 141955
+        },
+        {
+          "name": "innerText",
+          "bytes": 3849,
+          "tokens": 962
+        },
+        {
+          "name": "Playwright MCP snapshot",
+          "bytes": 44555,
+          "tokens": 11138
+        },
+        {
+          "name": "agent-browser snapshot",
+          "bytes": 27222,
+          "tokens": 6805
+        },
+        {
+          "name": "agent-browser snapshot -i",
+          "bytes": 16676,
+          "tokens": 4169
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Barranquilla",
+      "tokk": {
+        "name": "tokk",
+        "bytes": 88100,
+        "tokens": 22025
+      },
+      "tokk_page1": {
+        "name": "tokk page 1",
+        "bytes": 2520,
+        "tokens": 630
+      },
+      "pages": 32,
+      "note": "page 17 retried once after timeout (second try: ok). page 18 retried once after timeout (second try: ok).",
+      "baselines": [
+        {
+          "name": "raw HTML",
+          "bytes": 1174069,
+          "tokens": 293517
+        },
+        {
+          "name": "CDP AX tree",
+          "bytes": 7754595,
+          "tokens": 1938648
+        },
+        {
+          "name": "innerText",
+          "bytes": 140889,
+          "tokens": 35222
+        },
+        {
+          "name": "Playwright MCP snapshot",
+          "bytes": 589591,
+          "tokens": 147397
+        },
+        {
+          "name": "agent-browser snapshot",
+          "bytes": 461018,
+          "tokens": 115254
+        },
+        {
+          "name": "agent-browser snapshot -i",
+          "bytes": 131401,
+          "tokens": 32850
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/juandarn/tokk",
+      "tokk": {
+        "name": "tokk",
+        "bytes": 6347,
+        "tokens": 1586
+      },
+      "tokk_page1": {
+        "name": "tokk page 1",
+        "bytes": 2934,
+        "tokens": 733
+      },
+      "pages": 3,
+      "baselines": [
+        {
+          "name": "raw HTML",
+          "bytes": 245772,
+          "tokens": 61443
+        },
+        {
+          "name": "CDP AX tree",
+          "bytes": 398040,
+          "tokens": 99510
+        },
+        {
+          "name": "innerText",
+          "bytes": 2465,
+          "tokens": 616
+        },
+        {
+          "name": "Playwright MCP snapshot",
+          "bytes": 23024,
+          "tokens": 5756
+        },
+        {
+          "name": "agent-browser snapshot",
+          "bytes": 19903,
+          "tokens": 4975
+        },
+        {
+          "name": "agent-browser snapshot -i",
+          "bytes": 12447,
+          "tokens": 3111
+        }
+      ]
+    },
+    {
+      "url": "https://www.mercadolibre.com.co/",
+      "tokk": {
+        "name": "tokk",
+        "bytes": 0,
+        "tokens": 0,
+        "not_measured": "page 3: timeout page did not load within 30s"
+      },
+      "tokk_page1": {
+        "name": "tokk page 1",
+        "bytes": 3136,
+        "tokens": 784
+      },
+      "pages": 3,
+      "note": "page 1 retried once after timeout (second try: ok). page 3 retried once after timeout (second try: timeout).",
+      "baselines": [
+        {
+          "name": "raw HTML",
+          "bytes": 476926,
+          "tokens": 119231
+        },
+        {
+          "name": "CDP AX tree",
+          "bytes": 515322,
+          "tokens": 128830
+        },
+        {
+          "name": "innerText",
+          "bytes": 4413,
+          "tokens": 1103
+        },
+        {
+          "name": "Playwright MCP snapshot",
+          "bytes": 560,
+          "tokens": 140
+        },
+        {
+          "name": "agent-browser snapshot",
+          "bytes": 270,
+          "tokens": 67
+        },
+        {
+          "name": "agent-browser snapshot -i",
+          "bytes": 190,
+          "tokens": 47
+        }
+      ]
+    },
+    {
+      "url": "https://www.avianca.com/",
+      "tokk": {
+        "name": "tokk",
+        "bytes": 81,
+        "tokens": 20
+      },
+      "tokk_page1": {
+        "name": "tokk page 1",
+        "bytes": 81,
+        "tokens": 20
+      },
+      "pages": 1,
+      "baselines": [
+        {
+          "name": "raw HTML",
+          "bytes": 0,
+          "tokens": 0,
+          "not_measured": "getResponseBody: context deadline exceeded"
+        },
+        {
+          "name": "CDP AX tree",
+          "bytes": 0,
+          "tokens": 0,
+          "not_measured": "getFullAXTree: context deadline exceeded"
+        },
+        {
+          "name": "innerText",
+          "bytes": 0,
+          "tokens": 0,
+          "not_measured": "eval: context deadline exceeded"
+        },
+        {
+          "name": "Playwright MCP snapshot",
+          "bytes": 478,
+          "tokens": 119
+        },
+        {
+          "name": "agent-browser snapshot",
+          "bytes": 304,
+          "tokens": 76
+        },
+        {
+          "name": "agent-browser snapshot -i",
+          "bytes": 47,
+          "tokens": 11
+        }
+      ]
+    },
+    {
+      "url": "https://www.bbc.com/mundo",
+      "tokk": {
+        "name": "tokk",
+        "bytes": 18464,
+        "tokens": 4616
+      },
+      "tokk_page1": {
+        "name": "tokk page 1",
+        "bytes": 4294,
+        "tokens": 1073
+      },
+      "pages": 4,
+      "baselines": [
+        {
+          "name": "raw HTML",
+          "bytes": 458453,
+          "tokens": 114613
+        },
+        {
+          "name": "CDP AX tree",
+          "bytes": 582910,
+          "tokens": 145727
+        },
+        {
+          "name": "innerText",
+          "bytes": 9119,
+          "tokens": 2279
+        },
+        {
+          "name": "Playwright MCP snapshot",
+          "bytes": 46184,
+          "tokens": 11546
+        },
+        {
+          "name": "agent-browser snapshot",
+          "bytes": 38441,
+          "tokens": 9610
+        },
+        {
+          "name": "agent-browser snapshot -i",
+          "bytes": 16507,
+          "tokens": 4126
+        }
+      ]
+    },
+    {
+      "url": "https://developer.mozilla.org/",
+      "tokk": {
+        "name": "tokk",
+        "bytes": 8413,
+        "tokens": 2103
+      },
+      "tokk_page1": {
+        "name": "tokk page 1",
+        "bytes": 2587,
+        "tokens": 646
+      },
+      "pages": 3,
+      "note": "outline page count changed between reads; summed 3 pages.",
+      "baselines": [
+        {
+          "name": "raw HTML",
+          "bytes": 118621,
+          "tokens": 29655
+        },
+        {
+          "name": "CDP AX tree",
+          "bytes": 252731,
+          "tokens": 63182
+        },
+        {
+          "name": "innerText",
+          "bytes": 4733,
+          "tokens": 1183
+        },
+        {
+          "name": "Playwright MCP snapshot",
+          "bytes": 17628,
+          "tokens": 4407
+        },
+        {
+          "name": "agent-browser snapshot",
+          "bytes": 13165,
+          "tokens": 3291
+        },
+        {
+          "name": "agent-browser snapshot -i",
+          "bytes": 5474,
+          "tokens": 1368
+        }
+      ]
+    }
+  ],
+  "parallel": [
+    {
+      "sequential_ms": 90950.279,
+      "concurrent_ms": 58893.476,
+      "sequential_outcomes": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "concurrent_outcomes": [
+        "browser_unavailable",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "browser_unavailable",
+        "ok"
+      ]
+    },
+    {
+      "sequential_ms": 24425.557,
+      "concurrent_ms": 13380.195,
+      "sequential_outcomes": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "concurrent_outcomes": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "sequential_ms": 100094.327,
+      "concurrent_ms": 55778.861,
+      "sequential_outcomes": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "timeout",
+        "ok",
+        "ok",
+        "timeout"
+      ],
+      "concurrent_outcomes": [
+        "ok",
+        "ok",
+        "ok",
+        "timeout",
+        "timeout",
+        "timeout",
+        "timeout",
+        "ok"
+      ]
+    }
+  ],
+  "memory": {
+    "idle": {
+      "root_kb": 15328,
+      "children_kb": 306272,
+      "children": 5
+    },
+    "after_sequential": {
+      "root_kb": 21136,
+      "children_kb": 408832,
+      "children": 5
+    },
+    "peak_parallel": {
+      "root_kb": 22272,
+      "children_kb": 1541072,
+      "children": 11
+    }
+  },
+  "not_measured": null,
+  "notes": [
+    "Playwright MCP server version 1.66.0-alpha-2026-12-10 (npx @playwright/mcp@latest --headless --isolated --browser chrome), tool browser_snapshot after browser_navigate; payload is the tool's full text result.",
+    "Cold means the first read of that URL after the daemon started. Chrome itself starts with the daemon, so browser spawn time is not in any latency number. Each read uses a fresh incognito context, so there is no shared HTTP cache between reads; cold vs. warm differs only by DNS, TLS session and server/CDN state.",
+    "Latency is wall time of the `tokk read` client process (spawn, socket round trip, page load, outline). Warm reads are interleaved across sites, not back to back per site.",
+    "The daemon admits 4 concurrent reads (daemon.MaxConcurrentReads); with 8 concurrent clients the rest queue, so the speedup ceiling is about 4.",
+    "Memory is RSS from `ps`: shared pages are counted once per process, so the Chrome sum overstates unique memory. Peak is the largest total seen by 100 ms polling during the concurrent passes.",
+    "tokk payload is the JSON stdout of `tokk read --mode outline --format json`, summed over every outline page (60 entries per page); page 1 alone is in the raw JSON. Baselines come from a separate headless Chrome, loaded to the same load event tokk waits for, with HTTP errors recorded as not measured.",
+    "Tokens are bytes / 4 everywhere. This is a rough estimator, not a real tokenizer.",
+    "Every `--page N` request makes the daemon load the URL again and cut page N from a fresh outline (server dispatch calls Outline per request), so reading a P-page outline costs P page loads and the outline can change between pages.",
+    "Round-to-round variance is high (real network, third-party sites); read the per-round rows, not just the median. A round with one slow site dominates both the sequential and the concurrent wall time.",
+    "Sites can serve different content to different clients: where Playwright MCP or agent-browser return a few dozen tokens while tokk or the raw HTML return thousands for the same URL, that tool most likely received a bot challenge or interstitial. This was not verified by looking at the pages.",
+    "tokk payload for https://en.wikipedia.org/wiki/Barranquilla: page 17 retried once after timeout (second try: ok). page 18 retried once after timeout (second try: ok)..",
+    "tokk payload for https://www.mercadolibre.com.co/: page 1 retried once after timeout (second try: ok). page 3 retried once after timeout (second try: timeout)..",
+    "tokk payload for https://www.mercadolibre.com.co/ not measured: page 3: timeout page did not load within 30s",
+    "raw HTML for https://www.avianca.com/ not measured: getResponseBody: context deadline exceeded",
+    "CDP AX tree for https://www.avianca.com/ not measured: getFullAXTree: context deadline exceeded",
+    "innerText for https://www.avianca.com/ not measured: eval: context deadline exceeded",
+    "tokk payload for https://developer.mozilla.org/: outline page count changed between reads; summed 3 pages.."
+  ]
+}
