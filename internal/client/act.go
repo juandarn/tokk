@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"io"
 	"os"
-	"strconv"
 	"strings"
 	"time"
 
@@ -95,26 +94,10 @@ func actCmd(args []string, getenv func(string) string, stdout, stderr io.Writer)
 	if strings.TrimSpace(text) == "" {
 		return invalid(stdout, stderr, protocol.ReasonMissingSteps, "the steps payload is empty")
 	}
-	timeoutSet := false
-	fs.Visit(func(f *flag.Flag) { timeoutSet = timeoutSet || f.Name == "timeout" })
-	secs := *timeout
-	if !timeoutSet {
-		if env := getenv("TOKK_TIMEOUT"); env != "" {
-			v, err := strconv.ParseFloat(env, 64)
-			if err != nil {
-				return invalid(stdout, stderr, protocol.ReasonBadTimeout, fmt.Sprintf("TOKK_TIMEOUT must be a number of seconds, got %q", env))
-			}
-			secs, timeoutSet = v, true
-		}
-	}
 	req := protocol.Request{V: protocol.Version, Cmd: "act", Session: *session, Steps: protocol.RawJSON(text)}
-	deadline := callDeadline
-	if timeoutSet {
-		if secs <= 0 {
-			return invalid(stdout, stderr, protocol.ReasonBadTimeout, "timeout must be a positive number of seconds")
-		}
-		req.TimeoutMS = int(secs * 1000)
-		deadline = max(callDeadline, time.Duration(secs*float64(time.Second))+30*time.Second)
+	deadline, terr := applyTimeout(&req, fs, *timeout, getenv)
+	if terr != nil {
+		return invalid(stdout, stderr, terr.Reason, terr.Message)
 	}
 	return exchange(req, deadline, getenv, outFormat, stdout, stderr)
 }

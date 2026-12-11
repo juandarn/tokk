@@ -214,7 +214,10 @@ func TestEveryNonOKResponseCarriesADocumentedReason(t *testing.T) {
 	// Reasons that need a setup this test cannot make deterministic have their
 	// own tests next to the code that produces them.
 	elsewhere := map[string]string{
-		"timeout":                  "internal/daemon TestReadOutlineTimesOutWithReasonTimeout",
+		"timeout":                  "internal/daemon TestReadOutlineTimesOutOnlyWhenTheDocumentNeverCommits",
+		"empty_page":               "internal/daemon TestReadNeverReturnsAnEmptyOutlineAsOK",
+		"not_rendered":             "internal/daemon TestReadNeverReturnsAnEmptyOutlineAsOK",
+		"no_outline":               "internal/daemon TestReadNeverReturnsAnEmptyOutlineAsOK",
 		"response_too_large":       "internal/daemon TestServeFailsClearlyWhenTheResponseWouldExceedTheMessageLimit",
 		"outline_failed":           "internal/daemon TestServeReportsAnUnclassifiedReaderFailureAsFailedOutlineFailed",
 		"empty_message":            "internal/daemon TestServeAnswersAPeerThatClosesWithoutSendingAnything",

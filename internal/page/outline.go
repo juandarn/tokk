@@ -17,6 +17,8 @@ import (
 type Result struct {
 	Nodes   []protocol.Node `json:"nodes"`
 	Unnamed int             `json:"unnamed"`
+	// Empty is why there is nothing usable to outline (a reason code), or "".
+	Empty string `json:"empty"`
 }
 
 // Outline evaluates the outline script in a CDP isolated world of p, so the
