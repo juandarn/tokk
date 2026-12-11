@@ -118,6 +118,10 @@ func Ensure(sock, exe string, timeout time.Duration) *protocol.Error {
 	for delay := 5 * time.Millisecond; ; delay = min(delay*2, maxBackoff) {
 		if time.Now().After(deadline) {
 			cmd.Process.Signal(syscall.SIGTERM)
+			select { // do not leave a half-started daemon behind
+			case <-exited:
+			case <-time.After(5 * time.Second):
+			}
 			return startFailed("daemon not ready within %s; log: %s", timeout, p.Log)
 		}
 		if reachable(sock) {

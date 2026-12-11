@@ -285,6 +285,10 @@ func TestReadinessTimeoutIsAutostartFailedAndLeavesNoDaemon(t *testing.T) {
 	if exit != 6 || resp.Reason != protocol.ReasonAutostartFailed || !strings.Contains(resp.Message, r.logFile()) {
 		t.Fatalf("exit=%d stdout=%q", exit, stdout)
 	}
+	if c, err := net.Dial("unix", r.sock); err == nil {
+		c.Close()
+		t.Error("a daemon is still reachable after the client gave up")
+	}
 	if pid, ok := r.pid(); ok {
 		waitDead(t, pid)
 	}
