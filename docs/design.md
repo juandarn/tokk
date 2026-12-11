@@ -230,6 +230,8 @@ The agent must read `status` in the JSON first; the exit code is a summary. Code
 | `invalid_input` | `missing_subcommand`, `unknown_subcommand`, `usage`, `unknown_flag`, `missing_flag_value`, `bad_flag_value`, `missing_url`, `too_many_urls`, `invalid_url`, `unsupported_scheme`, `unknown_command`, `unsupported_mode`, `unsupported_format`, `bad_page`, `empty_message`, `malformed_message`, `version_mismatch` |
 | `daemon_error` | `not_running`, `no_reply`, `bad_reply`, `version_mismatch`, `bad_address`, `browser_relaunch_failed` |
 
+**Outline names.** Links and buttons with no text are named from their `title`, a titled descendant, an svg `<title>`, and (links only) the target's host and path. Interactive elements that stay nameless are left out and counted in `"unnamed": N` (present only when above zero).
+
 ### Output budgets
 Every mode has a cap, so that a result never blows up the context:
 | Mode | Default cap |
