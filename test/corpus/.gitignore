@@ -1,0 +1,4 @@
+# Review artifacts (large, and they carry location-dependent page text).
+# Regenerate with: go run ./test/corpus/groundtruth -dir test/corpus
+screenshots/
+groundtruth/ax/

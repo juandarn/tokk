@@ -1,0 +1,2459 @@
+{
+  "meta": {
+    "date": "2026-12-11",
+    "tokk_sha": "1ce42b8",
+    "tokk_version": "tokk 0.1.0-m1 (schema v1)",
+    "chrome": "Chrome/158.0.8127.109",
+    "command": "go run ./test/corpus/cmd/tokk-eval -dir test/corpus",
+    "concurrency": 3,
+    "max_pages": 10,
+    "tranco_list": "8PNVV"
+  },
+  "summary": {
+    "sites": 55,
+    "failed": 25,
+    "partial": 0,
+    "failed_pct": 45.45454545454545,
+    "actions": 160,
+    "found": 82,
+    "recall": 0.5125,
+    "reachable_actions": 90,
+    "reachable_found": 82,
+    "recall_reachable": 0.9111111111111111,
+    "median_tokens_to_find": 665,
+    "per_type": {
+      "cart": {
+        "total": 10,
+        "found": 6,
+        "recall": 0.6,
+        "median_tokens": 717.5
+      },
+      "cookie_consent": {
+        "total": 14,
+        "found": 6,
+        "recall": 0.42857142857142855,
+        "median_tokens": 791
+      },
+      "language_or_region": {
+        "total": 4,
+        "found": 2,
+        "recall": 0.5,
+        "median_tokens": 617
+      },
+      "login": {
+        "total": 48,
+        "found": 21,
+        "recall": 0.4375,
+        "median_tokens": 665
+      },
+      "main_nav": {
+        "total": 32,
+        "found": 18,
+        "recall": 0.5625,
+        "median_tokens": 689.5
+      },
+      "primary_cta": {
+        "total": 7,
+        "found": 5,
+        "recall": 0.7142857142857143,
+        "median_tokens": 624
+      },
+      "search_input": {
+        "total": 23,
+        "found": 10,
+        "recall": 0.43478260869565216,
+        "median_tokens": 655
+      },
+      "search_submit": {
+        "total": 5,
+        "found": 2,
+        "recall": 0.4,
+        "median_tokens": 489
+      },
+      "signup": {
+        "total": 17,
+        "found": 12,
+        "recall": 0.7058823529411765,
+        "median_tokens": 669
+      }
+    },
+    "ax_missing": {
+      "total": 0,
+      "found": 0
+    },
+    "unnamed_ratio_all": 0.01173881144534116,
+    "unnamed_ratio_full": 0,
+    "fully_read_sites": 12
+  },
+  "sites": [
+    {
+      "id": "google",
+      "url": "https://www.google.com/",
+      "category": "search",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 1,
+      "pages_total": 1,
+      "total_tokens": 254,
+      "unnamed": 0,
+      "named_interactive": 21,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 254,
+          "entries": 26,
+          "latency_ms": 6350
+        }
+      ],
+      "actions": [
+        {
+          "type": "search_input",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 254,
+          "matched": "combobox: Buscar",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "login",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 254,
+          "matched": "link: Acceder",
+          "count": 1,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "microsoft",
+      "url": "https://www.microsoft.com/",
+      "category": "tech",
+      "group": "global",
+      "status": "failed",
+      "reason": "timeout",
+      "message": "page did not load within 30s",
+      "pages_read": 0,
+      "pages_total": 0,
+      "total_tokens": 0,
+      "unnamed": 0,
+      "named_interactive": 0,
+      "page_stats": [],
+      "actions": [
+        {
+          "type": "login",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": false,
+          "count": 0,
+          "need": 3
+        }
+      ]
+    },
+    {
+      "id": "apple",
+      "url": "https://www.apple.com/",
+      "category": "ecommerce",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 1,
+      "pages_total": 3,
+      "total_tokens": 785,
+      "unnamed": 0,
+      "named_interactive": 42,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 785,
+          "entries": 60,
+          "latency_ms": 8897
+        }
+      ],
+      "actions": [
+        {
+          "type": "cart",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 785,
+          "matched": "button: Shopping Bag",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 785,
+          "matched": "link: Apple; link: Store; link: Mac",
+          "count": 3,
+          "need": 3
+        }
+      ]
+    },
+    {
+      "id": "amazon",
+      "url": "https://www.amazon.com/",
+      "category": "ecommerce",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 1,
+      "pages_total": 1,
+      "total_tokens": 0,
+      "unnamed": 0,
+      "named_interactive": 0,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 0,
+          "entries": 0,
+          "latency_ms": 3086
+        }
+      ],
+      "actions": [
+        {
+          "type": "search_input",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "cart",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "login",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "search_submit",
+          "found": false,
+          "count": 0,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "github",
+      "url": "https://github.com/",
+      "category": "dev",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 1,
+      "pages_total": 3,
+      "total_tokens": 831,
+      "unnamed": 2,
+      "named_interactive": 37,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 831,
+          "entries": 60,
+          "latency_ms": 27951
+        }
+      ],
+      "actions": [
+        {
+          "type": "login",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 831,
+          "matched": "link: Sign in",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "signup",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 831,
+          "matched": "link: Join us live",
+          "count": 1,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "wikipedia",
+      "url": "https://www.wikipedia.org/",
+      "category": "reference",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 1,
+      "pages_total": 1,
+      "total_tokens": 509,
+      "unnamed": 0,
+      "named_interactive": 33,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 509,
+          "entries": 40,
+          "latency_ms": 3842
+        }
+      ],
+      "actions": [
+        {
+          "type": "search_input",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 509,
+          "matched": "searchbox: Search Wikipedia",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "search_submit",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 509,
+          "matched": "button: Search",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "language_or_region",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 509,
+          "matched": "link: English 7,275,000+ articles",
+          "count": 1,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "netflix",
+      "url": "https://www.netflix.com/",
+      "category": "media",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 1,
+      "pages_total": 2,
+      "total_tokens": 725,
+      "unnamed": 0,
+      "named_interactive": 40,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 725,
+          "entries": 60,
+          "latency_ms": 13068
+        }
+      ],
+      "actions": [
+        {
+          "type": "login",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 725,
+          "matched": "link: Sign In",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "signup",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 725,
+          "matched": "button: Get Started",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "language_or_region",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 725,
+          "matched": "combobox: Select Language",
+          "count": 1,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "pinterest",
+      "url": "https://www.pinterest.com/",
+      "category": "social",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 1,
+      "pages_total": 1,
+      "total_tokens": 679,
+      "unnamed": 0,
+      "named_interactive": 43,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 679,
+          "entries": 59,
+          "latency_ms": 10875
+        }
+      ],
+      "actions": [
+        {
+          "type": "login",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 679,
+          "matched": "button: Log in",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "signup",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 679,
+          "matched": "button: Sign up",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "search_input",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 679,
+          "matched": "combobox: Search",
+          "count": 1,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "wordpress-org",
+      "url": "https://wordpress.org/",
+      "category": "dev",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 1,
+      "pages_total": 2,
+      "total_tokens": 737,
+      "unnamed": 0,
+      "named_interactive": 33,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 737,
+          "entries": 60,
+          "latency_ms": 7167
+        }
+      ],
+      "actions": [
+        {
+          "type": "main_nav",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 737,
+          "matched": "link: WordPress.org; link: Showcase; link: Plugins",
+          "count": 3,
+          "need": 3
+        },
+        {
+          "type": "primary_cta",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 737,
+          "matched": "link: Get WordPress",
+          "count": 1,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "yahoo",
+      "url": "https://www.yahoo.com/",
+      "category": "portal",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 1,
+      "pages_total": 2,
+      "total_tokens": 737,
+      "unnamed": 0,
+      "named_interactive": 40,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 737,
+          "entries": 60,
+          "latency_ms": 14351
+        }
+      ],
+      "actions": [
+        {
+          "type": "search_input",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 737,
+          "matched": "searchbox: Búsqueda para Buscar en la web",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 737,
+          "matched": "link: Pasar hasta la barra de funciones; link: Pasar a la columna izquierda; link: Ir al contenido principal",
+          "count": 3,
+          "need": 3
+        }
+      ]
+    },
+    {
+      "id": "spotify",
+      "url": "https://www.spotify.com/",
+      "category": "media",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 1,
+      "pages_total": 5,
+      "total_tokens": 612,
+      "unnamed": 0,
+      "named_interactive": 50,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 612,
+          "entries": 60,
+          "latency_ms": 29053
+        }
+      ],
+      "actions": [
+        {
+          "type": "login",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 612,
+          "matched": "button: Log in",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "signup",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 612,
+          "matched": "button: Sign up",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 612,
+          "matched": "link: Browse podcasts; link: Legal; link: Safety \u0026 Privacy Center",
+          "count": 3,
+          "need": 3
+        }
+      ]
+    },
+    {
+      "id": "opera",
+      "url": "https://www.opera.com/",
+      "category": "software",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 1,
+      "pages_total": 3,
+      "total_tokens": 649,
+      "unnamed": 0,
+      "named_interactive": 38,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 649,
+          "entries": 60,
+          "latency_ms": 13181
+        }
+      ],
+      "actions": [
+        {
+          "type": "primary_cta",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 649,
+          "matched": "link: Downloads",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 649,
+          "matched": "link: Back to Main Page; link: Browsers; link: Opera Browser Updated",
+          "count": 3,
+          "need": 3
+        }
+      ]
+    },
+    {
+      "id": "roblox",
+      "url": "https://www.roblox.com/",
+      "category": "gaming",
+      "group": "global",
+      "status": "failed",
+      "reason": "timeout",
+      "message": "page did not load within 30s",
+      "pages_read": 0,
+      "pages_total": 0,
+      "total_tokens": 0,
+      "unnamed": 0,
+      "named_interactive": 0,
+      "page_stats": [],
+      "actions": [
+        {
+          "type": "login",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "signup",
+          "found": false,
+          "count": 0,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "vimeo",
+      "url": "https://vimeo.com/",
+      "category": "media",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 1,
+      "pages_total": 3,
+      "total_tokens": 706,
+      "unnamed": 0,
+      "named_interactive": 40,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 706,
+          "entries": 60,
+          "latency_ms": 25551
+        }
+      ],
+      "actions": [
+        {
+          "type": "login",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 706,
+          "matched": "button: Log In",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "signup",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 706,
+          "matched": "link: Join",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 706,
+          "matched": "link: Vimeo; link: Pricing; link: What's new",
+          "count": 3,
+          "need": 3
+        }
+      ]
+    },
+    {
+      "id": "baidu",
+      "url": "https://www.baidu.com/",
+      "category": "search",
+      "group": "global",
+      "status": "failed",
+      "reason": "timeout",
+      "message": "page did not load within 30s",
+      "pages_read": 0,
+      "pages_total": 0,
+      "total_tokens": 0,
+      "unnamed": 0,
+      "named_interactive": 0,
+      "page_stats": [],
+      "actions": [
+        {
+          "type": "search_submit",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "login",
+          "found": false,
+          "count": 0,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "epicgames",
+      "url": "https://www.epicgames.com/site/en-US/home",
+      "category": "gaming",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 1,
+      "pages_total": 2,
+      "total_tokens": 575,
+      "unnamed": 0,
+      "named_interactive": 50,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 575,
+          "entries": 60,
+          "latency_ms": 14647
+        }
+      ],
+      "actions": [
+        {
+          "type": "login",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 575,
+          "matched": "link: Sign in",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 575,
+          "matched": "link: Store; link: News; link: FAQ",
+          "count": 3,
+          "need": 3
+        },
+        {
+          "type": "primary_cta",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 575,
+          "matched": "link: Download",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "cookie_consent",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 575,
+          "matched": "link: Services Agreement",
+          "count": 1,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "intuit",
+      "url": "https://www.intuit.com/",
+      "category": "finance",
+      "group": "global",
+      "status": "failed",
+      "reason": "timeout",
+      "message": "page did not load within 30s",
+      "pages_read": 0,
+      "pages_total": 0,
+      "total_tokens": 0,
+      "unnamed": 0,
+      "named_interactive": 0,
+      "page_stats": [],
+      "actions": [
+        {
+          "type": "login",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": false,
+          "count": 0,
+          "need": 3
+        }
+      ]
+    },
+    {
+      "id": "yandex",
+      "url": "https://yandex.ru/",
+      "category": "search",
+      "group": "global",
+      "status": "failed",
+      "reason": "timeout",
+      "message": "page did not load within 30s",
+      "pages_read": 0,
+      "pages_total": 0,
+      "total_tokens": 0,
+      "unnamed": 0,
+      "named_interactive": 0,
+      "page_stats": [],
+      "actions": [
+        {
+          "type": "search_submit",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "login",
+          "found": false,
+          "count": 0,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "chatgpt",
+      "url": "https://chatgpt.com/",
+      "category": "ai",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 1,
+      "pages_total": 1,
+      "total_tokens": 353,
+      "unnamed": 0,
+      "named_interactive": 24,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 353,
+          "entries": 35,
+          "latency_ms": 4831
+        }
+      ],
+      "actions": [
+        {
+          "type": "login",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 353,
+          "matched": "button: Log in",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "signup",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 353,
+          "matched": "button: Sign up for free",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "cookie_consent",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 353,
+          "matched": "button: Accept all",
+          "count": 1,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "reddit",
+      "url": "https://www.reddit.com/",
+      "category": "social",
+      "group": "global",
+      "status": "failed",
+      "reason": "network_error",
+      "message": "{-32000 Inspected target navigated or closed }",
+      "pages_read": 0,
+      "pages_total": 0,
+      "total_tokens": 0,
+      "unnamed": 0,
+      "named_interactive": 0,
+      "page_stats": [],
+      "actions": [
+        {
+          "type": "login",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": false,
+          "count": 0,
+          "need": 3
+        },
+        {
+          "type": "cookie_consent",
+          "found": false,
+          "count": 0,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "openai",
+      "url": "https://openai.com/",
+      "category": "ai",
+      "group": "global",
+      "status": "failed",
+      "reason": "timeout",
+      "message": "page did not load within 30s",
+      "pages_read": 0,
+      "pages_total": 0,
+      "total_tokens": 0,
+      "unnamed": 0,
+      "named_interactive": 0,
+      "page_stats": [],
+      "actions": [
+        {
+          "type": "login",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": false,
+          "count": 0,
+          "need": 3
+        },
+        {
+          "type": "search_input",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "cookie_consent",
+          "found": false,
+          "count": 0,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "samsung",
+      "url": "https://www.samsung.com/us/",
+      "category": "ecommerce",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 1,
+      "pages_total": 3,
+      "total_tokens": 763,
+      "unnamed": 0,
+      "named_interactive": 46,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 763,
+          "entries": 60,
+          "latency_ms": 19991
+        }
+      ],
+      "actions": [
+        {
+          "type": "cart",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 763,
+          "matched": "link: Cart",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 763,
+          "matched": "link: Skip to content; link: Samsung; link: Cart",
+          "count": 3,
+          "need": 3
+        }
+      ]
+    },
+    {
+      "id": "dropbox",
+      "url": "https://www.dropbox.com/",
+      "category": "saas",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 1,
+      "pages_total": 3,
+      "total_tokens": 657,
+      "unnamed": 0,
+      "named_interactive": 31,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 657,
+          "entries": 60,
+          "latency_ms": 15859
+        }
+      ],
+      "actions": [
+        {
+          "type": "login",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 657,
+          "matched": "link: Log in",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "signup",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 657,
+          "matched": "link: Tigris joins Dropbox: fast storage built for AI apps.",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 657,
+          "matched": "link: Dropbox; link: Business; link: Pricing",
+          "count": 3,
+          "need": 3
+        }
+      ]
+    },
+    {
+      "id": "archive-org",
+      "url": "https://archive.org/",
+      "category": "reference",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 1,
+      "pages_total": 1,
+      "total_tokens": 199,
+      "unnamed": 0,
+      "named_interactive": 21,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 199,
+          "entries": 25,
+          "latency_ms": 3750
+        }
+      ],
+      "actions": [
+        {
+          "type": "login",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 199,
+          "matched": "button: Toggle login menu",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "signup",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 199,
+          "matched": "link: Sign up",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 199,
+          "matched": "link: Internet Archive; link: Upload; link: About",
+          "count": 3,
+          "need": 3
+        }
+      ]
+    },
+    {
+      "id": "shopify",
+      "url": "https://www.shopify.com/",
+      "category": "saas",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 1,
+      "pages_total": 3,
+      "total_tokens": 673,
+      "unnamed": 0,
+      "named_interactive": 53,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 673,
+          "entries": 60,
+          "latency_ms": 3000
+        }
+      ],
+      "actions": [
+        {
+          "type": "login",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 673,
+          "matched": "link: Log in",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "signup",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 673,
+          "matched": "link: Get started fastYou could be selling by tomorrow.",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 673,
+          "matched": "link: Shopify; link: Website Builder; link: Themes",
+          "count": 3,
+          "need": 3
+        }
+      ]
+    },
+    {
+      "id": "cnn",
+      "url": "https://www.cnn.com/",
+      "category": "news",
+      "group": "global",
+      "status": "failed",
+      "reason": "timeout",
+      "message": "page did not load within 30s",
+      "pages_read": 0,
+      "pages_total": 0,
+      "total_tokens": 0,
+      "unnamed": 0,
+      "named_interactive": 0,
+      "page_stats": [],
+      "actions": [
+        {
+          "type": "search_input",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": false,
+          "count": 0,
+          "need": 3
+        },
+        {
+          "type": "login",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "cookie_consent",
+          "found": false,
+          "count": 0,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "discord",
+      "url": "https://discord.com/",
+      "category": "social",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 1,
+      "pages_total": 2,
+      "total_tokens": 624,
+      "unnamed": 0,
+      "named_interactive": 36,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 624,
+          "entries": 60,
+          "latency_ms": 25996
+        }
+      ],
+      "actions": [
+        {
+          "type": "login",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 624,
+          "matched": "link: Log In",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 624,
+          "matched": "link: Skip to main content; link: Home; link: Log In",
+          "count": 3,
+          "need": 3
+        },
+        {
+          "type": "primary_cta",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 624,
+          "matched": "link: Download1 of 9",
+          "count": 1,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "theguardian",
+      "url": "https://www.theguardian.com/",
+      "category": "news",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 8,
+      "pages_total": 12,
+      "total_tokens": 9080,
+      "unnamed": 1,
+      "named_interactive": 167,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 901,
+          "entries": 60,
+          "latency_ms": 17347
+        },
+        {
+          "page": 2,
+          "tokens": 1212,
+          "entries": 60,
+          "latency_ms": 24404
+        },
+        {
+          "page": 3,
+          "tokens": 1097,
+          "entries": 60,
+          "latency_ms": 16813
+        },
+        {
+          "page": 4,
+          "tokens": 1189,
+          "entries": 60,
+          "latency_ms": 19868
+        },
+        {
+          "page": 5,
+          "tokens": 1184,
+          "entries": 60,
+          "latency_ms": 18152
+        },
+        {
+          "page": 6,
+          "tokens": 1169,
+          "entries": 60,
+          "latency_ms": 21499
+        },
+        {
+          "page": 7,
+          "tokens": 1167,
+          "entries": 60,
+          "latency_ms": 20837
+        },
+        {
+          "page": 8,
+          "tokens": 1161,
+          "entries": 60,
+          "latency_ms": 19107
+        }
+      ],
+      "actions": [
+        {
+          "type": "login",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 901,
+          "matched": "link: Sign in",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 901,
+          "matched": "link: Print subscriptions; link: Sign in; link: News",
+          "count": 3,
+          "need": 3
+        },
+        {
+          "type": "cookie_consent",
+          "found": true,
+          "page": 8,
+          "tokens_to_find": 9080,
+          "matched": "link: There is only one way to save the BBC – and Andy Burnham has got it wrong",
+          "count": 1,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "medium",
+      "url": "https://medium.com/",
+      "category": "publishing",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 1,
+      "pages_total": 1,
+      "total_tokens": 274,
+      "unnamed": 0,
+      "named_interactive": 23,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 274,
+          "entries": 26,
+          "latency_ms": 17670
+        }
+      ],
+      "actions": [
+        {
+          "type": "login",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 274,
+          "matched": "link: Sign in",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "signup",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 274,
+          "matched": "link: Get started",
+          "count": 1,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "bbc",
+      "url": "https://www.bbc.com/",
+      "category": "news",
+      "group": "global",
+      "status": "failed",
+      "reason": "timeout",
+      "message": "page did not load within 30s",
+      "pages_read": 0,
+      "pages_total": 0,
+      "total_tokens": 0,
+      "unnamed": 0,
+      "named_interactive": 0,
+      "page_stats": [],
+      "actions": [
+        {
+          "type": "login",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": false,
+          "count": 0,
+          "need": 3
+        }
+      ]
+    },
+    {
+      "id": "oracle",
+      "url": "https://www.oracle.com/",
+      "category": "tech",
+      "group": "global",
+      "status": "failed",
+      "reason": "http_403",
+      "message": "main document answered HTTP 403",
+      "pages_read": 0,
+      "pages_total": 0,
+      "total_tokens": 0,
+      "unnamed": 0,
+      "named_interactive": 0,
+      "page_stats": [],
+      "actions": [
+        {
+          "type": "search_input",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "login",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": false,
+          "count": 0,
+          "need": 3
+        },
+        {
+          "type": "cookie_consent",
+          "found": false,
+          "count": 0,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "stripe",
+      "url": "https://stripe.com/",
+      "category": "finance",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 1,
+      "pages_total": 6,
+      "total_tokens": 665,
+      "unnamed": 0,
+      "named_interactive": 31,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 665,
+          "entries": 60,
+          "latency_ms": 15899
+        }
+      ],
+      "actions": [
+        {
+          "type": "login",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 665,
+          "matched": "link: Sign in",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "signup",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 665,
+          "matched": "link: Contact sales",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 665,
+          "matched": "link: Stripe homepage; link: Pricing; link: Sign in",
+          "count": 3,
+          "need": 3
+        },
+        {
+          "type": "cookie_consent",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 665,
+          "matched": "link: stripe.com/newsroom/news/stripe-ford-agreement",
+          "count": 1,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "weather",
+      "url": "https://weather.com/",
+      "category": "news",
+      "group": "global",
+      "status": "failed",
+      "reason": "timeout",
+      "message": "page did not load within 30s",
+      "pages_read": 0,
+      "pages_total": 0,
+      "total_tokens": 0,
+      "unnamed": 0,
+      "named_interactive": 0,
+      "page_stats": [],
+      "actions": [
+        {
+          "type": "login",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": false,
+          "count": 0,
+          "need": 3
+        }
+      ]
+    },
+    {
+      "id": "twitch",
+      "url": "https://www.twitch.tv/",
+      "category": "media",
+      "group": "global",
+      "status": "failed",
+      "reason": "timeout",
+      "message": "page did not load within 30s",
+      "pages_read": 0,
+      "pages_total": 0,
+      "total_tokens": 0,
+      "unnamed": 0,
+      "named_interactive": 0,
+      "page_stats": [],
+      "actions": [
+        {
+          "type": "login",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "signup",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "search_input",
+          "found": false,
+          "count": 0,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "canva",
+      "url": "https://www.canva.com/",
+      "category": "saas",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 1,
+      "pages_total": 4,
+      "total_tokens": 917,
+      "unnamed": 0,
+      "named_interactive": 37,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 917,
+          "entries": 60,
+          "latency_ms": 14761
+        }
+      ],
+      "actions": [
+        {
+          "type": "login",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 917,
+          "matched": "link: Log in",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "signup",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 917,
+          "matched": "link: Sign up",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 917,
+          "matched": "link: Canva home; link: Sign up; link: Log in",
+          "count": 3,
+          "need": 3
+        },
+        {
+          "type": "cookie_consent",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 917,
+          "matched": "button: Accept all cookies",
+          "count": 1,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "booking",
+      "url": "https://www.booking.com/",
+      "category": "travel",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 1,
+      "pages_total": 1,
+      "total_tokens": 0,
+      "unnamed": 0,
+      "named_interactive": 0,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 0,
+          "entries": 0,
+          "latency_ms": 3980
+        }
+      ],
+      "actions": [
+        {
+          "type": "login",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "signup",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "language_or_region",
+          "found": false,
+          "count": 0,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "nvidia",
+      "url": "https://www.nvidia.com/",
+      "category": "tech",
+      "group": "global",
+      "status": "failed",
+      "reason": "timeout",
+      "message": "page did not load within 30s",
+      "pages_read": 0,
+      "pages_total": 0,
+      "total_tokens": 0,
+      "unnamed": 0,
+      "named_interactive": 0,
+      "page_stats": [],
+      "actions": [
+        {
+          "type": "login",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": false,
+          "count": 0,
+          "need": 3
+        },
+        {
+          "type": "cookie_consent",
+          "found": false,
+          "count": 0,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "dell",
+      "url": "https://www.dell.com/en-us",
+      "category": "ecommerce",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 4,
+      "pages_total": 4,
+      "total_tokens": 2519,
+      "unnamed": 0,
+      "named_interactive": 148,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 672,
+          "entries": 60,
+          "latency_ms": 17105
+        },
+        {
+          "page": 2,
+          "tokens": 887,
+          "entries": 60,
+          "latency_ms": 11343
+        },
+        {
+          "page": 3,
+          "tokens": 634,
+          "entries": 60,
+          "latency_ms": 21950
+        },
+        {
+          "page": 4,
+          "tokens": 326,
+          "entries": 26,
+          "latency_ms": 13719
+        }
+      ],
+      "actions": [
+        {
+          "type": "search_input",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 672,
+          "matched": "combobox: Search Dell",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "cart",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 672,
+          "matched": "button: No items in your cart.",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "login",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 672,
+          "matched": "button: Sign In",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "cookie_consent",
+          "found": false,
+          "count": 0,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "bloomberg",
+      "url": "https://www.bloomberg.com/",
+      "category": "news",
+      "group": "global",
+      "status": "failed",
+      "reason": "timeout",
+      "message": "page did not load within 30s",
+      "pages_read": 0,
+      "pages_total": 0,
+      "total_tokens": 0,
+      "unnamed": 0,
+      "named_interactive": 0,
+      "page_stats": [],
+      "actions": [
+        {
+          "type": "login",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": false,
+          "count": 0,
+          "need": 3
+        }
+      ]
+    },
+    {
+      "id": "aliexpress",
+      "url": "https://www.aliexpress.com/",
+      "category": "ecommerce",
+      "group": "global",
+      "status": "failed",
+      "reason": "timeout",
+      "message": "page did not load within 30s",
+      "pages_read": 0,
+      "pages_total": 0,
+      "total_tokens": 0,
+      "unnamed": 0,
+      "named_interactive": 0,
+      "page_stats": [],
+      "actions": [
+        {
+          "type": "search_input",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "cart",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "login",
+          "found": false,
+          "count": 0,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "duolingo",
+      "url": "https://www.duolingo.com/",
+      "category": "education",
+      "group": "global",
+      "status": "failed",
+      "reason": "timeout",
+      "message": "page did not load within 30s",
+      "pages_read": 0,
+      "pages_total": 0,
+      "total_tokens": 0,
+      "unnamed": 0,
+      "named_interactive": 0,
+      "page_stats": [],
+      "actions": [
+        {
+          "type": "login",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "primary_cta",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "language_or_region",
+          "found": false,
+          "count": 0,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "indeed",
+      "url": "https://www.indeed.com/",
+      "category": "jobs",
+      "group": "global",
+      "status": "failed",
+      "reason": "http_403",
+      "message": "main document answered HTTP 403",
+      "pages_read": 0,
+      "pages_total": 0,
+      "total_tokens": 0,
+      "unnamed": 0,
+      "named_interactive": 0,
+      "page_stats": [],
+      "actions": [
+        {
+          "type": "search_input",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "login",
+          "found": false,
+          "count": 0,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "duckduckgo",
+      "url": "https://duckduckgo.com/",
+      "category": "search",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 1,
+      "pages_total": 1,
+      "total_tokens": 469,
+      "unnamed": 0,
+      "named_interactive": 34,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 469,
+          "entries": 46,
+          "latency_ms": 16780
+        }
+      ],
+      "actions": [
+        {
+          "type": "search_input",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 469,
+          "matched": "combobox: Search with DuckDuckGo",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "search_submit",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 469,
+          "matched": "button: Search",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "primary_cta",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 469,
+          "matched": "link: Download Browser",
+          "count": 1,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "walmart",
+      "url": "https://www.walmart.com/",
+      "category": "ecommerce",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 1,
+      "pages_total": 1,
+      "total_tokens": 492,
+      "unnamed": 0,
+      "named_interactive": 30,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 492,
+          "entries": 44,
+          "latency_ms": 26201
+        }
+      ],
+      "actions": [
+        {
+          "type": "search_input",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 492,
+          "matched": "combobox: Search",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "cart",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 492,
+          "matched": "button: Cart contains 0 items Total Amount $0.00",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "login",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 492,
+          "matched": "button: Sign InAccount",
+          "count": 1,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "stackoverflow",
+      "url": "https://stackoverflow.com/",
+      "category": "dev",
+      "group": "global",
+      "status": "failed",
+      "reason": "http_403",
+      "message": "main document answered HTTP 403",
+      "pages_read": 0,
+      "pages_total": 0,
+      "total_tokens": 0,
+      "unnamed": 0,
+      "named_interactive": 0,
+      "page_stats": [],
+      "actions": [
+        {
+          "type": "search_input",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "login",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "signup",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": false,
+          "count": 0,
+          "need": 3
+        }
+      ]
+    },
+    {
+      "id": "target",
+      "url": "https://www.target.com/",
+      "category": "ecommerce",
+      "group": "global",
+      "status": "failed",
+      "reason": "timeout",
+      "message": "page did not load within 30s",
+      "pages_read": 0,
+      "pages_total": 0,
+      "total_tokens": 0,
+      "unnamed": 0,
+      "named_interactive": 0,
+      "page_stats": [],
+      "actions": [
+        {
+          "type": "search_input",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "cart",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "login",
+          "found": false,
+          "count": 0,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "ikea",
+      "url": "https://www.ikea.com/us/en/",
+      "category": "ecommerce",
+      "group": "global",
+      "status": "ok",
+      "pages_read": 1,
+      "pages_total": 9,
+      "total_tokens": 769,
+      "unnamed": 0,
+      "named_interactive": 48,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 769,
+          "entries": 60,
+          "latency_ms": 27330
+        }
+      ],
+      "actions": [
+        {
+          "type": "search_input",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 769,
+          "matched": "combobox: Search by product",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "cart",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 769,
+          "matched": "link: Shopping bag",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "login",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 769,
+          "matched": "link: Hej! Log in or sign up",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 769,
+          "matched": "link: Accessibility; link: Skip updates; link: Join IKEA Family today for free!",
+          "count": 3,
+          "need": 3
+        }
+      ]
+    },
+    {
+      "id": "nike",
+      "url": "https://www.nike.com/",
+      "category": "ecommerce",
+      "group": "global",
+      "status": "failed",
+      "reason": "timeout",
+      "message": "page did not load within 30s",
+      "pages_read": 0,
+      "pages_total": 0,
+      "total_tokens": 0,
+      "unnamed": 0,
+      "named_interactive": 0,
+      "page_stats": [],
+      "actions": [
+        {
+          "type": "login",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": false,
+          "count": 0,
+          "need": 3
+        }
+      ]
+    },
+    {
+      "id": "globo",
+      "url": "https://www.globo.com/",
+      "category": "news",
+      "group": "latam",
+      "status": "failed",
+      "reason": "timeout",
+      "message": "page did not load within 30s",
+      "pages_read": 0,
+      "pages_total": 0,
+      "total_tokens": 0,
+      "unnamed": 0,
+      "named_interactive": 0,
+      "page_stats": [],
+      "actions": [
+        {
+          "type": "search_input",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "login",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": false,
+          "count": 0,
+          "need": 3
+        }
+      ]
+    },
+    {
+      "id": "olx-br",
+      "url": "https://www.olx.com.br/",
+      "category": "classifieds",
+      "group": "latam",
+      "status": "failed",
+      "reason": "timeout",
+      "message": "page did not load within 30s",
+      "pages_read": 0,
+      "pages_total": 0,
+      "total_tokens": 0,
+      "unnamed": 0,
+      "named_interactive": 0,
+      "page_stats": [],
+      "actions": [
+        {
+          "type": "login",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "primary_cta",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "cookie_consent",
+          "found": false,
+          "count": 0,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "eltiempo",
+      "url": "https://www.eltiempo.com/",
+      "category": "news",
+      "group": "latam",
+      "status": "failed",
+      "reason": "timeout",
+      "message": "page did not load within 30s",
+      "pages_read": 0,
+      "pages_total": 0,
+      "total_tokens": 0,
+      "unnamed": 0,
+      "named_interactive": 0,
+      "page_stats": [],
+      "actions": [
+        {
+          "type": "search_input",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "login",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": false,
+          "count": 0,
+          "need": 3
+        }
+      ]
+    },
+    {
+      "id": "mercadolibre-co",
+      "url": "https://www.mercadolibre.com.co/",
+      "category": "ecommerce",
+      "group": "latam",
+      "status": "failed",
+      "reason": "timeout",
+      "message": "page did not load within 30s",
+      "pages_read": 0,
+      "pages_total": 0,
+      "total_tokens": 0,
+      "unnamed": 0,
+      "named_interactive": 0,
+      "page_stats": [],
+      "actions": [
+        {
+          "type": "search_input",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "login",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "signup",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "cart",
+          "found": false,
+          "count": 0,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "falabella-co",
+      "url": "https://www.falabella.com.co/falabella-co",
+      "category": "ecommerce",
+      "group": "latam",
+      "status": "failed",
+      "reason": "timeout",
+      "message": "page did not load within 30s",
+      "pages_read": 0,
+      "pages_total": 0,
+      "total_tokens": 0,
+      "unnamed": 0,
+      "named_interactive": 0,
+      "page_stats": [],
+      "actions": [
+        {
+          "type": "search_input",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "login",
+          "found": false,
+          "count": 0,
+          "need": 1
+        },
+        {
+          "type": "cookie_consent",
+          "found": false,
+          "count": 0,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "rappi-co",
+      "url": "https://www.rappi.com.co/",
+      "category": "delivery",
+      "group": "latam",
+      "status": "ok",
+      "pages_read": 4,
+      "pages_total": 4,
+      "total_tokens": 2272,
+      "unnamed": 0,
+      "named_interactive": 112,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 725,
+          "entries": 60,
+          "latency_ms": 8238
+        },
+        {
+          "page": 2,
+          "tokens": 776,
+          "entries": 60,
+          "latency_ms": 12112
+        },
+        {
+          "page": 3,
+          "tokens": 632,
+          "entries": 60,
+          "latency_ms": 17182
+        },
+        {
+          "page": 4,
+          "tokens": 139,
+          "entries": 13,
+          "latency_ms": 13083
+        }
+      ],
+      "actions": [
+        {
+          "type": "login",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 725,
+          "matched": "link: Sign in",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "search_input",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 725,
+          "matched": "textbox: Search anything",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 725,
+          "matched": "link: Sign in; link: Go to Rappi home; link: Go to cart",
+          "count": 3,
+          "need": 3
+        },
+        {
+          "type": "cookie_consent",
+          "found": true,
+          "page": 4,
+          "tokens_to_find": 2272,
+          "matched": "button: Aceptar todas",
+          "count": 1,
+          "need": 1
+        }
+      ]
+    },
+    {
+      "id": "exito",
+      "url": "https://www.exito.com/",
+      "category": "ecommerce",
+      "group": "latam",
+      "status": "ok",
+      "pages_read": 1,
+      "pages_total": 8,
+      "total_tokens": 638,
+      "unnamed": 13,
+      "named_interactive": 39,
+      "page_stats": [
+        {
+          "page": 1,
+          "tokens": 638,
+          "entries": 60,
+          "latency_ms": 15592
+        }
+      ],
+      "actions": [
+        {
+          "type": "search_input",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 638,
+          "matched": "textbox: search",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "cart",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 638,
+          "matched": "button: Cart toggle button",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "login",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 638,
+          "matched": "link: Sign in button",
+          "count": 1,
+          "need": 1
+        },
+        {
+          "type": "main_nav",
+          "found": true,
+          "page": 1,
+          "tokens_to_find": 638,
+          "matched": "link: Volver al inicio; link: Mis pedidos; link: Sign in button",
+          "count": 3,
+          "need": 3
+        }
+      ]
+    }
+  ]
+}

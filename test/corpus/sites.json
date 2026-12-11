@@ -1,0 +1,624 @@
+{
+  "source": {
+    "tranco_list_id": "8PNVV",
+    "tranco_date": "2026-12-10",
+    "tranco_url": "https://tranco-list.eu/list/8PNVV/1000000",
+    "selection": "Walked the Tranco top 1M (daily list 8PNVV, 2026-12-10, research-oriented ranking combining CrUX, Farsight, Majestic, Radar and Umbrella) in rank order. Kept user-facing websites; skipped CDNs, API/ad/tracker/DNS domains, adult sites and sites that show nothing without a login (facebook, instagram, linkedin, x/twitter, tiktok, whatsapp). From that candidate pool the first 50 whose homepage rendered real content in the ground-truth browser (HTTP \u003c 400, no block page, \u003e= 2 verifiable actions) were kept; the rest are listed under excluded with the reason.",
+    "latam_note": "Similarweb public pages (similarweb.com/website/\u003cdomain\u003e/) answer automated requests with HTTP 202 and a bot challenge, so a Similarweb rank could not be verified. The Latin American ranks are the Tranco ranks of the registrable domain (rank_domain when it differs from the URL host). Tranco has no entry for rappi.com.co, despegar.com.co or olx.com.co, so the parent domain (rappi.com, despegar.com) or the nearest regional equivalent (olx.com.br) is used."
+  },
+  "sites": [
+    {
+      "id": "google",
+      "rank": 1,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.google.com/",
+      "category": "search",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "microsoft",
+      "rank": 9,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.microsoft.com/",
+      "category": "tech",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "apple",
+      "rank": 12,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.apple.com/",
+      "category": "ecommerce",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "amazon",
+      "rank": 28,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.amazon.com/",
+      "category": "ecommerce",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "github",
+      "rank": 33,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://github.com/",
+      "category": "dev",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "wikipedia",
+      "rank": 39,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.wikipedia.org/",
+      "category": "reference",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "netflix",
+      "rank": 40,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.netflix.com/",
+      "category": "media",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "pinterest",
+      "rank": 54,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.pinterest.com/",
+      "category": "social",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "wordpress-org",
+      "rank": 62,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://wordpress.org/",
+      "category": "dev",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "yahoo",
+      "rank": 70,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.yahoo.com/",
+      "category": "portal",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "spotify",
+      "rank": 77,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.spotify.com/",
+      "category": "media",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "opera",
+      "rank": 78,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.opera.com/",
+      "category": "software",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "roblox",
+      "rank": 81,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.roblox.com/",
+      "category": "gaming",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "vimeo",
+      "rank": 82,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://vimeo.com/",
+      "category": "media",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "baidu",
+      "rank": 85,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.baidu.com/",
+      "category": "search",
+      "lang": "zh",
+      "group": "global"
+    },
+    {
+      "id": "epicgames",
+      "rank": 86,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.epicgames.com/site/en-US/home",
+      "category": "gaming",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "intuit",
+      "rank": 93,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.intuit.com/",
+      "category": "finance",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "yandex",
+      "rank": 103,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://yandex.ru/",
+      "category": "search",
+      "lang": "ru",
+      "group": "global"
+    },
+    {
+      "id": "chatgpt",
+      "rank": 108,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://chatgpt.com/",
+      "category": "ai",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "reddit",
+      "rank": 116,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.reddit.com/",
+      "category": "social",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "openai",
+      "rank": 125,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://openai.com/",
+      "category": "ai",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "samsung",
+      "rank": 126,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.samsung.com/us/",
+      "category": "ecommerce",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "dropbox",
+      "rank": 132,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.dropbox.com/",
+      "category": "saas",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "archive-org",
+      "rank": 147,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://archive.org/",
+      "category": "reference",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "shopify",
+      "rank": 149,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.shopify.com/",
+      "category": "saas",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "cnn",
+      "rank": 156,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.cnn.com/",
+      "category": "news",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "discord",
+      "rank": 179,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://discord.com/",
+      "category": "social",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "theguardian",
+      "rank": 198,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.theguardian.com/",
+      "category": "news",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "medium",
+      "rank": 206,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://medium.com/",
+      "category": "publishing",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "bbc",
+      "rank": 217,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.bbc.com/",
+      "category": "news",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "oracle",
+      "rank": 228,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.oracle.com/",
+      "category": "tech",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "stripe",
+      "rank": 232,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://stripe.com/",
+      "category": "finance",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "weather",
+      "rank": 233,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://weather.com/",
+      "category": "news",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "twitch",
+      "rank": 239,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.twitch.tv/",
+      "category": "media",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "canva",
+      "rank": 258,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.canva.com/",
+      "category": "saas",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "booking",
+      "rank": 308,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.booking.com/",
+      "category": "travel",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "nvidia",
+      "rank": 348,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.nvidia.com/",
+      "category": "tech",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "dell",
+      "rank": 365,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.dell.com/en-us",
+      "category": "ecommerce",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "bloomberg",
+      "rank": 400,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.bloomberg.com/",
+      "category": "news",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "aliexpress",
+      "rank": 424,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.aliexpress.com/",
+      "category": "ecommerce",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "duolingo",
+      "rank": 447,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.duolingo.com/",
+      "category": "education",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "indeed",
+      "rank": 452,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.indeed.com/",
+      "category": "jobs",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "duckduckgo",
+      "rank": 463,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://duckduckgo.com/",
+      "category": "search",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "walmart",
+      "rank": 485,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.walmart.com/",
+      "category": "ecommerce",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "stackoverflow",
+      "rank": 575,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://stackoverflow.com/",
+      "category": "dev",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "target",
+      "rank": 628,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.target.com/",
+      "category": "ecommerce",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "ikea",
+      "rank": 648,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.ikea.com/us/en/",
+      "category": "ecommerce",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "nike",
+      "rank": 664,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.nike.com/",
+      "category": "ecommerce",
+      "lang": "en",
+      "group": "global"
+    },
+    {
+      "id": "globo",
+      "rank": 386,
+      "rank_source": "tranco:8PNVV (Similarweb unverifiable)",
+      "url": "https://www.globo.com/",
+      "category": "news",
+      "lang": "pt",
+      "group": "latam"
+    },
+    {
+      "id": "olx-br",
+      "rank": 1216,
+      "rank_source": "tranco:8PNVV (Similarweb unverifiable)",
+      "rank_domain": "olx.com.br",
+      "url": "https://www.olx.com.br/",
+      "category": "classifieds",
+      "lang": "pt",
+      "group": "latam"
+    },
+    {
+      "id": "eltiempo",
+      "rank": 5073,
+      "rank_source": "tranco:8PNVV (Similarweb unverifiable)",
+      "url": "https://www.eltiempo.com/",
+      "category": "news",
+      "lang": "es",
+      "group": "latam"
+    },
+    {
+      "id": "mercadolibre-co",
+      "rank": 5673,
+      "rank_source": "tranco:8PNVV (Similarweb unverifiable)",
+      "url": "https://www.mercadolibre.com.co/",
+      "category": "ecommerce",
+      "lang": "es",
+      "group": "latam"
+    },
+    {
+      "id": "falabella-co",
+      "rank": 8391,
+      "rank_source": "tranco:8PNVV (Similarweb unverifiable)",
+      "url": "https://www.falabella.com.co/falabella-co",
+      "category": "ecommerce",
+      "lang": "es",
+      "group": "latam"
+    },
+    {
+      "id": "rappi-co",
+      "rank": 16565,
+      "rank_source": "tranco:8PNVV (Similarweb unverifiable)",
+      "rank_domain": "rappi.com",
+      "url": "https://www.rappi.com.co/",
+      "category": "delivery",
+      "lang": "es",
+      "group": "latam"
+    },
+    {
+      "id": "exito",
+      "rank": 33020,
+      "rank_source": "tranco:8PNVV (Similarweb unverifiable)",
+      "url": "https://www.exito.com/",
+      "category": "ecommerce",
+      "lang": "es",
+      "group": "latam"
+    }
+  ],
+  "excluded": [
+    {
+      "id": "youtube",
+      "rank": 10,
+      "url": "https://www.youtube.com/",
+      "reason": "ground-truth browser could not load a usable page: navigate: {-32000 Inspected target navigated or closed }"
+    },
+    {
+      "id": "bing",
+      "rank": 46,
+      "url": "https://www.bing.com/",
+      "reason": "fewer than 2 actions verifiable in the AX tree (kept 1, dropped 2)"
+    },
+    {
+      "id": "zoom",
+      "rank": 56,
+      "url": "https://zoom.us/",
+      "reason": "ground-truth browser could not load a usable page: navigate: {-32000 Inspected target navigated or closed }"
+    },
+    {
+      "id": "adobe",
+      "rank": 60,
+      "url": "https://www.adobe.com/",
+      "reason": "ground-truth browser could not load a usable page: near-empty page (4 AX nodes)"
+    },
+    {
+      "id": "mozilla",
+      "rank": 94,
+      "url": "https://www.mozilla.org/en-US/",
+      "reason": "fewer than 2 actions verifiable in the AX tree (kept 1, dropped 2)"
+    },
+    {
+      "id": "wordpress-com",
+      "rank": 101,
+      "url": "https://wordpress.com/",
+      "reason": "ground-truth browser could not load a usable page: http_403"
+    },
+    {
+      "id": "msn",
+      "rank": 106,
+      "url": "https://www.msn.com/",
+      "reason": "fewer than 2 actions verifiable in the AX tree (kept 1, dropped 2)"
+    },
+    {
+      "id": "nytimes",
+      "rank": 160,
+      "url": "https://www.nytimes.com/",
+      "reason": "ground-truth browser could not load a usable page: http_403"
+    },
+    {
+      "id": "paypal",
+      "rank": 175,
+      "url": "https://www.paypal.com/us/home",
+      "reason": "ground-truth browser could not load a usable page: http_403"
+    },
+    {
+      "id": "ebay",
+      "rank": 205,
+      "url": "https://www.ebay.com/",
+      "reason": "ground-truth browser could not load a usable page: http_403"
+    },
+    {
+      "id": "godaddy",
+      "rank": 221,
+      "url": "https://www.godaddy.com/",
+      "reason": "ground-truth browser could not load a usable page: http_403"
+    },
+    {
+      "id": "imdb",
+      "rank": 273,
+      "url": "https://www.imdb.com/",
+      "reason": "ground-truth browser could not load a usable page: http_405"
+    },
+    {
+      "id": "espn",
+      "rank": 337,
+      "url": "https://www.espn.com/",
+      "reason": "ground-truth browser could not load a usable page: navigate: {-32000 Inspected target navigated or closed }"
+    },
+    {
+      "id": "etsy",
+      "rank": 349,
+      "url": "https://www.etsy.com/",
+      "reason": "ground-truth browser could not load a usable page: http_403"
+    },
+    {
+      "id": "temu",
+      "rank": 438,
+      "url": "https://www.temu.com/",
+      "reason": "ground-truth browser could not load a usable page: near-empty page (2 AX nodes)"
+    },
+    {
+      "id": "tripadvisor",
+      "rank": 603,
+      "url": "https://www.tripadvisor.com/",
+      "reason": "ground-truth browser could not load a usable page: http_403"
+    },
+    {
+      "id": "avianca",
+      "rank": 13509,
+      "url": "https://www.avianca.com/",
+      "reason": "fewer than 2 actions verifiable in the AX tree (kept 1, dropped 3)"
+    },
+    {
+      "id": "bancolombia",
+      "rank": 14434,
+      "url": "https://www.bancolombia.com/",
+      "reason": "fewer than 2 actions verifiable in the AX tree (kept 1, dropped 3)"
+    },
+    {
+      "id": "despegar-co",
+      "rank": 24255,
+      "url": "https://www.despegar.com.co/",
+      "reason": "ground-truth browser could not load a usable page: http_403"
+    }
+  ]
+}
