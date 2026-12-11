@@ -46,6 +46,8 @@ A thin Go client talks over a Unix socket to a long-lived Go daemon, started by 
 
 Design phase. There is no code and no release yet.
 
+Read the [design](docs/design.md), the [architecture](docs/architecture.md) and the [threat model](THREAT_MODEL.md).
+
 | Platform | Plan |
 | --- | --- |
 | macOS | First |
