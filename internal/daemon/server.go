@@ -29,13 +29,20 @@ type Result struct {
 
 // Server handles one request per connection.
 type Server struct {
-	reader Reader
+	reader  Reader
+	slots   chan struct{} // semaphore bounding concurrent reads
+	onQueue func()        // test hook: a read is waiting for a free slot
 }
 
 // New returns a Server backed by r.
-func New(r Reader) *Server { return &Server{reader: r} }
+func New(r Reader) *Server {
+	return &Server{reader: r, slots: make(chan struct{}, MaxConcurrentReads)}
+}
 
 const connTimeout = 60 * time.Second
+
+// MaxConcurrentReads bounds how many pages are open in the browser at once.
+const MaxConcurrentReads = 4
 
 // PageSize is the outline budget: entries per response (design "Output budgets").
 const PageSize = 60
@@ -43,17 +50,32 @@ const PageSize = 60
 // Serve accepts connections on l until ctx is cancelled, then closes l and
 // waits for in-flight requests.
 func (s *Server) Serve(ctx context.Context, l net.Listener) error {
-	go func() { <-ctx.Done(); l.Close() }()
+	// AfterFunc starts no goroutine unless ctx is cancelled, so returning
+	// early on an Accept error leaks nothing.
+	defer l.Close()
+	defer context.AfterFunc(ctx, func() { l.Close() })()
 	var wg sync.WaitGroup
 	defer wg.Wait()
+	var delay time.Duration
 	for {
 		c, err := l.Accept()
 		if err != nil {
 			if ctx.Err() != nil || errors.Is(err, net.ErrClosed) {
 				return nil
 			}
+			var te interface{ Temporary() bool }
+			if errors.As(err, &te) && te.Temporary() {
+				delay = min(max(2*delay, 5*time.Millisecond), time.Second)
+				select {
+				case <-time.After(delay):
+					continue
+				case <-ctx.Done():
+					return nil
+				}
+			}
 			return err
 		}
+		delay = 0
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
@@ -105,6 +127,19 @@ func (s *Server) dispatch(ctx context.Context, req protocol.Request) protocol.Re
 	case u.Host == "":
 		return fail(protocol.StatusInvalidInput, protocol.ReasonInvalidURL, badURL)
 	}
+	select {
+	case s.slots <- struct{}{}:
+	default:
+		if s.onQueue != nil {
+			s.onQueue()
+		}
+		select {
+		case s.slots <- struct{}{}:
+		case <-ctx.Done():
+			return fail(protocol.StatusFailed, protocol.ReasonBrowserUnavailable, "daemon is shutting down")
+		}
+	}
+	defer func() { <-s.slots }()
 	res, err := s.reader.Outline(ctx, req.URL)
 	if err != nil {
 		resp := fail(protocol.StatusFailed, protocol.ReasonOutlineFailed, err.Error())

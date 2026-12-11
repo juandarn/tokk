@@ -8,10 +8,14 @@ import (
 	"fmt"
 	"io"
 	"strings"
+	"time"
 
 	"github.com/juandarn/tokk/internal/protocol"
 	"github.com/juandarn/tokk/internal/socket"
 )
+
+// callDeadline bounds one whole request/response exchange with the daemon.
+var callDeadline = 90 * time.Second
 
 // Version is the client version, overridable with -ldflags.
 var Version = "0.1.0-m1"
@@ -131,6 +135,7 @@ func call(getenv func(string) string, req protocol.Request) (protocol.Response, 
 		}
 	}
 	defer c.Close()
+	_ = c.SetDeadline(time.Now().Add(callDeadline))
 	if err := protocol.Encode(c, req); err != nil {
 		return protocol.Response{}, &protocol.Error{Reason: protocol.ReasonNoReply, Message: fmt.Sprintf("send request: %v", err)}
 	}

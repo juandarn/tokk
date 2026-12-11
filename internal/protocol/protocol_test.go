@@ -172,6 +172,25 @@ func TestDecodeErrorsCarryAReason(t *testing.T) {
 	}
 }
 
+type failingReader struct{ err error }
+
+func (f failingReader) Read([]byte) (int, error) { return 0, f.err }
+
+func TestDecodeKeepsTransportErrorsApartFromMalformedMessages(t *testing.T) {
+	boom := errors.New("boom")
+	var r Request
+	err := Decode(failingReader{boom}, &r)
+	var pe *Error
+	if errors.As(err, &pe) || !errors.Is(err, boom) || err.Error() != "read message: boom" {
+		t.Fatalf("err = %#v", err)
+	}
+	// A message cut off mid-document is the peer's fault, not a transport error.
+	err = Decode(strings.NewReader(`{"v":1,"cmd":"re`), &r)
+	if !errors.As(err, &pe) || pe.Reason != "malformed_message" {
+		t.Fatalf("truncated message: %#v", err)
+	}
+}
+
 func TestIsReason(t *testing.T) {
 	for _, r := range []string{"dns", "connection_refused", "not_running", "unknown_flag", "http_404", "http_500", "http_599"} {
 		if !IsReason(r) {

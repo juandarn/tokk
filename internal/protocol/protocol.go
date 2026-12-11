@@ -179,10 +179,15 @@ func Decode(r io.Reader, v any) error {
 	// connection open for the reply is not blocked.
 	dec := json.NewDecoder(io.LimitReader(r, MaxMessage))
 	if err := dec.Decode(v); err != nil {
-		if errors.Is(err, io.EOF) {
+		var syn *json.SyntaxError
+		var typ *json.UnmarshalTypeError
+		switch {
+		case errors.Is(err, io.EOF):
 			return &Error{ReasonEmptyMessage, "empty message"}
+		case errors.As(err, &syn), errors.As(err, &typ), errors.Is(err, io.ErrUnexpectedEOF):
+			return &Error{ReasonMalformedMessage, fmt.Sprintf("malformed message: %v", err)}
 		}
-		return &Error{ReasonMalformedMessage, fmt.Sprintf("malformed message: %v", err)}
+		return fmt.Errorf("read message: %w", err) // transport failure, not the peer's content
 	}
 	var ver int
 	switch m := v.(type) {
