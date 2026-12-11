@@ -34,7 +34,13 @@ jobs:
       - name: go mod tidy
         run: |
           go mod tidy
-          git diff --exit-code go.mod go.sum
+          # go.sum may not exist while there are no dependencies.
+          if [ -n "$(git status --porcelain -- go.mod go.sum)" ]; then
+            git status --short -- go.mod go.sum
+            git diff -- go.mod go.sum
+            echo "go.mod/go.sum are not tidy"
+            exit 1
+          fi
 
   test:
     # macOS: the Touch ID helper builds with swiftc and the browser tests need
