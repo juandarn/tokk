@@ -20,7 +20,9 @@ import (
 const (
 	defaultNavTimeout = 30 * time.Second
 	livenessTimeout   = 3 * time.Second
-	stopGrace         = 3 * time.Second
+	// A Chromium closed while still starting on a loaded machine has taken 9s to
+	// exit. Keep this, plus Kill's 1s, under the 15s `daemon stop` timeout.
+	stopGrace = 12 * time.Second
 )
 
 // forcedKills counts stops that fell back to the launcher Kill. Tests read it
