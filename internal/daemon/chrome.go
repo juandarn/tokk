@@ -4,6 +4,7 @@ package daemon
 
 import (
 	"bufio"
+	"context"
 	"fmt"
 	"os"
 	"os/exec"
@@ -114,5 +115,9 @@ func launchChromium() (*chromeProc, *rod.Browser, error) {
 		c.Cleanup()
 		return nil, nil, fmt.Errorf("connect browser: %w", err)
 	}
-	return c, b, nil
+	// Every call derived from b ends when the process exits: a call sent after
+	// rod's reader has stopped would otherwise never get an answer.
+	life, died := context.WithCancel(context.Background())
+	go func() { c.Cleanup(); died() }()
+	return c, b.Context(life), nil
 }

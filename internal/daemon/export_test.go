@@ -5,7 +5,32 @@ import (
 	"time"
 
 	"github.com/go-rod/rod"
+	"github.com/go-rod/rod/lib/proto"
 )
+
+// HasIframeTarget reports whether any frame runs in its own process.
+func (br *Browser) HasIframeTarget() bool {
+	b, _ := br.current()
+	res, err := proto.TargetGetTargets{}.Call(b)
+	if err != nil {
+		return false
+	}
+	for _, ti := range res.TargetInfos {
+		if ti.Type == "iframe" {
+			return true
+		}
+	}
+	return false
+}
+
+// SetClock replaces the clock that stamps session use, so tests can age sessions.
+func (s *Server) SetClock(now func() time.Time) { s.now = now }
+
+// Sweep closes the sessions idle for the TTL, as the background janitor does.
+func (s *Server) Sweep() { s.sweep() }
+
+// SetOnQueue installs a hook that fires when an operation waits for a slot.
+func (s *Server) SetOnQueue(f func()) { s.onQueue = f }
 
 // SetNavTimeout lets tests shorten the navigation deadline.
 func (br *Browser) SetNavTimeout(d time.Duration) { br.navTimeout = d }

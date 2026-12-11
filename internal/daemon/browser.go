@@ -68,7 +68,9 @@ func (br *Browser) Close() error {
 // stop closes the browser over CDP and waits for the process to exit, killing
 // it only if it ignores the close request.
 func stop(l *chromeProc, b *rod.Browser) error {
-	err := b.Close()
+	cctx, cancel := context.WithTimeout(b.GetContext(), livenessTimeout)
+	defer cancel()
+	err := b.Context(cctx).Close() // a frozen browser never answers
 	exited := make(chan struct{})
 	go func() { l.Cleanup(); close(exited) }()
 	select {
@@ -106,6 +108,46 @@ func (br *Browser) relaunch(gen int) error {
 	br.l, br.b = l, b
 	br.gen++
 	return nil
+}
+
+// NewTab opens a session tab in its own context and reports the browser
+// generation it belongs to.
+func (br *Browser) NewTab(ctx context.Context) (*page.Tab, int, error) {
+	b, gen := br.current()
+	tab, err := page.NewTab(ctx, b)
+	if err == nil {
+		return tab, gen, nil
+	}
+	if alive(b) {
+		return nil, gen, err
+	}
+	if rerr := br.relaunch(gen); rerr != nil {
+		return nil, gen, rerr
+	}
+	b, gen = br.current()
+	tab, err = page.NewTab(ctx, b)
+	return tab, gen, err
+}
+
+// Generation changes every time the browser is relaunched.
+func (br *Browser) Generation() int {
+	_, gen := br.current()
+	return gen
+}
+
+// Revive implements Sessioner.
+func (br *Browser) Revive(gen int) (bool, error) {
+	b, cur := br.current()
+	if cur != gen {
+		return true, nil
+	}
+	if alive(b) {
+		return false, nil
+	}
+	if err := br.relaunch(gen); err != nil {
+		return true, err
+	}
+	return true, nil
 }
 
 func alive(b *rod.Browser) bool {
@@ -172,6 +214,7 @@ func (br *Browser) outlineOn(ctx context.Context, b *rod.Browser, url string) (R
 	timeout := &protocol.Error{Reason: protocol.ReasonTimeout, Message: fmt.Sprintf("page did not load within %s", br.navTimeout)}
 	ictx, cancel := context.WithTimeout(ctx, br.navTimeout)
 	defer cancel()
+	defer context.AfterFunc(b.GetContext(), cancel)() // fail fast if the browser dies
 	inc, err := b.Context(ictx).Incognito()
 	if err != nil {
 		return res, unavailable("new context", err)
@@ -226,19 +269,4 @@ func unavailable(what string, err error) *protocol.Error {
 	return &protocol.Error{Reason: protocol.ReasonBrowserUnavailable, Message: fmt.Sprintf("%s: %v", what, err)}
 }
 
-// navigationError turns a Chromium net error into a reason code.
-func navigationError(err error) *protocol.Error {
-	reason := protocol.ReasonNetworkError
-	msg := err.Error()
-	switch {
-	case strings.Contains(msg, "ERR_NAME_NOT_RESOLVED"):
-		reason = protocol.ReasonDNS
-	case strings.Contains(msg, "ERR_CONNECTION_REFUSED"):
-		reason = protocol.ReasonConnectionRefused
-	case strings.Contains(msg, "ERR_CERT_"), strings.Contains(msg, "ERR_SSL_"):
-		reason = protocol.ReasonTLS
-	case strings.Contains(msg, "ERR_TIMED_OUT"), strings.Contains(msg, "ERR_CONNECTION_TIMED_OUT"):
-		reason = protocol.ReasonTimeout
-	}
-	return &protocol.Error{Reason: reason, Message: msg}
-}
+func navigationError(err error) *protocol.Error { return page.NavigationError(err) }

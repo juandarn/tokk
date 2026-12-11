@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Keys</title></head>
+<body>
+  <h1>Keys</h1>
+  <label for="code">Code</label>
+  <input id="code" type="text">
+  <h2 id="count">keydowns: 0</h2>
+  <script>
+    let n = 0;
+    document.getElementById('code').addEventListener('keydown', () => {
+      n++;
+      document.getElementById('count').textContent = 'keydowns: ' + n;
+    });
+  </script>
+</body>
+</html>

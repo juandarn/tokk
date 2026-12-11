@@ -85,6 +85,7 @@ func TestServeRetriesTemporaryAcceptErrors(t *testing.T) {
 }
 
 func TestServeReturnsPermanentAcceptErrorsWithoutLeakingItsWatcher(t *testing.T) {
+	before := serveGoroutines()
 	l := newScriptedListener()
 	boom := errors.New("accept: boom")
 	l.accepts <- acceptResult{err: boom}
@@ -92,11 +93,15 @@ func TestServeReturnsPermanentAcceptErrorsWithoutLeakingItsWatcher(t *testing.T)
 	if err := New(&fakeReader{}).Serve(context.Background(), l); !errors.Is(err, boom) {
 		t.Fatalf("Serve = %v, want %v", err, boom)
 	}
-	buf := make([]byte, 1<<20)
-	stacks := string(buf[:runtime.Stack(buf, true)])
-	if strings.Contains(stacks, "(*Server).Serve.func") {
-		t.Fatalf("a goroutine started by Serve is still alive:\n%s", stacks)
+	// The shared test daemon keeps its own Serve goroutines; only new ones count.
+	if after := serveGoroutines(); after > before {
+		t.Fatalf("Serve left %d goroutine(s) alive (%d before, %d after)", after-before, before, after)
 	}
+}
+
+func serveGoroutines() int {
+	buf := make([]byte, 1<<22)
+	return strings.Count(string(buf[:runtime.Stack(buf, true)]), "(*Server).Serve.func")
 }
 
 // gate is a Reader that blocks every read until release is closed and records
@@ -132,11 +137,27 @@ func waitFor(t *testing.T, ch <-chan struct{}, what string) {
 	}
 }
 
-func TestServeRunsAtMostFourReadsAtOnce(t *testing.T) {
-	const requests = 8
+func TestServeBoundsConcurrentReadsByTheConfiguredCap(t *testing.T) {
+	tests := []struct {
+		name     string
+		opts     []Option
+		requests int
+		want     int
+	}{
+		{"default is 8", nil, 11, 8},
+		{"max_concurrent 2", []Option{WithMaxConcurrent(2)}, 5, 2},
+		{"max_concurrent 1 serialises", []Option{WithMaxConcurrent(1)}, 3, 1},
+		{"zero falls back to the default", []Option{WithMaxConcurrent(0)}, 11, 8},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) { runGatedReads(t, tt.requests, tt.want, tt.opts...) })
+	}
+}
+
+func runGatedReads(t *testing.T, requests, limit int, opts ...Option) {
 	g := &gate{entered: make(chan struct{}, requests), release: make(chan struct{})}
 	queued := make(chan struct{}, requests)
-	s := New(g)
+	s := New(g, opts...)
 	s.onQueue = func() { queued <- struct{}{} }
 
 	path := sockPath(t)
@@ -170,13 +191,15 @@ func TestServeRunsAtMostFourReadsAtOnce(t *testing.T) {
 			statuses <- resp.Status
 		}()
 	}
-	// Four reads are inside the reader and the other four wait for a slot.
-	for i := 0; i < 4; i++ {
+	// limit reads are inside the reader and the rest wait for a slot.
+	for i := 0; i < limit; i++ {
 		waitFor(t, g.entered, "a read to enter the reader")
+	}
+	for i := 0; i < requests-limit; i++ {
 		waitFor(t, queued, "a read to queue for a slot")
 	}
-	if got := g.running.Load(); got != 4 {
-		t.Fatalf("running reads = %d, want 4", got)
+	if got := g.running.Load(); got != int32(limit) {
+		t.Fatalf("running reads = %d, want %d", got, limit)
 	}
 	releaseAll()
 	for i := 0; i < requests; i++ {
@@ -184,7 +207,7 @@ func TestServeRunsAtMostFourReadsAtOnce(t *testing.T) {
 			t.Fatalf("request %d: %s", i, st)
 		}
 	}
-	if got := g.max.Load(); got != 4 {
-		t.Fatalf("peak concurrent reads = %d, want 4", got)
+	if got := g.max.Load(); got != int32(limit) {
+		t.Fatalf("peak concurrent reads = %d, want %d", got, limit)
 	}
 }

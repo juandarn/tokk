@@ -74,8 +74,8 @@ func TestInvalidInputExitsTwoWithJSONOnStdoutAndDiagnosticOnStderr(t *testing.T)
 		wantReason string
 		wantErr    string
 	}{
-		{"no arguments", nil, "missing_subcommand", "missing subcommand; valid: read, daemon run"},
-		{"unknown subcommand", []string{"dance"}, "unknown_subcommand", `unknown subcommand "dance"; valid: read, daemon run`},
+		{"no arguments", nil, "missing_subcommand", "missing subcommand; valid: read, act, session, daemon run"},
+		{"unknown subcommand", []string{"dance"}, "unknown_subcommand", `unknown subcommand "dance"; valid: read, act, session, daemon run`},
 		{"unknown flag", []string{"read", "--bogus", "https://a.com"}, "unknown_flag", "flag provided but not defined: -bogus"},
 		{"unknown flag after the url", []string{"read", "https://a.com", "--bogus"}, "unknown_flag", "flag provided but not defined: -bogus"},
 		{"missing url", []string{"read", "--mode", "outline"}, "missing_url", "expected exactly one URL argument"},
@@ -346,7 +346,7 @@ func TestInvalidTokkFormatIsRejectedEvenWithoutAFlag(t *testing.T) {
 
 func TestVersionAndHelp(t *testing.T) {
 	exit, stdout, stderr := run(nil, "--version")
-	if exit != 0 || stdout != "tokk 0.1.0-m1 (schema v1)\n" || stderr != "" {
+	if exit != 0 || stdout != "tokk 0.2.0-m2 (schema v1)\n" || stderr != "" {
 		t.Fatalf("--version: exit=%d stdout=%q stderr=%q", exit, stdout, stderr)
 	}
 	for _, args := range [][]string{{"-h"}, {"--help"}, {"read", "-h"}} {

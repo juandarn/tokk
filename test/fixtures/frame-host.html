@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8">
+<iframe id="f"></iframe>
+<button type="button" id="go">Load</button>
+<script>
+  const f = document.getElementById('f');
+  f.src = 'http://localhost:' + location.port + '/frame-fetch.html';
+  document.getElementById('go').addEventListener('click', () => f.contentWindow.postMessage('go', '*'));
+  addEventListener('message', () => {
+    const b = document.createElement('button');
+    b.textContent = 'Loaded';
+    document.body.append(b);
+  });
+</script>

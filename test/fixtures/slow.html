@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Slow</title></head>
+<body>
+  <h1>Slow</h1>
+  <button id="start">Start</button>
+  <script>
+    document.getElementById('start').addEventListener('click', () => {
+      setTimeout(() => {
+        const b = document.createElement('button');
+        b.textContent = 'Ready';
+        document.body.appendChild(b);
+      }, 700);
+    });
+  </script>
+</body>
+</html>

@@ -71,8 +71,8 @@ func TestBinaryExitCodes(t *testing.T) {
 		wantExit   int
 		wantStdout string // exact, or prefix when it ends with "…"
 	}{
-		{"version", []string{"--version"}, 0, "tokk 0.1.0-m1 (schema v1)\n"},
-		{"unknown subcommand", []string{"dance"}, 2, `{"v":1,"status":"invalid_input","reason":"unknown_subcommand","message":"unknown subcommand \"dance\"; valid: read, daemon run"}` + "\n"},
+		{"version", []string{"--version"}, 0, "tokk 0.2.0-m2 (schema v1)\n"},
+		{"unknown subcommand", []string{"dance"}, 2, `{"v":1,"status":"invalid_input","reason":"unknown_subcommand","message":"unknown subcommand \"dance\"; valid: read, act, session, daemon run"}` + "\n"},
 		{"unknown flag", []string{"read", "--bogus", "https://a.com"}, 2, `{"v":1,"status":"invalid_input","reason":"unknown_flag","message":"flag provided but not defined: -bogus"}` + "\n"},
 		{"daemon without run", []string{"daemon"}, 2, `{"v":1,"status":"invalid_input","reason":"usage","message":"usage: tokk daemon run|stop"}` + "\n"},
 		{"daemon run with extra argument", []string{"daemon", "run", "now"}, 2, `{"v":1,"status":"invalid_input","reason":"usage","message":"usage: tokk daemon run|stop"}` + "\n"},
@@ -97,8 +97,13 @@ func TestBinaryExitCodes(t *testing.T) {
 // startDaemon runs `tokk daemon run` and returns once it reports listening.
 func startDaemon(t *testing.T, sock string) *exec.Cmd {
 	t.Helper()
+	return startDaemonEnv(t, sock, "XDG_CONFIG_HOME="+t.TempDir())
+}
+
+func startDaemonEnv(t *testing.T, sock string, env ...string) *exec.Cmd {
+	t.Helper()
 	cmd := exec.Command(binary, "daemon", "run")
-	cmd.Env = append(os.Environ(), "TOKK_ADDR="+sock)
+	cmd.Env = append(append(os.Environ(), "TOKK_ADDR="+sock), env...)
 	stderr, err := cmd.StderrPipe()
 	if err != nil {
 		t.Fatal(err)

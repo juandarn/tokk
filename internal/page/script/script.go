@@ -3,7 +3,10 @@ package script
 
 import _ "embed"
 
-// Outline is a JS expression that evaluates to the page outline array.
+// Core is a JS expression that installs the page API once and evaluates to it.
 //
-//go:embed outline.js
-var Outline string
+//go:embed tokk.js
+var Core string
+
+// Outline is a JS expression that evaluates to the page outline.
+var Outline = Core + ".outline()"

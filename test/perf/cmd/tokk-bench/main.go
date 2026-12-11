@@ -62,7 +62,7 @@ func run() error {
 		Dirty:              dirtyOut != "",
 		Command:            reproduceCommand(*sitesFlag, *warm, *rounds, *skipExt),
 		WarmReads:          *warm,
-		MaxConcurrentReads: daemon.MaxConcurrentReads,
+		MaxConcurrentReads: daemon.DefaultConfig().MaxConcurrent,
 		Machine:            machineInfo(),
 	}
 
