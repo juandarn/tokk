@@ -18,7 +18,7 @@ Design phase. There is no code and no release yet.
 An illustration of the intended session. This is a design preview, not captured output: no release exists yet.
 
 <p align="center">
-  <img alt="Design preview of a tokk terminal session: a read, then an act that waits for Touch ID approval before an irreversible click." src="assets/terminal.svg" width="100%">
+  <img alt="Design preview of a tokk terminal session: a read, then an act that waits for Touch ID approval before an irreversible click." src="assets/terminal-animated.svg" width="100%">
 </p>
 
 ## What it is
