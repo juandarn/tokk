@@ -1,0 +1,23 @@
+# Go
+*.exe
+*.test
+*.out
+/tokk
+/dist/
+coverage.txt
+coverage.html
+
+# Node
+node_modules/
+*.log
+
+# macOS
+.DS_Store
+
+# Editors
+.idea/
+.vscode/
+
+# Local env
+.env
+.env.*
