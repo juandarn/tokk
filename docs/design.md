@@ -433,7 +433,7 @@ flowchart LR
 The daemon does not ask for authentication: it records the intent and executes. It is documented in the `--help` as **not secure**; it is for tests, not for preventing anything.
 
 ### How an irreversible step is detected
-> **Superseded:** approvals gate payments only. Names such as `delete`, `send`, `enviar`, `eliminar`, `confirm` or `submit` no longer ask for approval on their own; the payment rule is in [page-model.md](page-model.md) section 7.
+> **Superseded** (this subsection and the trigger of the next one): approvals gate payments only, by the single rule in [page-model.md](page-model.md) section 7. The name list below, the non-GET form rule and "when in doubt" no longer apply; request holding applies only to payment-provider origins, or to same-site non-GET requests inside a payment region.
 
 First the **element is resolved**, then it is classified. Classification is **by effect**, not only by name:
 - Submission of a form with a method other than GET.
@@ -443,6 +443,8 @@ First the **element is resolved**, then it is classified. Classification is **by
 - The agent can mark any step with `"irreversible": true`. When in doubt, it is treated as irreversible.
 
 ### Detection by observed requests **(proposal, best effort)**
+> **Superseded in part:** what triggers a hold is the payment rule of [page-model.md](page-model.md) section 7; how a hold proceeds (ledger, order, digest) is unchanged.
+
 During a click on an element that is not classified as safe, the daemon **holds** non-GET `fetch`/XHR/form requests **to the same site and those directed to known payment providers**, until the step settles. `keepalive`/`sendBeacon` and a list of analytics domains are excluded. If it held any, the step becomes irreversible: approval -> intent in the ledger (with fsync) -> release of the requests.
 - **When holding**: the daemon queries the ledger and takes the origin's `pending` reservation **at that moment**. An unresolved intent aborts the hold with `unknown_outcome`; a reservation from another session gives `busy`.
 - **While waiting**: the held requests live in `awaiting_approval` until `--approval-timeout`. **The page may time out its own request** before the owner answers (documented limit: the step fails and it is reported).
