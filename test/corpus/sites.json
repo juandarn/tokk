@@ -71,15 +71,6 @@
       "group": "global"
     },
     {
-      "id": "bing",
-      "rank": 46,
-      "rank_source": "tranco:8PNVV",
-      "url": "https://www.bing.com/",
-      "category": "search",
-      "lang": "en",
-      "group": "global"
-    },
-    {
       "id": "pinterest",
       "rank": 54,
       "rank_source": "tranco:8PNVV",
@@ -188,6 +179,15 @@
       "group": "global"
     },
     {
+      "id": "reddit",
+      "rank": 116,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.reddit.com/",
+      "category": "social",
+      "lang": "en",
+      "group": "global"
+    },
+    {
       "id": "openai",
       "rank": 125,
       "rank_source": "tranco:8PNVV",
@@ -260,15 +260,6 @@
       "group": "global"
     },
     {
-      "id": "ebay",
-      "rank": 205,
-      "rank_source": "tranco:8PNVV",
-      "url": "https://www.ebay.com/",
-      "category": "ecommerce",
-      "lang": "en",
-      "group": "global"
-    },
-    {
       "id": "medium",
       "rank": 206,
       "rank_source": "tranco:8PNVV",
@@ -332,6 +323,15 @@
       "group": "global"
     },
     {
+      "id": "booking",
+      "rank": 308,
+      "rank_source": "tranco:8PNVV",
+      "url": "https://www.booking.com/",
+      "category": "travel",
+      "lang": "en",
+      "group": "global"
+    },
+    {
       "id": "nvidia",
       "rank": 348,
       "rank_source": "tranco:8PNVV",
@@ -363,15 +363,6 @@
       "rank": 424,
       "rank_source": "tranco:8PNVV",
       "url": "https://www.aliexpress.com/",
-      "category": "ecommerce",
-      "lang": "en",
-      "group": "global"
-    },
-    {
-      "id": "temu",
-      "rank": 438,
-      "rank_source": "tranco:8PNVV",
-      "url": "https://www.temu.com/",
       "category": "ecommerce",
       "lang": "en",
       "group": "global"
@@ -522,6 +513,12 @@
       "reason": "ground-truth browser could not load a usable page: navigate: {-32000 Inspected target navigated or closed }"
     },
     {
+      "id": "bing",
+      "rank": 46,
+      "url": "https://www.bing.com/",
+      "reason": "fewer than 2 actions verifiable in the AX tree (kept 1, dropped 2)"
+    },
+    {
       "id": "zoom",
       "rank": 56,
       "url": "https://zoom.us/",
@@ -531,7 +528,7 @@
       "id": "adobe",
       "rank": 60,
       "url": "https://www.adobe.com/",
-      "reason": "fewer than 2 actions verifiable in the AX tree (kept 0, dropped 3)"
+      "reason": "ground-truth browser could not load a usable page: near-empty page (4 AX nodes)"
     },
     {
       "id": "mozilla",
@@ -552,12 +549,6 @@
       "reason": "fewer than 2 actions verifiable in the AX tree (kept 1, dropped 2)"
     },
     {
-      "id": "reddit",
-      "rank": 116,
-      "url": "https://www.reddit.com/",
-      "reason": "ground-truth browser could not load a usable page: navigate: {-32000 Inspected target navigated or closed }"
-    },
-    {
       "id": "nytimes",
       "rank": 160,
       "url": "https://www.nytimes.com/",
@@ -567,6 +558,12 @@
       "id": "paypal",
       "rank": 175,
       "url": "https://www.paypal.com/us/home",
+      "reason": "ground-truth browser could not load a usable page: http_403"
+    },
+    {
+      "id": "ebay",
+      "rank": 205,
+      "url": "https://www.ebay.com/",
       "reason": "ground-truth browser could not load a usable page: http_403"
     },
     {
@@ -582,12 +579,6 @@
       "reason": "ground-truth browser could not load a usable page: http_405"
     },
     {
-      "id": "booking",
-      "rank": 308,
-      "url": "https://www.booking.com/",
-      "reason": "ground-truth browser could not load a usable page: near-empty page (1 AX nodes)"
-    },
-    {
       "id": "espn",
       "rank": 337,
       "url": "https://www.espn.com/",
@@ -598,6 +589,12 @@
       "rank": 349,
       "url": "https://www.etsy.com/",
       "reason": "ground-truth browser could not load a usable page: http_403"
+    },
+    {
+      "id": "temu",
+      "rank": 438,
+      "url": "https://www.temu.com/",
+      "reason": "ground-truth browser could not load a usable page: near-empty page (2 AX nodes)"
     },
     {
       "id": "tripadvisor",

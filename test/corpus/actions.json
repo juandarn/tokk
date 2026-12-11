@@ -37,17 +37,6 @@
       "title": "Microsoft: IA, nube, productividad, informática, juegos y aplicaciones",
       "actions": [
         {
-          "type": "search_input",
-          "roles": [
-            "searchbox",
-            "textbox",
-            "combobox"
-          ],
-          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
-          "ax_missing": true,
-          "ax_example": "button: Buscar en Microsoft.com"
-        },
-        {
           "type": "login",
           "roles": [
             "link",
@@ -83,17 +72,6 @@
           "ax_example": "button: Shopping Bag"
         },
         {
-          "type": "search_input",
-          "roles": [
-            "searchbox",
-            "textbox",
-            "combobox"
-          ],
-          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
-          "ax_missing": true,
-          "ax_example": "button: Search apple.com"
-        },
-        {
           "type": "main_nav",
           "roles": [
             "link"
@@ -108,7 +86,7 @@
       "id": "amazon",
       "screenshot": "screenshots/amazon.png",
       "final_url": "https://www.amazon.com/",
-      "title": "amazon.com",
+      "title": "Amazon.com. Spend less. Smile more.",
       "actions": [
         {
           "type": "search_input",
@@ -127,7 +105,7 @@
             "button"
           ],
           "name_regex": "cart([^a-z]|$)|basket|\\bbag\\b|carrito|cesta|sacola|carrinho|bolsa|panier|warenkorb|корзин|购物车|カート|trolley",
-          "ax_example": "link: 0 items in cart"
+          "ax_example": "link: Cart, shift, option, c"
         },
         {
           "type": "login",
@@ -172,17 +150,6 @@
           ],
           "name_regex": "sign ?up|register|create (an |your |a )?(free )?account|join|get started|regist|crear (una )?cuenta|crea tu cuenta|cadastr|criar (uma )?conta|inscri|registrieren|注册|зарегистр|регистрац|新規登録",
           "ax_example": "link: Sign up"
-        },
-        {
-          "type": "search_input",
-          "roles": [
-            "searchbox",
-            "textbox",
-            "combobox"
-          ],
-          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
-          "ax_missing": true,
-          "ax_example": "button: Search or jump to, type / to search"
         }
       ]
     },
@@ -262,33 +229,6 @@
       ]
     },
     {
-      "id": "bing",
-      "screenshot": "screenshots/bing.png",
-      "final_url": "https://www.bing.com/",
-      "title": "Search - Microsoft Bing",
-      "actions": [
-        {
-          "type": "search_input",
-          "roles": [
-            "searchbox",
-            "textbox",
-            "combobox"
-          ],
-          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
-          "ax_example": "combobox: Enter your search term"
-        },
-        {
-          "type": "login",
-          "roles": [
-            "link",
-            "button"
-          ],
-          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
-          "ax_example": "link: Sign in Sign in"
-        }
-      ]
-    },
-    {
       "id": "pinterest",
       "screenshot": "screenshots/pinterest.png",
       "final_url": "https://co.pinterest.com/",
@@ -331,17 +271,6 @@
       "title": "Blog Tool, Publishing Platform, and CMS | WordPress.org",
       "actions": [
         {
-          "type": "search_input",
-          "roles": [
-            "searchbox",
-            "textbox",
-            "combobox"
-          ],
-          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
-          "ax_missing": true,
-          "ax_example": "link: Search documentation"
-        },
-        {
           "type": "main_nav",
           "roles": [
             "link"
@@ -378,20 +307,11 @@
           "ax_example": "searchbox: Búsqueda para Buscar en la web"
         },
         {
-          "type": "login",
-          "roles": [
-            "link",
-            "button"
-          ],
-          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
-          "ax_example": "link: Iniciar sesión"
-        },
-        {
           "type": "main_nav",
           "roles": [
             "link"
           ],
-          "name_regex": "^(Yahoo|Revisar el correo|Iniciar sesión|Noticias|Finanzas|Pasar hasta la barra de funciones|Pasar a la columna izquierda|Ir al contenido principal|Pasar a la columna derecha)$",
+          "name_regex": "^(Yahoo|Revisar el correo|Noticias|Finanzas|Pasar hasta la barra de funciones|Pasar a la columna izquierda|Ir al contenido principal|Pasar a la columna derecha)$",
           "min_count": 3,
           "ax_example": "link: Yahoo"
         }
@@ -526,17 +446,6 @@
       "title": "百度一下，你就知道",
       "actions": [
         {
-          "type": "search_input",
-          "roles": [
-            "searchbox",
-            "textbox",
-            "combobox"
-          ],
-          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
-          "ax_missing": true,
-          "ax_example": "link: 百度热搜"
-        },
-        {
           "type": "search_submit",
           "roles": [
             "link",
@@ -633,17 +542,6 @@
       "title": "Дзен — главная новостная информационная платформа, которая помогает миллионам людей узнавать, что происходит в мире.",
       "actions": [
         {
-          "type": "search_input",
-          "roles": [
-            "searchbox",
-            "textbox",
-            "combobox"
-          ],
-          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
-          "ax_missing": true,
-          "ax_example": "link: Найти"
-        },
-        {
           "type": "search_submit",
           "roles": [
             "link",
@@ -699,6 +597,41 @@
       ]
     },
     {
+      "id": "reddit",
+      "screenshot": "screenshots/reddit.png",
+      "final_url": "https://www.reddit.com/?solution=19920c35cb09c2b619920c35cb09c2b6\u0026js_challenge=1\u0026jsc_token=2824be10929bdc604753c70a67a1c33122b27c7730a9244928af710b560e9ead\u0026jsc_orig_r=",
+      "title": "Reddit - The heart of the internet",
+      "actions": [
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Log In"
+        },
+        {
+          "type": "main_nav",
+          "roles": [
+            "link"
+          ],
+          "name_regex": "^(Home|Sign Up|Log In)$",
+          "min_count": 3,
+          "ax_example": "link: Sign Up"
+        },
+        {
+          "type": "cookie_consent",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "accept|agree|allow all|allow cookies|got it|aceptar|aceitar|accepter|akzeptieren|zustimmen|同意|принять|согласен|permitir",
+          "ax_example": "link: User Agreement"
+        }
+      ]
+    },
+    {
       "id": "openai",
       "screenshot": "screenshots/openai.png",
       "final_url": "https://openai.com/",
@@ -750,17 +683,6 @@
       "title": "Samsung US | Mobile | TV | Home Electronics | Home Appliances | Samsung US",
       "actions": [
         {
-          "type": "search_input",
-          "roles": [
-            "searchbox",
-            "textbox",
-            "combobox"
-          ],
-          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
-          "ax_missing": true,
-          "ax_example": "button: Search"
-        },
-        {
           "type": "cart",
           "roles": [
             "link",
@@ -768,16 +690,6 @@
           ],
           "name_regex": "cart([^a-z]|$)|basket|\\bbag\\b|carrito|cesta|sacola|carrinho|bolsa|panier|warenkorb|корзин|购物车|カート|trolley",
           "ax_example": "link: Cart"
-        },
-        {
-          "type": "login",
-          "roles": [
-            "link",
-            "button"
-          ],
-          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
-          "ax_missing": true,
-          "ax_example": "StaticText: Sign in/Create Account"
         },
         {
           "type": "main_nav",
@@ -928,6 +840,15 @@
           ],
           "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
           "ax_example": "link: User Account Log In Button"
+        },
+        {
+          "type": "cookie_consent",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "accept|agree|allow all|allow cookies|got it|aceptar|aceitar|accepter|akzeptieren|zustimmen|同意|принять|согласен|permitir",
+          "ax_example": "button: Accept All Cookies"
         }
       ]
     },
@@ -1002,51 +923,6 @@
       ]
     },
     {
-      "id": "ebay",
-      "screenshot": "screenshots/ebay.png",
-      "final_url": "https://www.ebay.com/",
-      "title": "Electronics, Cars, Fashion, Collectibles \u0026 More | eBay",
-      "actions": [
-        {
-          "type": "search_input",
-          "roles": [
-            "searchbox",
-            "textbox",
-            "combobox"
-          ],
-          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
-          "ax_example": "combobox: Select a category for search"
-        },
-        {
-          "type": "search_submit",
-          "roles": [
-            "link",
-            "button"
-          ],
-          "name_regex": "^(search|go|find|buscar|pesquisar|busca|rechercher|suchen|найти|поиск|搜索|百度一下|検索)$|google search|search button|submit search",
-          "ax_example": "button: Search"
-        },
-        {
-          "type": "cart",
-          "roles": [
-            "link",
-            "button"
-          ],
-          "name_regex": "cart([^a-z]|$)|basket|\\bbag\\b|carrito|cesta|sacola|carrinho|bolsa|panier|warenkorb|корзин|购物车|カート|trolley",
-          "ax_example": "link: Your shopping cart contains 0 items"
-        },
-        {
-          "type": "login",
-          "roles": [
-            "link",
-            "button"
-          ],
-          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
-          "ax_example": "link: Sign in"
-        }
-      ]
-    },
-    {
       "id": "medium",
       "screenshot": "screenshots/medium.png",
       "final_url": "https://medium.com/",
@@ -1078,17 +954,6 @@
       "final_url": "https://www.bbc.com/",
       "title": "BBC Home | Breaking News, World News, US News, Sports, Business, Innovation, Climate, Culture, Travel, Video \u0026 Audio",
       "actions": [
-        {
-          "type": "search_input",
-          "roles": [
-            "searchbox",
-            "textbox",
-            "combobox"
-          ],
-          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
-          "ax_missing": true,
-          "ax_example": "InlineTextBox: Elephants join search for"
-        },
         {
           "type": "login",
           "roles": [
@@ -1305,6 +1170,43 @@
       ]
     },
     {
+      "id": "booking",
+      "screenshot": "screenshots/booking.png",
+      "final_url": "https://www.booking.com/?chal_t=1796963565150\u0026force_referer=",
+      "title": "Booking.com | Official site | The best hotels, flights, car rentals \u0026 accommodations",
+      "actions": [
+        {
+          "type": "login",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
+          "ax_example": "link: Sign in"
+        },
+        {
+          "type": "signup",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "sign ?up|register|create (an |your |a )?(free )?account|join|get started|regist|crear (una )?cuenta|crea tu cuenta|cadastr|criar (uma )?conta|inscri|registrieren|注册|зарегистр|регистрац|新規登録",
+          "ax_example": "link: Register"
+        },
+        {
+          "type": "language_or_region",
+          "roles": [
+            "button",
+            "link",
+            "combobox",
+            "menuitem"
+          ],
+          "name_regex": "language|idioma|region|regi[oó]n|country|pa[ií]s|locale|ship to|deliver to|english|espa[nñ]ol|portugu[eê]s|deutsch|fran[cç]ais|语言|言語|язык",
+          "ax_example": "button: Language: English (US)"
+        }
+      ]
+    },
+    {
       "id": "nvidia",
       "screenshot": "screenshots/nvidia.png",
       "final_url": "https://www.nvidia.com/es-la/",
@@ -1391,17 +1293,6 @@
       "title": "Bloomberg Latin America",
       "actions": [
         {
-          "type": "search_input",
-          "roles": [
-            "searchbox",
-            "textbox",
-            "combobox"
-          ],
-          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
-          "ax_missing": true,
-          "ax_example": "button: Search"
-        },
-        {
           "type": "login",
           "roles": [
             "link",
@@ -1454,52 +1345,6 @@
           ],
           "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
           "ax_example": "button: Puedes registrarte, iniciar sesión o ver más información sobre tu cuenta."
-        },
-        {
-          "type": "search_submit",
-          "roles": [
-            "link",
-            "button"
-          ],
-          "name_regex": "^(search|go|find|buscar|pesquisar|busca|rechercher|suchen|найти|поиск|搜索|百度一下|検索)$|google search|search button|submit search",
-          "ax_missing": true,
-          "ax_example": "StaticText: Buscar"
-        }
-      ]
-    },
-    {
-      "id": "temu",
-      "screenshot": "screenshots/temu.png",
-      "final_url": "https://www.temu.com/",
-      "title": "Temu Colombia | Explore the Latest Clothing, Beauty, Home, Jewelry \u0026 More",
-      "actions": [
-        {
-          "type": "search_input",
-          "roles": [
-            "searchbox",
-            "textbox",
-            "combobox"
-          ],
-          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
-          "ax_example": "searchbox: Search box. You can double-click to enter a search term and search on Temu."
-        },
-        {
-          "type": "cart",
-          "roles": [
-            "link",
-            "button"
-          ],
-          "name_regex": "cart([^a-z]|$)|basket|\\bbag\\b|carrito|cesta|sacola|carrinho|bolsa|panier|warenkorb|корзин|购物车|カート|trolley",
-          "ax_example": "button: 0 items in your cart"
-        },
-        {
-          "type": "login",
-          "roles": [
-            "link",
-            "button"
-          ],
-          "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
-          "ax_example": "button: Sign in / Register Orders \u0026 Account"
         }
       ]
     },
@@ -1772,17 +1617,6 @@
       "title": "Sitio web oficial de Nike. Nike XL",
       "actions": [
         {
-          "type": "search_input",
-          "roles": [
-            "searchbox",
-            "textbox",
-            "combobox"
-          ],
-          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
-          "ax_missing": true,
-          "ax_example": "link: Buscar tienda"
-        },
-        {
           "type": "login",
           "roles": [
             "link",
@@ -1809,6 +1643,16 @@
       "title": "globo.com - Absolutamente tudo sobre notícias, esportes e entretenimento",
       "actions": [
         {
+          "type": "search_input",
+          "roles": [
+            "searchbox",
+            "textbox",
+            "combobox"
+          ],
+          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
+          "ax_example": "textbox: o que você procura?"
+        },
+        {
           "type": "login",
           "roles": [
             "link",
@@ -1822,7 +1666,7 @@
           "roles": [
             "link"
           ],
-          "name_regex": "^(Página inicial globo\\.com|Todos os Sites|Princípios editoriais|Termo de uso|Política de privacidade|Minha conta|Anuncie conosco|G 1|O Globo|Jornal Valor Econômico|G E|Globoplay)$",
+          "name_regex": "^(Página inicial globo\\.com|Ir para menu|Ir para conteúdo principal|Ir para rodapé|Todos os Sites|Princípios editoriais|Termo de uso|Política de privacidade|Minha conta|Anuncie conosco|G 1|O Globo)$",
           "min_count": 3,
           "ax_example": "link: Página inicial globo.com"
         }
@@ -1834,17 +1678,6 @@
       "final_url": "https://www.olx.com.br/",
       "title": "OLX - O Maior Site de Compra e Venda do Brasil",
       "actions": [
-        {
-          "type": "search_input",
-          "roles": [
-            "searchbox",
-            "textbox",
-            "combobox"
-          ],
-          "name_regex": "search|buscar|busca|pesquis|recherch|suche|поиск|найти|搜索|搜|検索|looking for|buscador|help you find|what are you|what do you|query|keyword|qu[eé] (est[aá]s )?busc|encontrar|procura",
-          "ax_missing": true,
-          "ax_example": "tab: Pesquisas Populares"
-        },
         {
           "type": "login",
           "roles": [
@@ -1979,6 +1812,15 @@
           ],
           "name_regex": "log ?in|sign ?in|iniciar sesi|inicia sesi|ingresar|ingresa|acceder|entrar|connexion|se connecter|anmelden|einloggen|войти|登录|登入|ログイン|my account|mi cuenta|minha conta|tu cuenta|mon compte",
           "ax_example": "button: Iniciar sesión"
+        },
+        {
+          "type": "cookie_consent",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name_regex": "accept|agree|allow all|allow cookies|got it|aceptar|aceitar|accepter|akzeptieren|zustimmen|同意|принять|согласен|permitir",
+          "ax_example": "button: Aceptar"
         }
       ]
     },
@@ -2023,7 +1865,7 @@
             "button"
           ],
           "name_regex": "accept|agree|allow all|allow cookies|got it|aceptar|aceitar|accepter|akzeptieren|zustimmen|同意|принять|согласен|permitir",
-          "ax_example": "button: Accept all"
+          "ax_example": "button: Aceptar todas"
         }
       ]
     },

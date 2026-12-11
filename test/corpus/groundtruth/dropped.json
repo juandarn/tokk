@@ -1,13 +1,11 @@
 {
-  "adobe": [
+  "aliexpress": [
     {
-      "type": "login",
+      "type": "search_submit",
       "reason": "not present in the AX tree and no clickable text matched"
-    },
-    {
-      "type": "main_nav",
-      "reason": "only 0 links under navigation/banner landmarks"
-    },
+    }
+  ],
+  "apple": [
     {
       "type": "search_input",
       "reason": "not present in the AX tree and no clickable text matched"
@@ -35,6 +33,10 @@
   ],
   "baidu": [
     {
+      "type": "search_input",
+      "reason": "not present in the AX tree and no clickable text matched"
+    },
+    {
       "type": "main_nav",
       "reason": "only 0 links under navigation/banner landmarks"
     }
@@ -53,9 +55,25 @@
       "reason": "only 0 links under navigation/banner landmarks"
     }
   ],
+  "bbc": [
+    {
+      "type": "search_input",
+      "reason": "not present in the AX tree and no clickable text matched"
+    }
+  ],
   "bing": [
     {
+      "type": "login",
+      "reason": "not present in the AX tree and no clickable text matched"
+    },
+    {
       "type": "search_submit",
+      "reason": "not present in the AX tree and no clickable text matched"
+    }
+  ],
+  "bloomberg": [
+    {
+      "type": "search_input",
       "reason": "not present in the AX tree and no clickable text matched"
     }
   ],
@@ -65,7 +83,7 @@
       "reason": "not present in the AX tree and no clickable text matched"
     }
   ],
-  "globo": [
+  "github": [
     {
       "type": "search_input",
       "reason": "not present in the AX tree and no clickable text matched"
@@ -97,6 +115,10 @@
   ],
   "microsoft": [
     {
+      "type": "search_input",
+      "reason": "not present in the AX tree and no clickable text matched"
+    },
+    {
       "type": "cart",
       "reason": "not present in the AX tree and no clickable text matched"
     }
@@ -123,6 +145,10 @@
   ],
   "nike": [
     {
+      "type": "search_input",
+      "reason": "not present in the AX tree and no clickable text matched"
+    },
+    {
       "type": "cart",
       "reason": "not present in the AX tree and no clickable text matched"
     }
@@ -133,10 +159,32 @@
       "reason": "not present in the AX tree and no clickable text matched"
     }
   ],
+  "olx-br": [
+    {
+      "type": "search_input",
+      "reason": "not present in the AX tree and no clickable text matched"
+    }
+  ],
+  "reddit": [
+    {
+      "type": "search_input",
+      "reason": "not present in the AX tree and no clickable text matched"
+    }
+  ],
   "roblox": [
     {
       "type": "main_nav",
       "reason": "only 0 links under navigation/banner landmarks"
+    }
+  ],
+  "samsung": [
+    {
+      "type": "search_input",
+      "reason": "not present in the AX tree and no clickable text matched"
+    },
+    {
+      "type": "login",
+      "reason": "not present in the AX tree and no clickable text matched"
     }
   ],
   "theguardian": [
@@ -151,9 +199,25 @@
       "reason": "not present in the AX tree and no clickable text matched"
     }
   ],
+  "wordpress-org": [
+    {
+      "type": "search_input",
+      "reason": "not present in the AX tree and no clickable text matched"
+    }
+  ],
   "yahoo": [
     {
+      "type": "login",
+      "reason": "not present in the AX tree and no clickable text matched"
+    },
+    {
       "type": "search_submit",
+      "reason": "not present in the AX tree and no clickable text matched"
+    }
+  ],
+  "yandex": [
+    {
+      "type": "search_input",
       "reason": "not present in the AX tree and no clickable text matched"
     }
   ]
