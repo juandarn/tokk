@@ -48,7 +48,7 @@ func shortSock(t *testing.T) string {
 func tokk(t *testing.T, sock string, args ...string) (exit int, stdout, stderr string) {
 	t.Helper()
 	cmd := exec.Command(binary, args...)
-	cmd.Env = append(os.Environ(), "TOKK_ADDR="+sock)
+	cmd.Env = append(os.Environ(), "TOKK_ADDR="+sock, "TOKK_NO_AUTOSTART=1")
 	var out, errb bytes.Buffer
 	cmd.Stdout, cmd.Stderr = &out, &errb
 	err := cmd.Run()
@@ -74,8 +74,9 @@ func TestBinaryExitCodes(t *testing.T) {
 		{"version", []string{"--version"}, 0, "tokk 0.1.0-m1 (schema v1)\n"},
 		{"unknown subcommand", []string{"dance"}, 2, `{"v":1,"status":"invalid_input","reason":"unknown_subcommand","message":"unknown subcommand \"dance\"; valid: read, daemon run"}` + "\n"},
 		{"unknown flag", []string{"read", "--bogus", "https://a.com"}, 2, `{"v":1,"status":"invalid_input","reason":"unknown_flag","message":"flag provided but not defined: -bogus"}` + "\n"},
-		{"daemon without run", []string{"daemon"}, 2, `{"v":1,"status":"invalid_input","reason":"usage","message":"usage: tokk daemon run"}` + "\n"},
-		{"daemon run with extra argument", []string{"daemon", "run", "now"}, 2, `{"v":1,"status":"invalid_input","reason":"usage","message":"usage: tokk daemon run"}` + "\n"},
+		{"daemon without run", []string{"daemon"}, 2, `{"v":1,"status":"invalid_input","reason":"usage","message":"usage: tokk daemon run|stop"}` + "\n"},
+		{"daemon run with extra argument", []string{"daemon", "run", "now"}, 2, `{"v":1,"status":"invalid_input","reason":"usage","message":"usage: tokk daemon run|stop"}` + "\n"},
+		{"daemon stop with extra argument", []string{"daemon", "stop", "now"}, 2, `{"v":1,"status":"invalid_input","reason":"usage","message":"usage: tokk daemon run|stop"}` + "\n"},
 		{"daemon down", []string{"read", "--mode", "outline", "https://a.com"}, 6, `{"v":1,"status":"daemon_error","reason":"not_running","message":"daemon not reachable at ` + sock + `…`},
 	}
 	for _, tt := range tests {
@@ -211,7 +212,7 @@ func TestFormatFollowsTheTerminal(t *testing.T) {
 		args = []string{"-qec", binary + " read https://a.com", "/dev/null"}
 	}
 	cmd := exec.Command(script, args...)
-	cmd.Env = append(os.Environ(), "TOKK_ADDR="+sock)
+	cmd.Env = append(os.Environ(), "TOKK_ADDR="+sock, "TOKK_NO_AUTOSTART=1")
 	out, err := cmd.Output()
 	if err != nil {
 		t.Fatalf("script: %v", err)
