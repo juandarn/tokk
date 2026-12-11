@@ -24,6 +24,8 @@ func readinessRoutes(mux *http.ServeMux) {
 		"blocking-script": `<h1>Above</h1><script src="/stuck-asset"></script><h1>Below</h1>`,
 		// A blank document that renders after the page already looks quiet.
 		"late-render": `<script>setTimeout(() => { document.body.innerHTML = '<h1>Rendered late</h1>' }, 1500)</script>`,
+		// A client-rendered page that needs longer than both caps: only the budget ends the wait.
+		"slow-render": `<script>setTimeout(() => { document.body.innerHTML = '<h1>Rendered slowly</h1>' }, 8000)</script>`,
 		// Normal sites keep a request open and a ticker running after load.
 		"long-poll": `<h1>Chat</h1><button>Send</button><script>addEventListener('load', () => fetch('/stuck-asset'))</script>`,
 		"ticker":    `<h1>Prices</h1><button>Later</button><div id="t"></div><script>setInterval(() => { t.textContent = performance.now() }, 50)</script>`,
@@ -55,6 +57,7 @@ func TestReadReturnsWhatLoadedWhenThePageNeverSettles(t *testing.T) {
 		{"parser blocking script", "/ready/blocking-script", notSettled, above, nil},
 		{"budget ends after the commit", "/ready/blocking-script", notSettled, above, []string{"--timeout", "2"}},
 		{"renders after a delay", "/ready/late-render", "", `[{"role":"heading","name":"Rendered late","level":1}]`, nil},
+		{"renders after both caps", "/ready/slow-render", "", `[{"role":"heading","name":"Rendered slowly","level":1}]`, nil},
 		{"long poll is not unsettled", "/ready/long-poll", "", `[{"role":"heading","name":"Chat","level":1},{"role":"button","name":"Send"}]`, nil},
 		{"ticker is not unsettled", "/ready/ticker", "", `[{"role":"heading","name":"Prices","level":1},{"role":"button","name":"Later"}]`, nil},
 	}
@@ -97,13 +100,13 @@ func TestReadNeverReturnsAnEmptyOutlineAsOK(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.reason, func(t *testing.T) {
 			target := site.URL + tt.path
-			exit, stdout, stderr := readOutline(t, target)
+			exit, stdout, stderr := readOutline(t, target, "--timeout", "2")
 			want := failedJSON(tt.reason, tt.message, target)
 			if exit != 1 || stdout != want || stderr != "tokk: failed: "+tt.message+"\n" {
 				t.Fatalf("exit=%d\n stdout=%s\nwant   =%s\n stderr=%q", exit, stdout, want, stderr)
 			}
 			id := openSession(t)
-			exit, stdout, _ = tokk(t, "read", "-s", id, target)
+			exit, stdout, _ = tokk(t, "read", "-s", id, "--timeout", "2", target)
 			want = fmt.Sprintf(`{"v":1,"status":"failed","reason":%q,"message":%q,"url":%q,"session":%q}`+"\n", tt.reason, tt.message, target, id)
 			if exit != 1 || stdout != want {
 				t.Fatalf("session: exit=%d\n stdout=%s\nwant   =%s", exit, stdout, want)
@@ -150,13 +153,13 @@ func TestAClickOnAPageWithALongPollIsSettled(t *testing.T) {
 func TestActThatEndsOnAnEmptyPageIsNotOK(t *testing.T) {
 	blank := site.URL + "/ready/blank"
 	id := openSession(t)
-	exit, stdout := act(t, id, "["+gotoStep("/ready/blank")+"]")
+	exit, stdout := act(t, id, "["+gotoStep("/ready/blank")+"]", "--timeout", "2")
 	wantAct(t, exit, stdout, 1, fmt.Sprintf(`{"v":1,"status":"failed","reason":"empty_page","message":"the document has no content","session":%q,"change":"outline","steps":%s,"notes":[],"truncated":false,"page":{"url":%q,"outline":[]}}`,
 		id, okSteps("goto"), blank))
 
 	// A click that ran must not read as "nothing happened": the act is partial.
 	id = enter(t, "/ready/to-blank")
-	exit, stdout = act(t, id, `[{"click":"Go"}]`)
+	exit, stdout = act(t, id, `[{"click":"Go"}]`, "--timeout", "4")
 	wantAct(t, exit, stdout, 8, fmt.Sprintf(`{"v":1,"status":"partial","reason":"empty_page","message":"the document has no content","session":%q,"change":"outline","steps":%s,"notes":[],"truncated":false,"page":{"url":%q,"outline":[]}}`,
 		id, okSteps("click"), blank))
 }
