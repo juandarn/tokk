@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Shop</title></head>
+<body>
+  <nav aria-label="Main">
+    <a href="/home">Home</a>
+  </nav>
+  <main>
+    <h1>Summer Sale</h1>
+    <input type="search" aria-label="Search products" placeholder="Search">
+    <label for="email">Email address</label>
+    <input id="email" type="text">
+    <button>Add to cart</button>
+    <button>Pay now</button>
+    <button style="display:none">Secret hidden</button>
+    <button aria-hidden="true">Aria hidden</button>
+    <button hidden>Attr hidden</button>
+    <div style="visibility:hidden"><button>Invisible</button></div>
+    <img src="x.png" alt="Product photo">
+    <div id="host"></div>
+  </main>
+  <script>
+    const root = document.getElementById('host').attachShadow({mode: 'open'});
+    root.innerHTML = '<button>Shadow buy</button>';
+  </script>
+</body>
+</html>
