@@ -89,6 +89,14 @@ flowchart LR
 - **Idle exit**: the daemon exits on its own if, during `daemon_idle_ttl` (config, default 15 min), there are no sessions, no held requests, no approvals in `queued`, `waiting`, `open_detached`, `approved_detached` or `executing`, and the retention markers are already persisted. The markers live in the ledger (section 8), not only in memory, so they survive the exit. It exits with code 0 and launchd does not restart it.
 
 ### Daemon lifecycle
+**Interim auto-start (until launchd socket activation lands).** The statements below about launchd owning the daemon describe the target. Until then the client starts the daemon itself, so a fresh machine runs `tokk read <url>` with no setup:
+- When the socket is absent or refuses connections, the client spawns `tokk daemon run` detached (own session, stdin from `/dev/null`, stdout and stderr appended to `daemon.log` in the 0700 runtime directory) and waits for the socket to accept a connection, polling with a bounded backoff. It then retries the request once.
+- The daemon holds an exclusive `flock` on `daemon.pid` for its whole life and writes its PID there. The lock, not the PID, proves a daemon is alive, so a recycled PID is never signalled. A daemon removes the file on a clean exit.
+- Clients starting at once serialize on `daemon.lock` (also an `flock`, in the runtime directory). The loser finds the daemon reachable when the winner releases it, so exactly one daemon starts.
+- If the daemon exits while starting, or is not reachable within `TOKK_AUTOSTART_TIMEOUT` (default 15 s), the client answers `daemon_error` (6) with reason `autostart_failed` and the log path in `message`. A runtime directory that is not a 0700 directory of the current user is also `autostart_failed`, and nothing is written into it.
+- Opt-out: `TOKK_NO_AUTOSTART=1` restores the plain `not_running` answer. There is no config key yet because there is no config file.
+- `tokk daemon stop` reads `daemon.pid`, sends SIGTERM and waits for the daemon to release the lock. With nothing running it answers `daemon_error` (6) `not_running` and removes a stale pid file and dead socket; if the daemon does not exit within `TOKK_STOP_TIMEOUT` (default 15 s) the reason is `stop_failed`.
+
 ```mermaid
 stateDiagram-v2
     [*] --> Off
@@ -135,6 +143,7 @@ tokk read --mode help [--topic steps|modes|errors]
 
 # Sessions and daemon
 tokk session list | show <id> | close <id>
+tokk daemon run | stop                                          # run is the daemon itself; stop reads daemon.pid and sends SIGTERM (interim auto-start, see Daemon lifecycle)
 tokk daemon install | uninstall | status | rotate-token       # host only, installed by the human (the agent has no OS permissions to do it)
 tokk --help | --version
 ```
@@ -228,7 +237,7 @@ The agent must read `status` in the JSON first; the exit code is a summary. Code
 |---|---|
 | `failed` | `dns`, `connection_refused`, `tls`, `timeout`, `network_error` (any other navigation error), `http_<status>` (main document answered 400 to 599), `response_too_large`, `browser_unavailable`, `outline_failed` |
 | `invalid_input` | `missing_subcommand`, `unknown_subcommand`, `usage`, `unknown_flag`, `missing_flag_value`, `bad_flag_value`, `missing_url`, `too_many_urls`, `invalid_url`, `unsupported_scheme`, `unknown_command`, `unsupported_mode`, `unsupported_format`, `bad_page`, `empty_message`, `malformed_message`, `version_mismatch` |
-| `daemon_error` | `not_running`, `no_reply`, `bad_reply`, `version_mismatch`, `bad_address`, `browser_relaunch_failed` |
+| `daemon_error` | `not_running`, `no_reply`, `bad_reply`, `version_mismatch`, `bad_address`, `browser_relaunch_failed`, `autostart_failed`, `stop_failed` |
 
 **Outline names.** Links and buttons with no text are named from their `title`, a titled descendant, an svg `<title>`, and (links only) the target's host and path. Interactive elements that stay nameless are left out and counted in `"unnamed": N` (present only when above zero).
 
@@ -828,7 +837,7 @@ Runtime (socket, created by launchd or the installer; section 2)
   $TMPDIR/tokk-<uid>/       # single-user case on macOS, 0700, socket 0600 ($XDG_RUNTIME_DIR/tokk on Linux); the plist uses the already resolved absolute path
   127.0.0.1:<port>          # only with TCP enabled: second named socket of the plist, fd 4 (the Unix socket is fd 3)
 ```
-There is no `daemon.lock` and no `daemon.pid`: launchd guarantees the single instance. The `look` PNGs are not stored in the state: the CLI writes them in the agent's environment (section 3).
+With launchd there is no `daemon.lock` and no `daemon.pid`: launchd guarantees the single instance. Until then, the auto-start files `daemon.pid`, `daemon.lock` and `daemon.log` live next to the socket (Daemon lifecycle, section 2). The `look` PNGs are not stored in the state: the CLI writes them in the agent's environment (section 3).
 - Permissions `0600` on files and `0700` on directories: they contain logged-in sessions.
 - `log.jsonl` is append-only: writing a step is O(1). It **redacts by default**: it only stores the field types from the allowed list (date, number of guests, search text, selects); the rest is not stored and sensitive ones (section 3) stay as the field name and `"redacted"`. Recovery reports what was not stored as lost.
 - The contexts of `--jobs` log under `$XDG_STATE_HOME/tokk/jobs/<id>/`. A job **keeps its context only in `queued`, `waiting`, `open_detached`, `approved_detached`, `executing` or `completed`; any other final state closes it** (also if the job is promoted to an `s_` session). A `completed` job closes its context when it moves to `forgotten` (T42 or T58). A job that keeps it becomes an implicit session and its directory moves to `sessions/<s_id>/` with an `s_` id (section 9), so that recovery and `session close` find it.
