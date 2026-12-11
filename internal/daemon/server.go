@@ -9,6 +9,7 @@ import (
 	"net"
 	"net/url"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/juandarn/tokk/internal/protocol"
@@ -32,6 +33,7 @@ type Server struct {
 	reader  Reader
 	slots   chan struct{} // semaphore bounding concurrent reads
 	onQueue func()        // test hook: a read is waiting for a free slot
+	fatal   atomic.Pointer[error]
 }
 
 // New returns a Server backed by r.
@@ -48,14 +50,24 @@ const MaxConcurrentReads = 4
 const PageSize = 60
 
 // Serve accepts connections on l until ctx is cancelled, then closes l and
-// waits for in-flight requests.
+// drains in-flight requests. A fatal reader error stops it with that error.
 func (s *Server) Serve(ctx context.Context, l net.Listener) error {
-	// AfterFunc starts no goroutine unless ctx is cancelled, so returning
-	// early on an Accept error leaks nothing.
+	sctx, halt := context.WithCancelCause(ctx)
+	defer halt(nil)
 	defer l.Close()
-	defer context.AfterFunc(ctx, func() { l.Close() })()
+	// AfterFunc starts no goroutine unless sctx is cancelled, so returning
+	// early on an Accept error leaks nothing.
+	defer context.AfterFunc(sctx, func() { l.Close() })()
 	var wg sync.WaitGroup
-	defer wg.Wait()
+	err := s.acceptLoop(sctx, l, &wg, halt)
+	wg.Wait()
+	if cause := context.Cause(sctx); errors.Is(cause, ErrFatal) {
+		return cause
+	}
+	return err
+}
+
+func (s *Server) acceptLoop(ctx context.Context, l net.Listener, wg *sync.WaitGroup, halt context.CancelCauseFunc) error {
 	var delay time.Duration
 	for {
 		c, err := l.Accept()
@@ -79,12 +91,12 @@ func (s *Server) Serve(ctx context.Context, l net.Listener) error {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			s.handle(ctx, c)
+			s.handle(ctx, c, halt)
 		}()
 	}
 }
 
-func (s *Server) handle(ctx context.Context, c net.Conn) {
+func (s *Server) handle(ctx context.Context, c net.Conn, halt context.CancelCauseFunc) {
 	defer c.Close()
 	_ = c.SetDeadline(time.Now().Add(connTimeout))
 	var req protocol.Request
@@ -100,6 +112,9 @@ func (s *Server) handle(ctx context.Context, c net.Conn) {
 		resp = s.dispatch(ctx, req)
 	}
 	_ = protocol.Encode(c, resp)
+	if p := s.fatal.Load(); p != nil {
+		halt(*p)
+	}
 }
 
 func fail(status, reason, msg string) protocol.Response {
@@ -148,6 +163,10 @@ func (s *Server) dispatch(ctx context.Context, req protocol.Request) protocol.Re
 			resp.Reason, resp.Message = pe.Reason, pe.Message
 		}
 		resp.URL = res.URL
+		if errors.Is(err, ErrFatal) {
+			resp.Status = protocol.StatusDaemonError
+			s.fatal.CompareAndSwap(nil, &err)
+		}
 		return resp
 	}
 	return paginate(res, req.Page)

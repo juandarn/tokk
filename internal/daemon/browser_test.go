@@ -3,6 +3,7 @@ package daemon_test
 import (
 	"bytes"
 	"context"
+	"errors"
 	"fmt"
 	"net"
 	"net/http"
@@ -12,6 +13,8 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"sync/atomic"
+	"syscall"
 	"testing"
 	"time"
 
@@ -27,6 +30,9 @@ var (
 	sockAddr    string // empty when there is no Chrome
 	testBrowser *daemon.Browser
 	hang        = make(chan struct{}) // closed at exit to release /hang handlers
+	hangEntered = make(chan struct{}, 1)
+	onceEntered = make(chan struct{}, 1)
+	onceCalls   atomic.Int32 // reset by the test that uses /once
 )
 
 // TestMain starts a real Chromium behind a daemon on a temp socket, once for
@@ -49,7 +55,24 @@ func TestMain(m *testing.M) {
 	mux.HandleFunc("/redirect", func(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, r.URL.Query().Get("to"), http.StatusFound)
 	})
-	mux.HandleFunc("/hang", func(w http.ResponseWriter, r *http.Request) { <-hang })
+	mux.HandleFunc("/hang", func(w http.ResponseWriter, r *http.Request) {
+		select {
+		case hangEntered <- struct{}{}:
+		default:
+		}
+		<-hang
+	})
+	// /once blocks the first request it gets until the browser goes away, and
+	// serves every later one normally.
+	mux.HandleFunc("/once", func(w http.ResponseWriter, r *http.Request) {
+		if onceCalls.Add(1) == 1 {
+			onceEntered <- struct{}{}
+			<-r.Context().Done()
+			return
+		}
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		fmt.Fprint(w, "<!doctype html><h1>Back</h1>")
+	})
 	mux.HandleFunc("/links", func(w http.ResponseWriter, r *http.Request) {
 		n, _ := strconv.Atoi(r.URL.Query().Get("n"))
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
@@ -244,6 +267,139 @@ func TestReadOutlineTimesOutWithReasonTimeout(t *testing.T) {
 	want := failedJSON("timeout", "page did not load within 1s", target)
 	if exit != 1 || stdout != want || stderr != "tokk: failed: page did not load within 1s\n" {
 		t.Fatalf("exit=%d\n stdout=%s\nwant   =%s\n stderr=%q", exit, stdout, want, stderr)
+	}
+}
+
+func kill(t *testing.T, pid int) {
+	t.Helper()
+	if err := syscall.Kill(pid, syscall.SIGKILL); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestReadSucceedsAfterTheBrowserIsKilledBetweenReads(t *testing.T) {
+	target := site.URL + "/shop.html"
+	exit, before, _ := readOutline(t, target)
+	if exit != 0 {
+		t.Fatalf("first read exit=%d %s", exit, before)
+	}
+	oldPID := testBrowser.PID()
+	kill(t, oldPID)
+
+	exit, after, stderr := readOutline(t, target)
+	if exit != 0 || after != before || stderr != "" {
+		t.Fatalf("read after kill: exit=%d stderr=%q\n got =%s\nwant=%s", exit, stderr, after, before)
+	}
+	if newPID := testBrowser.PID(); newPID == oldPID {
+		t.Fatalf("browser was not relaunched, pid still %d", oldPID)
+	}
+}
+
+func TestReadSucceedsWhenTheBrowserDiesMidRequest(t *testing.T) {
+	target := site.URL + "/once"
+	onceCalls.Store(0)
+	type result struct {
+		exit           int
+		stdout, stderr string
+	}
+	done := make(chan result, 1)
+	go func() {
+		exit, stdout, stderr := readOutline(t, target)
+		done <- result{exit, stdout, stderr}
+	}()
+	select {
+	case <-onceEntered:
+	case <-time.After(10 * time.Second):
+		t.Fatal("the request never reached the page")
+	}
+	oldPID := testBrowser.PID()
+	kill(t, oldPID)
+	select {
+	case r := <-done:
+		want := `{"v":1,"status":"ok","url":"` + target + `","outline":[{"role":"heading","name":"Back","level":1}],"tokens":11}` + "\n"
+		if r.exit != 0 || r.stdout != want || r.stderr != "" {
+			t.Fatalf("exit=%d\n stdout=%s\nwant   =%s\n stderr=%q", r.exit, r.stdout, want, r.stderr)
+		}
+	case <-time.After(30 * time.Second):
+		t.Fatal("the request did not recover from the browser dying")
+	}
+	if testBrowser.PID() == oldPID {
+		t.Fatal("browser was not relaunched")
+	}
+}
+
+func TestOutlineStopsWhenTheRequestContextIsCancelled(t *testing.T) {
+	if testBrowser == nil {
+		t.Skip("no Chrome/Chromium found")
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	type result struct{ err error }
+	done := make(chan result, 1)
+	go func() {
+		_, err := testBrowser.Outline(ctx, site.URL+"/hang")
+		done <- result{err}
+	}()
+	select {
+	case <-hangEntered:
+	case <-time.After(10 * time.Second):
+		t.Fatal("the request never reached the page")
+	}
+	cancel()
+	select {
+	case r := <-done:
+		if r.err == nil {
+			t.Fatal("Outline succeeded after its context was cancelled")
+		}
+	case <-time.After(10 * time.Second):
+		t.Fatal("Outline ignored the cancelled request context")
+	}
+}
+
+func TestDaemonErrorWhenTheBrowserCannotBeRelaunched(t *testing.T) {
+	if testBrowser == nil {
+		t.Skip("no Chrome/Chromium found")
+	}
+	br, err := daemon.NewBrowser()
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = br.Close() })
+	dir, err := os.MkdirTemp("/tmp", "tk")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { os.RemoveAll(dir) })
+	sock := filepath.Join(dir, "tokk.sock")
+	l, err := socket.Listen(sock)
+	if err != nil {
+		t.Fatal(err)
+	}
+	served := make(chan error, 1)
+	go func() { served <- daemon.New(br).Serve(context.Background(), l) }()
+
+	br.FailRelaunch(errors.New("chrome binary vanished"))
+	kill(t, br.PID())
+
+	var out, errb bytes.Buffer
+	env := func(k string) string {
+		if k == "TOKK_ADDR" {
+			return sock
+		}
+		return ""
+	}
+	exit := client.Run([]string{"read", site.URL + "/shop.html"}, env, &out, &errb)
+	want := `{"v":1,"status":"daemon_error","reason":"browser_relaunch_failed","message":"browser died and could not be relaunched: launch browser: chrome binary vanished","url":"` + site.URL + `/shop.html"}` + "\n"
+	if exit != 6 || out.String() != want {
+		t.Fatalf("exit=%d\n stdout=%s\nwant   =%s", exit, out.String(), want)
+	}
+	select {
+	case err := <-served:
+		if !errors.Is(err, daemon.ErrFatal) {
+			t.Fatalf("Serve returned %v, want ErrFatal so the process exits non-zero", err)
+		}
+	case <-time.After(10 * time.Second):
+		t.Fatal("daemon kept serving after an unrecoverable browser failure")
 	}
 }
 
