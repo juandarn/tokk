@@ -5,32 +5,41 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"reflect"
 	"testing"
+	"time"
 
 	"github.com/juandarn/tokk/internal/protocol"
 	"github.com/juandarn/tokk/internal/socket"
 )
 
+// fakeReader stands in for the browser, which is a process boundary here.
 type fakeReader struct {
 	nodes []protocol.Node
 	err   error
-	got   string
+	calls []string
 }
 
 func (f *fakeReader) Outline(_ context.Context, url string) ([]protocol.Node, error) {
-	f.got = url
+	f.calls = append(f.calls, url)
 	return f.nodes, f.err
 }
 
-func startServer(t *testing.T, r Reader) string {
+func sockPath(t *testing.T) string {
 	t.Helper()
+	// Unix socket paths are limited to ~104 bytes on macOS; t.TempDir is too long.
 	dir, err := os.MkdirTemp("/tmp", "tk")
 	if err != nil {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { os.RemoveAll(dir) })
-	path := filepath.Join(dir, "tokk.sock")
-	l, err := socket.Listen(path)
+	return filepath.Join(dir, "tokk.sock")
+}
+
+func startServer(t *testing.T, r Reader) string {
+	t.Helper()
+	path := sockPath(t)
+	l, err := socket.Listen(path) // returns once the socket accepts connections
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -41,86 +50,124 @@ func startServer(t *testing.T, r Reader) string {
 	return path
 }
 
-func roundTrip(t *testing.T, path string, req protocol.Request) protocol.Response {
+func send(t *testing.T, path string, raw string) protocol.Response {
 	t.Helper()
 	c, err := socket.Dial(path)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer c.Close()
-	if err := protocol.Encode(c, req); err != nil {
+	if _, err := c.Write([]byte(raw + "\n")); err != nil {
 		t.Fatal(err)
 	}
 	var resp protocol.Response
 	if err := protocol.Decode(c, &resp); err != nil {
-		t.Fatal(err)
+		t.Fatalf("decode response: %v", err)
 	}
 	return resp
 }
 
-func TestServeReadOutline(t *testing.T) {
-	f := &fakeReader{nodes: []protocol.Node{{Role: "button", Name: "Pay now"}}}
+func TestServeReadOutlineReturnsTheReaderOutline(t *testing.T) {
+	f := &fakeReader{nodes: []protocol.Node{{Role: "button", Name: "Pay now"}, {Role: "heading", Name: "Hi", Level: 1}}}
 	path := startServer(t, f)
-	resp := roundTrip(t, path, protocol.Request{V: 1, Cmd: "read", Mode: "outline", URL: "https://example.com/"})
-	if resp.Status != protocol.StatusOK || resp.V != 1 {
-		t.Fatalf("unexpected response %+v", resp)
+	got := send(t, path, `{"v":1,"cmd":"read","mode":"outline","url":"https://example.com/p"}`)
+	want := protocol.Response{
+		V: 1, Status: "ok", URL: "https://example.com/p",
+		Outline: []protocol.Node{{Role: "button", Name: "Pay now"}, {Role: "heading", Name: "Hi", Level: 1}},
+		// len(`[{"role":"button","name":"Pay now"},{"role":"heading","name":"Hi","level":1}]`) = 78 -> 19
+		Tokens: 19,
 	}
-	if len(resp.Outline) != 1 || resp.Outline[0].Name != "Pay now" {
-		t.Fatalf("outline %+v", resp.Outline)
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("\n got %+v\nwant %+v", got, want)
 	}
-	if resp.Tokens <= 0 {
-		t.Errorf("tokens = %d, want > 0", resp.Tokens)
-	}
-	if resp.URL != "https://example.com/" || f.got != resp.URL {
-		t.Errorf("url %q reader got %q", resp.URL, f.got)
+	if !reflect.DeepEqual(f.calls, []string{"https://example.com/p"}) {
+		t.Fatalf("reader calls = %v", f.calls)
 	}
 }
 
-func TestServeRejects(t *testing.T) {
+func TestServeEmptyOutlineIsAnEmptyListWithZeroTokens(t *testing.T) {
+	path := startServer(t, &fakeReader{nodes: nil})
+	got := send(t, path, `{"v":1,"cmd":"read","mode":"outline","url":"http://a.test/"}`)
+	want := protocol.Response{V: 1, Status: "ok", URL: "http://a.test/", Outline: []protocol.Node{}, Tokens: 0}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("\n got %#v\nwant %#v", got, want)
+	}
+}
+
+func TestServeRejectsInvalidRequests(t *testing.T) {
 	tests := []struct {
-		name string
-		req  protocol.Request
-		want string
+		name    string
+		raw     string
+		wantErr string
 	}{
-		{"unknown command", protocol.Request{V: 1, Cmd: "dance"}, protocol.StatusInvalidInput},
-		{"unsupported mode", protocol.Request{V: 1, Cmd: "read", Mode: "actions", URL: "https://a.com"}, protocol.StatusInvalidInput},
-		{"missing url", protocol.Request{V: 1, Cmd: "read", Mode: "outline"}, protocol.StatusInvalidInput},
-		{"file scheme", protocol.Request{V: 1, Cmd: "read", Mode: "outline", URL: "file:///etc/passwd"}, protocol.StatusInvalidInput},
+		{"unknown command", `{"v":1,"cmd":"dance"}`, `unknown command "dance"; valid: read`},
+		{"missing command", `{"v":1}`, `unknown command ""; valid: read`},
+		{"unsupported mode", `{"v":1,"cmd":"read","mode":"actions","url":"https://a.com"}`, `unsupported mode "actions"; valid: outline`},
+		{"missing mode", `{"v":1,"cmd":"read","url":"https://a.com"}`, `unsupported mode ""; valid: outline`},
+		{"missing url", `{"v":1,"cmd":"read","mode":"outline"}`, "url must be an absolute http or https URL"},
+		{"relative url", `{"v":1,"cmd":"read","mode":"outline","url":"/shop"}`, "url must be an absolute http or https URL"},
+		{"file scheme", `{"v":1,"cmd":"read","mode":"outline","url":"file:///etc/passwd"}`, "url must be an absolute http or https URL"},
+		{"javascript scheme", `{"v":1,"cmd":"read","mode":"outline","url":"javascript:alert(1)"}`, "url must be an absolute http or https URL"},
+		{"malformed json", `{nope`, "malformed message: invalid character 'n' looking for beginning of object key string"},
+		{"wrong protocol version", `{"v":2,"cmd":"read","mode":"outline","url":"https://a.com"}`, "unsupported protocol version 2"},
+		{"missing protocol version", `{"cmd":"read","mode":"outline","url":"https://a.com"}`, "unsupported protocol version 0"},
+		{"unknown field", `{"v":1,"cmd":"read","mode":"outline","url":"https://a.com","extra":1}`, `malformed message: json: unknown field "extra"`},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			path := startServer(t, &fakeReader{})
-			resp := roundTrip(t, path, tt.req)
-			if resp.Status != tt.want || resp.Error == "" {
-				t.Fatalf("got %+v", resp)
+			f := &fakeReader{}
+			path := startServer(t, f)
+			got := send(t, path, tt.raw)
+			want := protocol.Response{V: 1, Status: "invalid_input", Error: tt.wantErr}
+			if !reflect.DeepEqual(got, want) {
+				t.Fatalf("\n got %+v\nwant %+v", got, want)
+			}
+			if len(f.calls) != 0 {
+				t.Fatalf("browser must not be touched for an invalid request, calls = %v", f.calls)
 			}
 		})
 	}
 }
 
-func TestServeReaderFailure(t *testing.T) {
-	path := startServer(t, &fakeReader{err: errors.New("boom")})
-	resp := roundTrip(t, path, protocol.Request{V: 1, Cmd: "read", Mode: "outline", URL: "https://a.com"})
-	if resp.Status != protocol.StatusFailed || resp.Error == "" {
-		t.Fatalf("got %+v", resp)
+func TestServeReportsReaderFailureAsFailed(t *testing.T) {
+	path := startServer(t, &fakeReader{err: errors.New("navigate: net::ERR_CONNECTION_REFUSED")})
+	got := send(t, path, `{"v":1,"cmd":"read","mode":"outline","url":"http://127.0.0.1:1/"}`)
+	want := protocol.Response{V: 1, Status: "failed", Error: "navigate: net::ERR_CONNECTION_REFUSED"}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("\n got %+v\nwant %+v", got, want)
 	}
 }
 
-func TestServeBadJSON(t *testing.T) {
-	path := startServer(t, &fakeReader{})
-	c, err := socket.Dial(path)
+func TestServeKeepsServingAfterABadRequest(t *testing.T) {
+	path := startServer(t, &fakeReader{nodes: []protocol.Node{{Role: "main"}}})
+	if got := send(t, path, `{garbage`); got.Status != "invalid_input" {
+		t.Fatalf("bad request status = %q", got.Status)
+	}
+	got := send(t, path, `{"v":1,"cmd":"read","mode":"outline","url":"https://a.com"}`)
+	if got.Status != "ok" || len(got.Outline) != 1 {
+		t.Fatalf("daemon did not recover: %+v", got)
+	}
+}
+
+func TestServeStopsWhenContextIsCancelled(t *testing.T) {
+	path := sockPath(t)
+	l, err := socket.Listen(path)
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer c.Close()
-	if _, err := c.Write([]byte("{nope\n")); err != nil {
-		t.Fatal(err)
+	ctx, cancel := context.WithCancel(context.Background())
+	result := make(chan error, 1)
+	go func() { result <- New(&fakeReader{}).Serve(ctx, l) }()
+	cancel()
+	select {
+	case err := <-result:
+		if err != nil {
+			t.Fatalf("Serve returned %v, want nil on shutdown", err)
+		}
+	case <-time.After(5 * time.Second):
+		t.Fatal("Serve did not return after cancel")
 	}
-	var resp protocol.Response
-	if err := protocol.Decode(c, &resp); err != nil {
-		t.Fatal(err)
-	}
-	if resp.Status != protocol.StatusInvalidInput {
-		t.Fatalf("got %+v", resp)
+	if _, err := socket.Dial(path); err == nil {
+		t.Fatal("socket still accepts connections after shutdown")
 	}
 }

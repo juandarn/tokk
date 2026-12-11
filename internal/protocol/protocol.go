@@ -45,6 +45,26 @@ type Response struct {
 	Tokens  int    `json:"tokens,omitempty"`
 }
 
+// MarshalJSON makes a successful response always carry "outline" (never null
+// or absent, even when empty) and "tokens". Error responses omit both.
+func (r Response) MarshalJSON() ([]byte, error) {
+	if r.Status != StatusOK {
+		type plain Response
+		return json.Marshal(plain(r))
+	}
+	nodes := r.Outline
+	if nodes == nil {
+		nodes = []Node{}
+	}
+	return json.Marshal(struct {
+		V       int    `json:"v"`
+		Status  string `json:"status"`
+		URL     string `json:"url,omitempty"`
+		Outline []Node `json:"outline"`
+		Tokens  int    `json:"tokens"`
+	}{r.V, r.Status, r.URL, nodes, r.Tokens})
+}
+
 // Encode writes v as a single JSON document followed by a newline.
 func Encode(w io.Writer, v any) error {
 	return json.NewEncoder(w).Encode(v)
