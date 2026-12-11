@@ -2,7 +2,9 @@
 package socket
 
 import (
+	"errors"
 	"fmt"
+	"io/fs"
 	"net"
 	"os"
 	"path/filepath"
@@ -34,22 +36,18 @@ func Path(getenv func(string) string) (string, error) {
 // 0600. A stale socket file left by a dead daemon is replaced; a live one is
 // an error.
 func Listen(path string) (net.Listener, error) {
-	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
+	dir := filepath.Dir(path)
+	if err := os.MkdirAll(dir, 0o700); err != nil {
 		return nil, err
 	}
-	if _, err := os.Lstat(path); err == nil {
-		if c, derr := net.DialTimeout("unix", path, time.Second); derr == nil {
-			c.Close()
-			return nil, fmt.Errorf("daemon already running on %s", path)
-		}
-		if err := os.Remove(path); err != nil {
-			return nil, err
-		}
+	if err := checkDir(dir); err != nil {
+		return nil, err
 	}
-	// Restrict the mode at creation time so the socket is never briefly open.
-	old := umask(0o177)
+	if err := removeStale(path); err != nil {
+		return nil, err
+	}
+	// The 0700 directory keeps the socket private between bind and chmod.
 	l, err := net.Listen("unix", path)
-	umask(old)
 	if err != nil {
 		return nil, err
 	}
@@ -58,6 +56,49 @@ func Listen(path string) (net.Listener, error) {
 		return nil, err
 	}
 	return l, nil
+}
+
+var currentUID = os.Getuid
+
+// checkDir requires dir to be a real directory (not a symlink), owned by the
+// current user, with mode exactly 0700.
+func checkDir(dir string) error {
+	fi, err := os.Lstat(dir)
+	if err != nil {
+		return err
+	}
+	switch {
+	case !fi.IsDir():
+		return fmt.Errorf("socket directory %s is not a directory", dir)
+	case !ownedByCurrentUser(fi):
+		return fmt.Errorf("socket directory %s is not owned by the current user", dir)
+	case fi.Mode().Perm() != 0o700:
+		return fmt.Errorf("socket directory %s has mode %o, want 700", dir, fi.Mode().Perm())
+	}
+	return nil
+}
+
+// removeStale deletes path only if it is a socket owned by the current user
+// that nobody is accepting connections on; anything else is an error.
+func removeStale(path string) error {
+	fi, err := os.Lstat(path)
+	if errors.Is(err, fs.ErrNotExist) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	switch {
+	case fi.Mode()&os.ModeSocket == 0:
+		return fmt.Errorf("%s exists and is not a socket; refusing to remove it", path)
+	case !ownedByCurrentUser(fi):
+		return fmt.Errorf("%s is owned by another user; refusing to remove it", path)
+	}
+	if c, derr := net.DialTimeout("unix", path, time.Second); derr == nil {
+		c.Close()
+		return fmt.Errorf("daemon already running on %s", path)
+	}
+	return os.Remove(path)
 }
 
 // Dial connects to the daemon socket.
