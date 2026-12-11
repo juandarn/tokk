@@ -8,7 +8,7 @@
     nav: 'navigation', main: 'main', aside: 'complementary', footer: 'contentinfo',
     header: 'banner', form: 'form', section: 'region',
   };
-  const NAMED_ONLY = new Set(['form', 'region']);
+  const NAMED_ONLY = new Set(['form', 'section']);
   const INTERACTIVE_ROLES = new Set([
     'button', 'link', 'textbox', 'searchbox', 'checkbox', 'radio', 'combobox',
     'listbox', 'slider', 'spinbutton', 'switch', 'tab', 'menuitem', 'option',
@@ -95,7 +95,10 @@
       if (['submit', 'button', 'reset'].includes(t) && el.value) return clean(el.value);
       if (t === 'image') return clean(el.getAttribute('alt'));
       if (el.labels && el.labels.length) {
-        const l = Array.from(el.labels).map(textOf).join(' ');
+        // <label for> wins over a wrapping <label>.
+        const all = Array.from(el.labels);
+        const explicit = all.filter((l) => l.htmlFor && l.htmlFor === el.id);
+        const l = (explicit.length ? explicit : all).map(textOf).join(' ');
         if (clean(l)) return clean(l);
       }
       return clean(el.getAttribute('title') || el.getAttribute('placeholder'));
