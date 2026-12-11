@@ -153,9 +153,6 @@ func classify(c *captured, s corpus.Site, spec corpus.SiteSpec) siteOutcome {
 	var err error
 	live := 0
 	for _, n := range c.nodes {
-		if os.Getenv("GT_DEBUG") != "" && n.Name != "" {
-			fmt.Fprintf(os.Stderr, "  %+v clickable=%v\n", n, c.clicks(n))
-		}
 		if !n.Ignored {
 			live++
 		}
@@ -333,9 +330,6 @@ func clickable(p *rod.Page, id proto.DOMBackendNodeID) bool {
 	}
 	r, err := proto.DOMResolveNode{BackendNodeID: id}.Call(p)
 	if err != nil || r.Object == nil {
-		if os.Getenv("GT_DEBUG") != "" {
-			fmt.Fprintf(os.Stderr, "    resolve %d: %v\n", id, err)
-		}
 		return false
 	}
 	res, err := proto.RuntimeCallFunctionOn{
