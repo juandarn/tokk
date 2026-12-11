@@ -5,7 +5,6 @@ import (
 	"time"
 
 	"github.com/go-rod/rod"
-	"github.com/go-rod/rod/lib/launcher"
 )
 
 // SetNavTimeout lets tests shorten the navigation deadline.
@@ -18,14 +17,20 @@ func (br *Browser) PID() int {
 	return br.l.PID()
 }
 
-// ForcedKills is how many stops had to fall back to the launcher Kill.
+// Rod exposes the current CDP connection.
+func (br *Browser) Rod() *rod.Browser {
+	b, _ := br.current()
+	return b
+}
+
+// ForcedKills is how many stops had to fall back to Kill.
 func ForcedKills() int64 { return forcedKills.Load() }
 
 // FailRelaunch makes every later relaunch fail with err.
 func (br *Browser) FailRelaunch(err error) {
 	br.mu.Lock()
 	defer br.mu.Unlock()
-	br.launch = func() (*launcher.Launcher, *rod.Browser, error) {
+	br.launch = func() (*chromeProc, *rod.Browser, error) {
 		return nil, nil, fmt.Errorf("launch browser: %w", err)
 	}
 }

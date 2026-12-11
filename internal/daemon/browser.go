@@ -10,7 +10,6 @@ import (
 	"time"
 
 	"github.com/go-rod/rod"
-	"github.com/go-rod/rod/lib/launcher"
 	"github.com/go-rod/rod/lib/proto"
 
 	"github.com/juandarn/tokk/internal/page"
@@ -21,11 +20,11 @@ const (
 	defaultNavTimeout = 30 * time.Second
 	livenessTimeout   = 3 * time.Second
 	// A Chromium closed while still starting on a loaded machine has taken 9s to
-	// exit. Keep this, plus Kill's 1s, under the 15s `daemon stop` timeout.
+	// exit. Keep this under the 15s `daemon stop` timeout.
 	stopGrace = 12 * time.Second
 )
 
-// forcedKills counts stops that fell back to the launcher Kill. Tests read it
+// forcedKills counts stops that fell back to Kill. Tests read it
 // to prove the graceful CDP close path was used.
 var forcedKills atomic.Int64
 
@@ -43,31 +42,11 @@ func (f *fatalError) Unwrap() []error { return []error{f.pe, ErrFatal} }
 // relaunches it once when it dies.
 type Browser struct {
 	mu         sync.Mutex
-	l          *launcher.Launcher
+	l          *chromeProc
 	b          *rod.Browser
 	gen        int // bumped on every relaunch
-	launch     func() (*launcher.Launcher, *rod.Browser, error)
+	launch     func() (*chromeProc, *rod.Browser, error)
 	navTimeout time.Duration
-}
-
-// launchChromium starts Chromium. A locally installed Chrome is preferred;
-// rod downloads Chromium only when none is found.
-func launchChromium() (*launcher.Launcher, *rod.Browser, error) {
-	l := launcher.New().Headless(true)
-	if bin, ok := launcher.LookPath(); ok {
-		l = l.Bin(bin)
-	}
-	u, err := l.Launch()
-	if err != nil {
-		return nil, nil, fmt.Errorf("launch browser: %w", err)
-	}
-	b := rod.New().ControlURL(u)
-	if err := b.Connect(); err != nil {
-		l.Kill()
-		l.Cleanup()
-		return nil, nil, fmt.Errorf("connect browser: %w", err)
-	}
-	return l, b, nil
 }
 
 // NewBrowser launches Chromium.
@@ -86,10 +65,9 @@ func (br *Browser) Close() error {
 	return stop(br.l, br.b)
 }
 
-// stop closes the browser over CDP and waits for the process to exit. The
-// launcher's Kill always sleeps 1s first, so it is only used if the browser
-// ignores the close request.
-func stop(l *launcher.Launcher, b *rod.Browser) error {
+// stop closes the browser over CDP and waits for the process to exit, killing
+// it only if it ignores the close request.
+func stop(l *chromeProc, b *rod.Browser) error {
 	err := b.Close()
 	exited := make(chan struct{})
 	go func() { l.Cleanup(); close(exited) }()
