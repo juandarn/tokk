@@ -207,10 +207,11 @@ type limitedBuffer struct {
 }
 
 func (l *limitedBuffer) Write(p []byte) (int, error) {
-	if room := l.max - l.buf.Len(); len(p) > room {
+	n := len(p)
+	if room := l.max - l.buf.Len(); n > room {
 		l.overflow = true
 		p = p[:room]
 	}
 	l.buf.Write(p)
-	return len(p), nil
+	return n, nil
 }
