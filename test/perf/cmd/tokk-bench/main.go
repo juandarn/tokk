@@ -225,6 +225,11 @@ func tokkPayload(bin, sock, url string) bench.SiteTokens {
 	total := 0
 	for page := 1; page <= maxPages; page++ {
 		s, rep, out := tokkRead(bin, sock, url, page)
+		if page > 1 && s.Reason == "bad_page" { // the outline shrank between reads; keep what was read
+			st.Pages = page - 1
+			st.Note = fmt.Sprintf("outline page count changed between reads; summed %d pages", page-1)
+			break
+		}
 		if s.Outcome() != "ok" {
 			why := fmt.Sprintf("page %d: %s %s", page, s.Outcome(), s.Message)
 			st.Tokk = bench.NotMeasured("tokk", why)
@@ -312,6 +317,9 @@ func notes(res bench.Result) []string {
 		"Tokens are bytes / 4 everywhere. This is a rough estimator, not a real tokenizer.",
 	}
 	for _, s := range res.Tokens {
+		if s.Note != "" {
+			n = append(n, fmt.Sprintf("tokk payload for %s: %s.", s.URL, s.Note))
+		}
 		if !s.Tokk.Measured() {
 			n = append(n, fmt.Sprintf("tokk payload for %s not measured: %s", s.URL, s.Tokk.Err))
 		}
