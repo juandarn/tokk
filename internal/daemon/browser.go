@@ -221,7 +221,8 @@ func (br *Browser) outlineOn(ctx context.Context, b *rod.Browser, url string) (R
 	if status >= 400 {
 		return res, &protocol.Error{Reason: fmt.Sprintf("http_%d", status), Message: fmt.Sprintf("main document answered HTTP %d", status)}
 	}
-	res.Nodes, err = page.Outline(p)
+	out, err := page.Outline(p)
+	res.Nodes, res.Unnamed = out.Nodes, out.Unnamed
 	return res, err
 }
 

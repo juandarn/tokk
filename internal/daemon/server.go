@@ -24,8 +24,9 @@ type Reader interface {
 // Result is a successful read: the final URL after redirects and the nodes.
 // On failure Outline still sets URL to the best URL known (may be empty).
 type Result struct {
-	URL   string
-	Nodes []protocol.Node
+	URL     string
+	Nodes   []protocol.Node
+	Unnamed int // nameless interactive elements left out of Nodes
 }
 
 // Server handles one request per connection.
@@ -195,7 +196,7 @@ func paginate(res Result, page int) protocol.Response {
 	payload, _ := json.Marshal(nodes)
 	resp := protocol.Response{
 		V: protocol.Version, Status: protocol.StatusOK, URL: res.URL,
-		Outline: nodes, Tokens: len(payload) / 4,
+		Outline: nodes, Tokens: len(payload) / 4, Unnamed: res.Unnamed,
 	}
 	if pages > 1 {
 		resp.Page, resp.Pages = page, pages

@@ -129,6 +129,8 @@ type Response struct {
 	URL     string `json:"url,omitempty"`
 	Outline []Node `json:"outline,omitempty"`
 	Tokens  int    `json:"tokens,omitempty"`
+	// Unnamed counts interactive elements dropped because they have no name.
+	Unnamed int `json:"unnamed,omitempty"`
 
 	// Paging, present only when the outline spans more than one page.
 	Truncated bool `json:"truncated,omitempty"`
@@ -155,11 +157,12 @@ func (r Response) MarshalJSON() ([]byte, error) {
 		URL       string `json:"url,omitempty"`
 		Outline   []Node `json:"outline"`
 		Tokens    int    `json:"tokens"`
+		Unnamed   int    `json:"unnamed,omitempty"`
 		Truncated *bool  `json:"truncated,omitempty"`
 		Page      int    `json:"page,omitempty"`
 		Pages     int    `json:"pages,omitempty"`
 		NextPage  int    `json:"next_page,omitempty"`
-	}{V: r.V, Status: r.Status, URL: r.URL, Outline: nodes, Tokens: r.Tokens}
+	}{V: r.V, Status: r.Status, URL: r.URL, Outline: nodes, Tokens: r.Tokens, Unnamed: r.Unnamed}
 	if r.Pages > 1 {
 		out.Truncated, out.Page, out.Pages, out.NextPage = &r.Truncated, r.Page, r.Pages, r.NextPage
 	}
