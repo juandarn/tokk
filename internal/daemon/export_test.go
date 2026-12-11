@@ -18,6 +18,9 @@ func (br *Browser) PID() int {
 	return br.l.PID()
 }
 
+// ForcedKills is how many stops had to fall back to the launcher Kill.
+func ForcedKills() int64 { return forcedKills.Load() }
+
 // FailRelaunch makes every later relaunch fail with err.
 func (br *Browser) FailRelaunch(err error) {
 	br.mu.Lock()
