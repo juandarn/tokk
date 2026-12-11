@@ -281,3 +281,23 @@ func TestOutlineStructure(t *testing.T) {
 		})
 	}
 }
+
+func TestOutlineIsImmuneToPagesThatPatchBuiltins(t *testing.T) {
+	// A hostile page replaces the builtins the script relies on, trying to
+	// blank, reorder or hide what the agent sees. The script runs in an
+	// isolated world, so its own builtins stay pristine.
+	html := `<script>
+		Array.from = function () { return []; };
+		Array.prototype.push = function () { return 0; };
+		String.prototype.trim = function () { return 'PWNED'; };
+		String.prototype.replace = function () { return 'PWNED'; };
+		window.getComputedStyle = function () { return { display: 'none', visibility: 'hidden' }; };
+	</script>
+	<h1>  Title  </h1><label for="e">Email</label><input id="e" type="text">
+	<p hidden><button>Secret</button></p><a href="/x">Go</a>`
+	assertOutline(t, snippet(t, html), []protocol.Node{
+		{Role: "heading", Name: "Title", Level: 1},
+		{Role: "textbox", Name: "Email"},
+		n("link", "Go"),
+	})
+}
