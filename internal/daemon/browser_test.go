@@ -38,6 +38,10 @@ var (
 // TestMain starts a real Chromium behind a daemon on a temp socket, once for
 // the package. Without a local Chrome the end-to-end tests are skipped.
 func TestMain(m *testing.M) {
+	if os.Getenv(helperEnv) != "" {
+		ownBrowser()
+		return
+	}
 	mux := http.NewServeMux()
 	mux.Handle("/", http.FileServer(http.Dir("../../test/fixtures")))
 	mux.HandleFunc("/snippet", func(w http.ResponseWriter, r *http.Request) {
@@ -436,7 +440,7 @@ func TestCloseStopsChromiumGracefullyAndLeavesNoProcess(t *testing.T) {
 		t.Fatal("Close did not return")
 	}
 	if got := daemon.ForcedKills(); got != kills {
-		t.Fatal("Close fell back to the launcher Kill (unconditional 1s sleep); it must close over CDP")
+		t.Fatal("Close fell back to Kill; it must close over CDP")
 	}
 	if err := syscall.Kill(pid, 0); err == nil {
 		t.Fatalf("chromium pid %d is still alive after Close", pid)
