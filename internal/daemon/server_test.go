@@ -3,10 +3,13 @@ package daemon
 import (
 	"context"
 	"errors"
+	"fmt"
 	"net"
 	"os"
 	"path/filepath"
 	"reflect"
+	"strconv"
+	"strings"
 	"testing"
 	"time"
 
@@ -173,6 +176,93 @@ func TestServeReportsTheFinalURLAndTheReaderReasonOnFailure(t *testing.T) {
 	want = protocol.Response{V: 1, Status: "failed", Reason: "http_404", Message: "main document answered HTTP 404", URL: "https://a.com/gone"}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("\n got %+v\nwant %+v", got, want)
+	}
+}
+
+func links(from, to int) []protocol.Node {
+	var out []protocol.Node
+	for i := from; i <= to; i++ {
+		out = append(out, protocol.Node{Role: "link", Name: fmt.Sprintf("Link %d", i)})
+	}
+	return out
+}
+
+func TestServeCapsTheOutlineAtSixtyEntriesAndPaginates(t *testing.T) {
+	path := startServer(t, &fakeReader{nodes: links(1, 130)})
+	tests := []struct {
+		name string
+		raw  string
+		want protocol.Response
+	}{
+		{
+			"default is page 1",
+			`{"v":1,"cmd":"read","mode":"outline","url":"https://a.com"}`,
+			protocol.Response{V: 1, Status: "ok", URL: "https://a.com", Outline: links(1, 60), Tokens: 493, Truncated: true, Page: 1, Pages: 3, NextPage: 2},
+		},
+		{
+			"page 2",
+			`{"v":1,"cmd":"read","mode":"outline","url":"https://a.com","page":2}`,
+			protocol.Response{V: 1, Status: "ok", URL: "https://a.com", Outline: links(61, 120), Tokens: 500, Truncated: true, Page: 2, Pages: 3, NextPage: 3},
+		},
+		{
+			"last page is not truncated and has no next page",
+			`{"v":1,"cmd":"read","mode":"outline","url":"https://a.com","page":3}`,
+			protocol.Response{V: 1, Status: "ok", URL: "https://a.com", Outline: links(121, 130), Tokens: 85, Page: 3, Pages: 3},
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := send(t, path, tt.raw); !reflect.DeepEqual(got, tt.want) {
+				t.Fatalf("\n got %+v\nwant %+v", got, tt.want)
+			}
+		})
+	}
+}
+
+func TestServeSixtyEntriesFitOnePageAndSixtyOneDoNot(t *testing.T) {
+	one := send(t, startServer(t, &fakeReader{nodes: links(1, 60)}), `{"v":1,"cmd":"read","mode":"outline","url":"https://a.com"}`)
+	if len(one.Outline) != 60 || one.Truncated || one.Page != 0 || one.Pages != 0 || one.NextPage != 0 {
+		t.Fatalf("60 entries: len=%d truncated=%v page=%d pages=%d next=%d", len(one.Outline), one.Truncated, one.Page, one.Pages, one.NextPage)
+	}
+	two := send(t, startServer(t, &fakeReader{nodes: links(1, 61)}), `{"v":1,"cmd":"read","mode":"outline","url":"https://a.com"}`)
+	if len(two.Outline) != 60 || !two.Truncated || two.Pages != 2 || two.NextPage != 2 {
+		t.Fatalf("61 entries: len=%d truncated=%v pages=%d next=%d", len(two.Outline), two.Truncated, two.Pages, two.NextPage)
+	}
+}
+
+func TestServeRejectsAPageOutsideTheOutline(t *testing.T) {
+	tests := []struct{ name, nodes, page, wantMsg string }{
+		{"past the last page", "130", "4", "page 4 is out of range; valid: 1-3"},
+		{"page 2 of a one-page outline", "60", "2", "page 2 is out of range; valid: 1-1"},
+		{"negative", "130", "-1", "page must be 1 or greater, got -1"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			n, _ := strconv.Atoi(tt.nodes)
+			path := startServer(t, &fakeReader{nodes: links(1, n)})
+			got := send(t, path, `{"v":1,"cmd":"read","mode":"outline","url":"https://a.com","page":`+tt.page+`}`)
+			want := protocol.Response{V: 1, Status: "invalid_input", Reason: "bad_page", Message: tt.wantMsg}
+			if !reflect.DeepEqual(got, want) {
+				t.Fatalf("\n got %+v\nwant %+v", got, want)
+			}
+		})
+	}
+}
+
+func TestServeFailsClearlyWhenTheResponseWouldExceedTheMessageLimit(t *testing.T) {
+	huge := []protocol.Node{{Role: "link", Name: strings.Repeat("x", protocol.MaxMessage)}}
+	path := startServer(t, &fakeReader{nodes: huge})
+	got := send(t, path, `{"v":1,"cmd":"read","mode":"outline","url":"https://a.com"}`)
+	// 1048576 name bytes plus 98 bytes of JSON envelope and newline.
+	want := protocol.Response{
+		V: 1, Status: "failed", Reason: "response_too_large", URL: "https://a.com",
+		Message: "response is 1048674 bytes, over the 1048576 byte limit; request a later page or a smaller page",
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("\n got %+v\nwant %+v", got, want)
+	}
+	if again := send(t, path, `{"v":1,"cmd":"read","mode":"outline","url":"https://a.com"}`); again.Reason != "response_too_large" {
+		t.Fatalf("daemon must keep serving: %+v", again)
 	}
 }
 

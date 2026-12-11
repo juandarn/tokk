@@ -109,6 +109,7 @@ type Request struct {
 	Cmd  string `json:"cmd"`
 	Mode string `json:"mode,omitempty"`
 	URL  string `json:"url,omitempty"`
+	Page int    `json:"page,omitempty"` // 1-based; 0 means the first page
 }
 
 // Node is one outline entry. Name is untrusted page data.
@@ -128,10 +129,17 @@ type Response struct {
 	URL     string `json:"url,omitempty"`
 	Outline []Node `json:"outline,omitempty"`
 	Tokens  int    `json:"tokens,omitempty"`
+
+	// Paging, present only when the outline spans more than one page.
+	Truncated bool `json:"truncated,omitempty"`
+	Page      int  `json:"page,omitempty"`
+	Pages     int  `json:"pages,omitempty"`
+	NextPage  int  `json:"next_page,omitempty"`
 }
 
 // MarshalJSON makes a successful response always carry "outline" (never null
-// or absent, even when empty) and "tokens". Error responses omit both.
+// or absent, even when empty) and "tokens"; paging fields appear only when
+// Pages > 1, with "truncated" always explicit. Error responses omit all of it.
 func (r Response) MarshalJSON() ([]byte, error) {
 	if r.Status != StatusOK {
 		type plain Response
@@ -141,13 +149,21 @@ func (r Response) MarshalJSON() ([]byte, error) {
 	if nodes == nil {
 		nodes = []Node{}
 	}
-	return json.Marshal(struct {
-		V       int    `json:"v"`
-		Status  string `json:"status"`
-		URL     string `json:"url,omitempty"`
-		Outline []Node `json:"outline"`
-		Tokens  int    `json:"tokens"`
-	}{r.V, r.Status, r.URL, nodes, r.Tokens})
+	out := struct {
+		V         int    `json:"v"`
+		Status    string `json:"status"`
+		URL       string `json:"url,omitempty"`
+		Outline   []Node `json:"outline"`
+		Tokens    int    `json:"tokens"`
+		Truncated *bool  `json:"truncated,omitempty"`
+		Page      int    `json:"page,omitempty"`
+		Pages     int    `json:"pages,omitempty"`
+		NextPage  int    `json:"next_page,omitempty"`
+	}{V: r.V, Status: r.Status, URL: r.URL, Outline: nodes, Tokens: r.Tokens}
+	if r.Pages > 1 {
+		out.Truncated, out.Page, out.Pages, out.NextPage = &r.Truncated, r.Page, r.Pages, r.NextPage
+	}
+	return json.Marshal(out)
 }
 
 // Encode writes v as a single JSON document followed by a newline.

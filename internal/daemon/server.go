@@ -37,6 +37,9 @@ func New(r Reader) *Server { return &Server{reader: r} }
 
 const connTimeout = 60 * time.Second
 
+// PageSize is the outline budget: entries per response (design "Output budgets").
+const PageSize = 60
+
 // Serve accepts connections on l until ctx is cancelled, then closes l and
 // waits for in-flight requests.
 func (s *Server) Serve(ctx context.Context, l net.Listener) error {
@@ -112,13 +115,45 @@ func (s *Server) dispatch(ctx context.Context, req protocol.Request) protocol.Re
 		resp.URL = res.URL
 		return resp
 	}
-	nodes := res.Nodes
-	if nodes == nil {
-		nodes = []protocol.Node{}
+	return paginate(res, req.Page)
+}
+
+// paginate cuts the outline to one page of PageSize entries and builds the
+// response, failing with response_too_large when it cannot fit one message.
+func paginate(res Result, page int) protocol.Response {
+	pages := (len(res.Nodes) + PageSize - 1) / PageSize
+	if pages < 1 {
+		pages = 1
+	}
+	if page == 0 {
+		page = 1
+	}
+	if page < 1 {
+		return fail(protocol.StatusInvalidInput, protocol.ReasonBadPage, fmt.Sprintf("page must be 1 or greater, got %d", page))
+	}
+	if page > pages {
+		return fail(protocol.StatusInvalidInput, protocol.ReasonBadPage, fmt.Sprintf("page %d is out of range; valid: 1-%d", page, pages))
+	}
+	nodes := []protocol.Node{}
+	if len(res.Nodes) > 0 {
+		nodes = res.Nodes[(page-1)*PageSize : min(page*PageSize, len(res.Nodes))]
 	}
 	payload, _ := json.Marshal(nodes)
-	return protocol.Response{
+	resp := protocol.Response{
 		V: protocol.Version, Status: protocol.StatusOK, URL: res.URL,
 		Outline: nodes, Tokens: len(payload) / 4,
 	}
+	if pages > 1 {
+		resp.Page, resp.Pages = page, pages
+		if page < pages {
+			resp.Truncated, resp.NextPage = true, page+1
+		}
+	}
+	if b, _ := json.Marshal(resp); len(b)+1 > protocol.MaxMessage {
+		over := fail(protocol.StatusFailed, protocol.ReasonResponseTooLarge,
+			fmt.Sprintf("response is %d bytes, over the %d byte limit; request a later page or a smaller page", len(b)+1, protocol.MaxMessage))
+		over.URL = res.URL
+		return over
+	}
+	return resp
 }
