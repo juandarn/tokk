@@ -111,11 +111,17 @@ func (t *Tab) settle(ctx context.Context, quiet bool) (notSettled bool) {
 	}
 }
 
-// awaitContent gives a document with nothing to outline one more settle: a
-// client-rendered page can look quiet before it renders anything.
+// awaitContent lets a document with nothing to outline keep rendering until the
+// budget runs out: a client-rendered page can look quiet before it renders
+// anything, and an empty page is not worth returning.
 func (t *Tab) awaitContent(ctx context.Context) {
-	cctx, cancel := context.WithTimeout(ctx, settleCap)
-	defer cancel()
+	left := settleCap
+	if d, ok := ctx.Deadline(); ok {
+		left = time.Until(d)
+	}
+	if left <= 0 {
+		return
+	}
 	// A failure here is not an error: the outline that follows reports the page.
-	_ = t.value(cctx, fmt.Sprintf("globalThis.__tokk.content(%d,%d)", quietWindow.Milliseconds(), settleCap.Milliseconds()), nil)
+	_ = t.value(ctx, fmt.Sprintf("globalThis.__tokk.content(%d,%d)", quietWindow.Milliseconds(), left.Milliseconds()), nil)
 }
