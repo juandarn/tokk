@@ -1,6 +1,6 @@
 # Base architecture: a browser for agents
 
-Single architecture document. The detailed design of the CLI, including the approval state machine, is in [design.md](design.md). Items marked **(proposal)** have not been discussed yet.
+Single architecture document. The detailed design of the CLI, including the approval state machine, is in [design.md](design.md). How a page is modeled and projected into token-budgeted views with refs shared by `read` and `act` is in [page-model.md](page-model.md). Items marked **(proposal)** have not been discussed yet.
 
 ## 1. Goal
 Give an agent the ability to **look things up, interact and buy** on websites:
@@ -50,7 +50,7 @@ flowchart LR
 | **Interface** | Thin adapter: translates MCP, CLI or HTTP into calls to the core. It has no logic |
 | **Core** | Implements `act` and `read`. All the logic lives here |
 | **Session manager** | Creates, reuses, expires and recovers sessions. Writes checkpoints |
-| **Page reader** | Outline, actions, BM25 search, extraction without an LLM (structured data and candidates), diff |
+| **Page reader** | Outline, actions, BM25 search, extraction without an LLM (structured data and candidates), diff. Page model and views: [page-model.md](page-model.md) |
 | **Chromium pool** | Warm Chromium processes; one browser context per session |
 | **Checkpoints** | Per session: cookies, localStorage, sessionStorage, URL and step log (with intent and result) |
 | **Vault** | Credentials and payment tokens. The LLM only sees references |
