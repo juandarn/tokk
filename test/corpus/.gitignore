@@ -1,0 +1,2 @@
+# Review screenshots are large; regenerate with: go run ./test/corpus/groundtruth -dir test/corpus
+screenshots/

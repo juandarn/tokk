@@ -39,7 +39,8 @@ func (r cliReader) Read(ctx context.Context, url string, page int) (corpus.Page,
 	ctx, cancel := context.WithTimeout(ctx, 100*time.Second)
 	defer cancel()
 	cmd := exec.CommandContext(ctx, r.bin, args...)
-	cmd.Env = append(os.Environ(), "TOKK_ADDR="+r.addr)
+	// The evaluator owns the daemon: an auto-started one would outlive the run.
+	cmd.Env = append(os.Environ(), "TOKK_ADDR="+r.addr, "TOKK_NO_AUTOSTART=1")
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout, cmd.Stderr = &stdout, &stderr
 	start := time.Now()
