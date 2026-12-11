@@ -182,7 +182,7 @@ They follow clig.dev, POSIX and XDG.
 | `press` | `{"press": "Enter"}` | Depends on the effect: Enter on a form is a submit |
 | `scroll` | `{"scroll": "down"}` or `{"scroll": "Policies"}` | Repeatable |
 | `switch` | `{"switch": 1}` or `{"switch": "Secure payment"}` (tab by index or title) | Repeatable |
-| `dialog` | `{"dialog": "accept"}`, `{"dialog": "dismiss"}` or `{"dialog": {"accept": "text"}}` for a `prompt()` (answers a pending dialog) | Depends on the effect (section 7): `alert` is repeatable; `confirm`, `beforeunload` and `prompt` are irreversible by default |
+| `dialog` | `{"dialog": "accept"}`, `{"dialog": "dismiss"}` or `{"dialog": {"accept": "text"}}` for a `prompt()` (answers a pending dialog) | Depends on the effect (section 7): `alert` is repeatable; `confirm`, `beforeunload` and `prompt` are irreversible by default. **Superseded:** accepting them needs approval only when the step that raised the dialog was a payment ([page-model.md](page-model.md) section 7) |
 | `wait` | `{"wait": "Booking confirmed"}` (text or role+name, with a cap) | Repeatable |
 | `read` | `{"read": "outline"}`, `{"read": {"search": "..."}}` | Repeatable |
 
@@ -440,7 +440,7 @@ First the **element is resolved**, then it is classified. Classification is **by
 - A name that matches an extended multilingual list (Spanish and English): `pagar`, `comprar`, `confirmar`, `reservar`, `enviar`, `finalizar`, `realizar pedido`, `eliminar`, `cancelar reserva`, `pay`, `buy`, `confirm`, `submit`, `place order`, `book now`, `delete`, `send`.
 - A `press` step with Enter inside a form is classified by the effect of the submit, like a click.
 - **GET** forms, `role=search` forms, login forms and filter forms are safe by default.
-- The agent can mark any step with `"irreversible": true`. When in doubt, it is treated as irreversible.
+- The agent can mark any step with `"irreversible": true`. When in doubt, it is treated as irreversible. **Superseded:** the GET/search/login/filter exemptions, the Enter rule and "when in doubt" are replaced by the payment rule of [page-model.md](page-model.md) section 7; the `"irreversible": true` mark stays.
 
 ### Detection by observed requests **(proposal, best effort)**
 > **Superseded in part:** what triggers a hold is the payment rule of [page-model.md](page-model.md) section 7; how a hold proceeds (ledger, order, digest) is unchanged.
@@ -703,6 +703,9 @@ The isolated-world script **only resolves the target**: it returns an **object r
 - **Navigation, dialogs and popups are detected with daemon-side events**, not with the result of `evaluate`.
 
 **Dialogs**
+
+> **Superseded:** accepting a `confirm`, `beforeunload` or `prompt` needs approval only when the step that raised the dialog was a payment ([page-model.md](page-model.md) section 7); otherwise it is repeatable.
+
 | Type | Policy |
 |---|---|
 | `alert` | It is accepted; `notes` carries `dialog_accepted` and the text goes under `page` |
