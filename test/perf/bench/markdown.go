@@ -49,7 +49,7 @@ func Markdown(r Result) string {
 
 	w("## Not measured\n\n")
 	if len(r.NotMeasured) == 0 {
-		w("Nothing was skipped.\n")
+		w("No tool was skipped; individual cells that could not be measured are listed in Notes.\n")
 	}
 	for _, n := range r.NotMeasured {
 		w("- %s\n", n)
