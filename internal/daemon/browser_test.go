@@ -413,6 +413,27 @@ func TestDaemonErrorWhenTheBrowserCannotBeRelaunched(t *testing.T) {
 	}
 }
 
+func TestCloseStopsChromiumPromptlyAndLeavesNoProcess(t *testing.T) {
+	if testBrowser == nil {
+		t.Skip("no Chrome/Chromium found")
+	}
+	br, err := daemon.NewBrowser()
+	if err != nil {
+		t.Fatal(err)
+	}
+	pid := br.PID()
+	start := time.Now()
+	if err := br.Close(); err != nil {
+		t.Logf("close: %v", err) // the browser may already be tearing down
+	}
+	if took := time.Since(start); took > 500*time.Millisecond {
+		t.Fatalf("Close took %s, want under 500ms", took)
+	}
+	if err := syscall.Kill(pid, 0); err == nil {
+		t.Fatalf("chromium pid %d is still alive after Close", pid)
+	}
+}
+
 func TestReadOutlineRejectsNonHTTPSchemeWithoutOpeningTheBrowser(t *testing.T) {
 	exit, stdout, _ := readOutline(t, "file:///etc/passwd")
 	want := `{"v":1,"status":"invalid_input","reason":"unsupported_scheme","message":"url must be an absolute http or https URL"}` + "\n"
