@@ -141,7 +141,7 @@ func TestDaemonLifecycleAndRead(t *testing.T) {
 	}
 
 	exit, stdout, stderr := tokk(t, sock, "read", "--mode", "outline", site.URL)
-	want := `{"v":1,"status":"ok","url":"` + site.URL + `","outline":[{"role":"heading","name":"Hello","level":1},{"role":"button","name":"Go"}],"tokens":18}` + "\n"
+	want := `{"v":1,"status":"ok","url":"` + site.URL + `/","outline":[{"role":"heading","name":"Hello","level":1},{"role":"button","name":"Go"}],"tokens":18}` + "\n"
 	if exit != 0 || stdout != want || stderr != "" {
 		t.Fatalf("exit=%d\n stdout=%q\nwant   =%q\n stderr=%q", exit, stdout, want, stderr)
 	}
