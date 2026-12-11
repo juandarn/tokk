@@ -1,37 +1,37 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img alt="tokk — a fast, token-efficient browser for AI agents. It knocks before it buys." src="assets/banner-light.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img alt="tokk" src="assets/logo.svg" height="56">
   </picture>
 </p>
 
-# tokk
-
-A fast, token-efficient browser for AI agents — it knocks before it buys.
-
-## Status
-
-Design phase. There is no code and no release yet.
-
-## What it looks like (design preview)
-
-An illustration of the intended session. This is a design preview, not captured output: no release exists yet.
-
 <p align="center">
-  <img alt="Design preview of a tokk terminal session: a read, then an act that waits for Touch ID approval before an irreversible click." src="assets/terminal-animated.svg" width="100%">
+  <strong>A fast, token-efficient browser for AI agents.</strong><br>
+  It knocks before it buys.
 </p>
 
-## What it is
+<p align="center">
+  <a href="#why-tokk">Why tokk</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#status">Status</a> ·
+  <a href="#security">Security</a>
+</p>
 
-- Two tools for agents: `act` to do things, `read` to read only what matters.
-- Several steps per call, so an agent does not pay one round trip per click.
-- Diffs and in-page search instead of full pages, to keep token usage low.
-- Irreversible steps (pay, confirm, delete) require the human's approval with Touch ID or the macOS password.
-- Runs locally. Deterministic and provider-agnostic: there is no LLM inside the tool.
+<p align="center">
+  <img alt="A tokk session: read outlines the page in 312 tokens, then act clicks Add to cart and knocks before the irreversible Pay now, waiting for Touch ID." src="assets/terminal-animated.svg" width="100%">
+</p>
 
-## Planned architecture
+<p align="center"><sub>Design preview with illustrative output. There is no release yet.</sub></p>
 
-Thin Go client `tokk` -> Unix socket -> long-lived Go daemon driving Chromium over CDP (go-rod), started by launchd.
+## Why tokk
+
+- **Two tools, not twenty.** `act` does things, `read` reads only what matters.
+- **Several steps per call.** An agent does not pay one round trip per click.
+- **Small context.** Outlines, in-page search and diffs instead of full pages.
+- **It knocks first.** Irreversible steps (pay, confirm, delete) wait for your Touch ID or macOS password.
+- **Local and deterministic.** No LLM inside the tool, so it works with any model.
+
+## How it works
 
 <p align="center">
   <picture>
@@ -40,15 +40,20 @@ Thin Go client `tokk` -> Unix socket -> long-lived Go daemon driving Chromium ov
   </picture>
 </p>
 
-Output is JSON on stdout, with a stable, versioned schema.
+A thin Go client talks over a Unix socket to a long-lived Go daemon, started by launchd, that drives Chromium over CDP (go-rod). Output is one JSON document on stdout, with a stable, versioned schema.
 
-## Platforms
+## Status
 
-macOS first. Linux and Windows later.
+Design phase. There is no code and no release yet.
+
+| Platform | Plan |
+| --- | --- |
+| macOS | First |
+| Linux, Windows | Later |
 
 ## Security
 
-See [SECURITY.md](SECURITY.md). The agent must run isolated (a separate user or a container) with access only to the daemon socket.
+The agent must run isolated (a separate user or a container) with access only to the daemon socket. To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## License
 
