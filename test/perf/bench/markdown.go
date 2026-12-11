@@ -37,7 +37,7 @@ func Markdown(r Result) string {
 	b.WriteString("\n")
 
 	w("## Parallelism\n\n")
-	w("Eight sites read one after another vs. eight concurrent `tokk read` processes. The daemon allows %d concurrent reads; "+
+	w("All sites read one after another vs. all of them at once as concurrent `tokk read` processes. The daemon allows %d concurrent reads; "+
 		"the rest queue.\n\n", r.MaxConcurrentReads)
 	b.WriteString(ParallelTable(r.Parallel))
 	b.WriteString("\n")
