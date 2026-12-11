@@ -7,10 +7,15 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"strconv"
+	"strings"
 )
 
 // Version is the schema version carried by every payload.
 const Version = 1
+
+// MaxMessage is the largest message either side reads or writes, in bytes.
+const MaxMessage = 1 << 20
 
 // Statuses and their exit codes (design section 3).
 const (
@@ -19,6 +24,84 @@ const (
 	StatusInvalidInput = "invalid_input"
 	StatusDaemonError  = "daemon_error"
 )
+
+// Reason codes. Every non-ok response carries exactly one of these (or
+// "http_<status>", see IsReason) in "reason", next to a human "message".
+// Keep this list in step with the reason table in docs/design.md.
+const (
+	// failed
+	ReasonDNS                = "dns"
+	ReasonConnectionRefused  = "connection_refused"
+	ReasonTLS                = "tls"
+	ReasonTimeout            = "timeout"
+	ReasonNetworkError       = "network_error"
+	ReasonResponseTooLarge   = "response_too_large"
+	ReasonBrowserUnavailable = "browser_unavailable"
+	ReasonOutlineFailed      = "outline_failed"
+
+	// invalid_input
+	ReasonMissingSubcommand = "missing_subcommand"
+	ReasonUnknownSubcommand = "unknown_subcommand"
+	ReasonUsage             = "usage"
+	ReasonUnknownFlag       = "unknown_flag"
+	ReasonMissingFlagValue  = "missing_flag_value"
+	ReasonBadFlagValue      = "bad_flag_value"
+	ReasonMissingURL        = "missing_url"
+	ReasonTooManyURLs       = "too_many_urls"
+	ReasonInvalidURL        = "invalid_url"
+	ReasonUnsupportedScheme = "unsupported_scheme"
+	ReasonUnknownCommand    = "unknown_command"
+	ReasonUnsupportedMode   = "unsupported_mode"
+	ReasonUnsupportedFormat = "unsupported_format"
+	ReasonBadPage           = "bad_page"
+	ReasonEmptyMessage      = "empty_message"
+	ReasonMalformedMessage  = "malformed_message"
+
+	// daemon_error (version_mismatch is also used for invalid_input when the
+	// daemon rejects a request)
+	ReasonNotRunning            = "not_running"
+	ReasonNoReply               = "no_reply"
+	ReasonBadReply              = "bad_reply"
+	ReasonVersionMismatch       = "version_mismatch"
+	ReasonBrowserRelaunchFailed = "browser_relaunch_failed"
+	ReasonBadAddress            = "bad_address"
+)
+
+// Reasons lists every fixed reason code. http_<status> codes are matched by
+// IsReason instead of being listed.
+var Reasons = []string{
+	ReasonDNS, ReasonConnectionRefused, ReasonTLS, ReasonTimeout, ReasonNetworkError,
+	ReasonResponseTooLarge, ReasonBrowserUnavailable, ReasonOutlineFailed,
+	ReasonMissingSubcommand, ReasonUnknownSubcommand, ReasonUsage, ReasonUnknownFlag,
+	ReasonMissingFlagValue, ReasonBadFlagValue, ReasonMissingURL, ReasonTooManyURLs,
+	ReasonInvalidURL, ReasonUnsupportedScheme, ReasonUnknownCommand, ReasonUnsupportedMode,
+	ReasonUnsupportedFormat, ReasonBadPage, ReasonEmptyMessage, ReasonMalformedMessage,
+	ReasonNotRunning, ReasonNoReply, ReasonBadReply, ReasonVersionMismatch,
+	ReasonBrowserRelaunchFailed, ReasonBadAddress,
+}
+
+// IsReason reports whether r is a documented reason code: one of Reasons or
+// http_<status> with a status from 400 to 599.
+func IsReason(r string) bool {
+	for _, k := range Reasons {
+		if r == k {
+			return true
+		}
+	}
+	if s, ok := strings.CutPrefix(r, "http_"); ok {
+		n, err := strconv.Atoi(s)
+		return err == nil && strconv.Itoa(n) == s && n >= 400 && n <= 599
+	}
+	return false
+}
+
+// Error is a protocol-level failure with a machine-readable reason.
+type Error struct {
+	Reason  string
+	Message string
+}
+
+func (e *Error) Error() string { return e.Message }
 
 // Request is sent by the client.
 type Request struct {
@@ -35,11 +118,13 @@ type Node struct {
 	Level int    `json:"level,omitempty"`
 }
 
-// Response is returned by the daemon and printed by the client.
+// Response is returned by the daemon and printed by the client. Every
+// response with a status other than ok carries a Reason and a Message.
 type Response struct {
 	V       int    `json:"v"`
 	Status  string `json:"status"`
-	Error   string `json:"error,omitempty"`
+	Reason  string `json:"reason,omitempty"`
+	Message string `json:"message,omitempty"`
 	URL     string `json:"url,omitempty"`
 	Outline []Node `json:"outline,omitempty"`
 	Tokens  int    `json:"tokens,omitempty"`
@@ -70,18 +155,18 @@ func Encode(w io.Writer, v any) error {
 	return json.NewEncoder(w).Encode(v)
 }
 
-// Decode reads exactly one JSON document into v, rejecting unknown fields and
-// any version other than 1. v must be *Request or *Response.
+// Decode reads one JSON document into v and rejects any version other than 1.
+// Unknown fields are ignored (additive changes stay compatible). v is *Request
+// or *Response; failures are *Error.
 func Decode(r io.Reader, v any) error {
 	// Decode a single value without waiting for EOF, so a peer that keeps the
 	// connection open for the reply is not blocked.
-	dec := json.NewDecoder(io.LimitReader(r, 1<<20))
-	dec.DisallowUnknownFields()
+	dec := json.NewDecoder(io.LimitReader(r, MaxMessage))
 	if err := dec.Decode(v); err != nil {
 		if errors.Is(err, io.EOF) {
-			return errors.New("empty message")
+			return &Error{ReasonEmptyMessage, "empty message"}
 		}
-		return fmt.Errorf("malformed message: %w", err)
+		return &Error{ReasonMalformedMessage, fmt.Sprintf("malformed message: %v", err)}
 	}
 	var ver int
 	switch m := v.(type) {
@@ -93,7 +178,7 @@ func Decode(r io.Reader, v any) error {
 		return fmt.Errorf("unsupported target %T", v)
 	}
 	if ver != Version {
-		return fmt.Errorf("unsupported protocol version %d", ver)
+		return &Error{ReasonVersionMismatch, fmt.Sprintf("unsupported protocol version %d", ver)}
 	}
 	return nil
 }

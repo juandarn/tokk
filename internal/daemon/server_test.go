@@ -3,6 +3,7 @@ package daemon
 import (
 	"context"
 	"errors"
+	"net"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -96,29 +97,29 @@ func TestServeEmptyOutlineIsAnEmptyListWithZeroTokens(t *testing.T) {
 
 func TestServeRejectsInvalidRequests(t *testing.T) {
 	tests := []struct {
-		name    string
-		raw     string
-		wantErr string
+		name       string
+		raw        string
+		wantReason string
+		wantErr    string
 	}{
-		{"unknown command", `{"v":1,"cmd":"dance"}`, `unknown command "dance"; valid: read`},
-		{"missing command", `{"v":1}`, `unknown command ""; valid: read`},
-		{"unsupported mode", `{"v":1,"cmd":"read","mode":"actions","url":"https://a.com"}`, `unsupported mode "actions"; valid: outline`},
-		{"missing mode", `{"v":1,"cmd":"read","url":"https://a.com"}`, `unsupported mode ""; valid: outline`},
-		{"missing url", `{"v":1,"cmd":"read","mode":"outline"}`, "url must be an absolute http or https URL"},
-		{"relative url", `{"v":1,"cmd":"read","mode":"outline","url":"/shop"}`, "url must be an absolute http or https URL"},
-		{"file scheme", `{"v":1,"cmd":"read","mode":"outline","url":"file:///etc/passwd"}`, "url must be an absolute http or https URL"},
-		{"javascript scheme", `{"v":1,"cmd":"read","mode":"outline","url":"javascript:alert(1)"}`, "url must be an absolute http or https URL"},
-		{"malformed json", `{nope`, "malformed message: invalid character 'n' looking for beginning of object key string"},
-		{"wrong protocol version", `{"v":2,"cmd":"read","mode":"outline","url":"https://a.com"}`, "unsupported protocol version 2"},
-		{"missing protocol version", `{"cmd":"read","mode":"outline","url":"https://a.com"}`, "unsupported protocol version 0"},
-		{"unknown field", `{"v":1,"cmd":"read","mode":"outline","url":"https://a.com","extra":1}`, `malformed message: json: unknown field "extra"`},
+		{"unknown command", `{"v":1,"cmd":"dance"}`, "unknown_command", `unknown command "dance"; valid: read`},
+		{"missing command", `{"v":1}`, "unknown_command", `unknown command ""; valid: read`},
+		{"unsupported mode", `{"v":1,"cmd":"read","mode":"actions","url":"https://a.com"}`, "unsupported_mode", `unsupported mode "actions"; valid: outline`},
+		{"missing mode", `{"v":1,"cmd":"read","url":"https://a.com"}`, "unsupported_mode", `unsupported mode ""; valid: outline`},
+		{"missing url", `{"v":1,"cmd":"read","mode":"outline"}`, "missing_url", "url must be an absolute http or https URL"},
+		{"relative url", `{"v":1,"cmd":"read","mode":"outline","url":"/shop"}`, "invalid_url", "url must be an absolute http or https URL"},
+		{"file scheme", `{"v":1,"cmd":"read","mode":"outline","url":"file:///etc/passwd"}`, "unsupported_scheme", "url must be an absolute http or https URL"},
+		{"javascript scheme", `{"v":1,"cmd":"read","mode":"outline","url":"javascript:alert(1)"}`, "unsupported_scheme", "url must be an absolute http or https URL"},
+		{"malformed json", `{nope`, "malformed_message", "malformed message: invalid character 'n' looking for beginning of object key string"},
+		{"wrong protocol version", `{"v":2,"cmd":"read","mode":"outline","url":"https://a.com"}`, "version_mismatch", "unsupported protocol version 2"},
+		{"missing protocol version", `{"cmd":"read","mode":"outline","url":"https://a.com"}`, "version_mismatch", "unsupported protocol version 0"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			f := &fakeReader{}
 			path := startServer(t, f)
 			got := send(t, path, tt.raw)
-			want := protocol.Response{V: 1, Status: "invalid_input", Error: tt.wantErr}
+			want := protocol.Response{V: 1, Status: "invalid_input", Reason: tt.wantReason, Message: tt.wantErr}
 			if !reflect.DeepEqual(got, want) {
 				t.Fatalf("\n got %+v\nwant %+v", got, want)
 			}
@@ -129,10 +130,40 @@ func TestServeRejectsInvalidRequests(t *testing.T) {
 	}
 }
 
-func TestServeReportsReaderFailureAsFailed(t *testing.T) {
-	path := startServer(t, &fakeReader{err: errors.New("navigate: net::ERR_CONNECTION_REFUSED")})
+func TestServeAnswersAPeerThatClosesWithoutSendingAnything(t *testing.T) {
+	path := startServer(t, &fakeReader{})
+	c, err := socket.Dial(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer c.Close()
+	if err := c.(*net.UnixConn).CloseWrite(); err != nil {
+		t.Fatal(err)
+	}
+	var got protocol.Response
+	if err := protocol.Decode(c, &got); err != nil {
+		t.Fatal(err)
+	}
+	want := protocol.Response{V: 1, Status: "invalid_input", Reason: "empty_message", Message: "empty message"}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("\n got %+v\nwant %+v", got, want)
+	}
+}
+
+func TestServeAcceptsUnknownRequestFields(t *testing.T) {
+	f := &fakeReader{nodes: []protocol.Node{{Role: "main"}}}
+	path := startServer(t, f)
+	got := send(t, path, `{"v":1,"cmd":"read","mode":"outline","url":"https://a.com","extra":{"x":1}}`)
+	want := protocol.Response{V: 1, Status: "ok", URL: "https://a.com", Outline: []protocol.Node{{Role: "main"}}, Tokens: 4}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("\n got %+v\nwant %+v", got, want)
+	}
+}
+
+func TestServeReportsAnUnclassifiedReaderFailureAsFailedOutlineFailed(t *testing.T) {
+	path := startServer(t, &fakeReader{err: errors.New("outline script: boom")})
 	got := send(t, path, `{"v":1,"cmd":"read","mode":"outline","url":"http://127.0.0.1:1/"}`)
-	want := protocol.Response{V: 1, Status: "failed", Error: "navigate: net::ERR_CONNECTION_REFUSED"}
+	want := protocol.Response{V: 1, Status: "failed", Reason: "outline_failed", Message: "outline script: boom"}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("\n got %+v\nwant %+v", got, want)
 	}

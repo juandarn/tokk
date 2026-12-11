@@ -2,6 +2,7 @@ package protocol
 
 import (
 	"bytes"
+	"errors"
 	"io"
 	"reflect"
 	"strings"
@@ -36,8 +37,13 @@ func TestEncodeExactWireFormat(t *testing.T) {
 		},
 		{
 			"error response carries no outline",
-			Response{V: 1, Status: StatusInvalidInput, Error: "bad"},
-			`{"v":1,"status":"invalid_input","error":"bad"}` + "\n",
+			Response{V: 1, Status: StatusInvalidInput, Reason: "unknown_flag", Message: "bad"},
+			`{"v":1,"status":"invalid_input","reason":"unknown_flag","message":"bad"}` + "\n",
+		},
+		{
+			"failed response keeps the final url after the reason and message",
+			Response{V: 1, Status: StatusFailed, Reason: "http_404", Message: "main document answered 404", URL: "https://a.com/x"},
+			`{"v":1,"status":"failed","reason":"http_404","message":"main document answered 404","url":"https://a.com/x"}` + "\n",
 		},
 	}
 	for _, tt := range tests {
@@ -102,7 +108,6 @@ func TestDecodeRejectsWithExactReason(t *testing.T) {
 		{"malformed json", "{not json", "malformed message"},
 		{"wrong version", `{"v":2,"cmd":"read"}`, "unsupported protocol version 2"},
 		{"missing version", `{"cmd":"read"}`, "unsupported protocol version 0"},
-		{"unknown field", `{"v":1,"cmd":"read","bogus":1}`, "malformed message"},
 		{"wrong field type", `{"v":1,"cmd":5}`, "malformed message"},
 	}
 	for _, tt := range tests {
@@ -113,6 +118,55 @@ func TestDecodeRejectsWithExactReason(t *testing.T) {
 				t.Fatalf("err = %v, want prefix %q", err, tt.wantErr)
 			}
 		})
+	}
+}
+
+func TestDecodeIgnoresUnknownFieldsBothWays(t *testing.T) {
+	var r Request
+	if err := Decode(strings.NewReader(`{"v":1,"cmd":"read","mode":"outline","url":"https://a.com","future":{"x":[1]}}`), &r); err != nil {
+		t.Fatalf("request with an unknown field: %v", err)
+	}
+	if want := (Request{V: 1, Cmd: "read", Mode: "outline", URL: "https://a.com"}); r != want {
+		t.Fatalf("got %+v want %+v", r, want)
+	}
+	var resp Response
+	if err := Decode(strings.NewReader(`{"v":1,"status":"ok","url":"u","outline":[{"role":"main","extra":true}],"tokens":1,"cursor":"abc"}`), &resp); err != nil {
+		t.Fatalf("response with an unknown field: %v", err)
+	}
+	if want := (Response{V: 1, Status: StatusOK, URL: "u", Outline: []Node{{Role: "main"}}, Tokens: 1}); !reflect.DeepEqual(resp, want) {
+		t.Fatalf("got %+v want %+v", resp, want)
+	}
+}
+
+func TestDecodeErrorsCarryAReason(t *testing.T) {
+	tests := []struct{ name, in, wantReason, wantMsg string }{
+		{"empty", "", "empty_message", "empty message"},
+		{"malformed", "{nope", "malformed_message", "malformed message: invalid character 'n' looking for beginning of object key string"},
+		{"v2 is rejected", `{"v":2,"cmd":"read"}`, "version_mismatch", "unsupported protocol version 2"},
+		{"missing v", `{"cmd":"read"}`, "version_mismatch", "unsupported protocol version 0"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var r Request
+			err := Decode(strings.NewReader(tt.in), &r)
+			var pe *Error
+			if !errors.As(err, &pe) || pe.Reason != tt.wantReason || pe.Message != tt.wantMsg {
+				t.Fatalf("err = %#v, want reason %q message %q", err, tt.wantReason, tt.wantMsg)
+			}
+		})
+	}
+}
+
+func TestIsReason(t *testing.T) {
+	for _, r := range []string{"dns", "connection_refused", "not_running", "unknown_flag", "http_404", "http_500", "http_599"} {
+		if !IsReason(r) {
+			t.Errorf("IsReason(%q) = false", r)
+		}
+	}
+	for _, r := range []string{"", "boom", "http_", "http_200", "http_600", "http_4o4", "DNS"} {
+		if IsReason(r) {
+			t.Errorf("IsReason(%q) = true", r)
+		}
 	}
 }
 

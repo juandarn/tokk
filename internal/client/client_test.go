@@ -56,26 +56,27 @@ func fakeDaemon(t *testing.T, reply string) (sock string, request <-chan string)
 func TestInvalidInputExitsTwoWithJSONOnStdoutAndDiagnosticOnStderr(t *testing.T) {
 	const noDaemon = "/nonexistent/tokk.sock" // proves the daemon is never needed to reject bad input
 	tests := []struct {
-		name    string
-		args    []string
-		wantErr string
+		name       string
+		args       []string
+		wantReason string
+		wantErr    string
 	}{
-		{"no arguments", nil, "missing subcommand; valid: read, daemon run"},
-		{"unknown subcommand", []string{"dance"}, `unknown subcommand "dance"; valid: read, daemon run`},
-		{"unknown flag", []string{"read", "--bogus", "https://a.com"}, "flag provided but not defined: -bogus"},
-		{"unknown flag after the url", []string{"read", "https://a.com", "--bogus"}, "flag provided but not defined: -bogus"},
-		{"missing url", []string{"read", "--mode", "outline"}, "expected exactly one URL argument"},
-		{"two urls", []string{"read", "https://a.com", "https://b.com"}, "expected exactly one URL argument"},
-		{"unsupported mode", []string{"read", "--mode", "actions", "https://a.com"}, `unsupported mode "actions"; valid: outline`},
-		{"unsupported format", []string{"read", "--format", "xml", "https://a.com"}, `unsupported format "xml"; valid: json, text`},
-		{"daemon without run", []string{"daemon"}, "usage: tokk daemon run"},
-		{"mode flag without value", []string{"read", "https://a.com", "--mode"}, "flag needs an argument: -mode"},
+		{"no arguments", nil, "missing_subcommand", "missing subcommand; valid: read, daemon run"},
+		{"unknown subcommand", []string{"dance"}, "unknown_subcommand", `unknown subcommand "dance"; valid: read, daemon run`},
+		{"unknown flag", []string{"read", "--bogus", "https://a.com"}, "unknown_flag", "flag provided but not defined: -bogus"},
+		{"unknown flag after the url", []string{"read", "https://a.com", "--bogus"}, "unknown_flag", "flag provided but not defined: -bogus"},
+		{"missing url", []string{"read", "--mode", "outline"}, "missing_url", "expected exactly one URL argument"},
+		{"two urls", []string{"read", "https://a.com", "https://b.com"}, "too_many_urls", "expected exactly one URL argument"},
+		{"unsupported mode", []string{"read", "--mode", "actions", "https://a.com"}, "unsupported_mode", `unsupported mode "actions"; valid: outline`},
+		{"unsupported format", []string{"read", "--format", "xml", "https://a.com"}, "unsupported_format", `unsupported format "xml"; valid: json, text`},
+		{"daemon without run", []string{"daemon"}, "usage", "usage: tokk daemon run"},
+		{"mode flag without value", []string{"read", "https://a.com", "--mode"}, "missing_flag_value", "flag needs an argument: -mode"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			exit, stdout, stderr := run(map[string]string{"TOKK_ADDR": noDaemon}, tt.args...)
 			quoted, _ := json.Marshal(tt.wantErr)
-			wantOut := `{"v":1,"status":"invalid_input","error":` + string(quoted) + `}` + "\n"
+			wantOut := `{"v":1,"status":"invalid_input","reason":"` + tt.wantReason + `","message":` + string(quoted) + `}` + "\n"
 			if exit != 2 || stdout != wantOut || stderr != "tokk: "+tt.wantErr+"\n" {
 				t.Fatalf("exit=%d\n stdout=%q\nwant   =%q\n stderr=%q", exit, stdout, wantOut, stderr)
 			}
@@ -100,7 +101,7 @@ func TestDaemonDownExitsSixAsDaemonError(t *testing.T) {
 			if exit != 6 {
 				t.Fatalf("exit = %d, want 6", exit)
 			}
-			if !bytes.HasPrefix([]byte(stdout), []byte(`{"v":1,"status":"daemon_error","error":"`+wantErr)) || stdout[len(stdout)-3:] != "\"}\n" {
+			if !bytes.HasPrefix([]byte(stdout), []byte(`{"v":1,"status":"daemon_error","reason":"not_running","message":"`+wantErr)) || stdout[len(stdout)-3:] != "\"}\n" {
 				t.Fatalf("stdout = %q", stdout)
 			}
 			if !bytes.HasPrefix([]byte(stderr), []byte("tokk: "+wantErr)) {
@@ -138,24 +139,31 @@ func TestExitCodeFollowsDaemonStatus(t *testing.T) {
 		},
 		{
 			"failed exits 1",
-			`{"v":1,"status":"failed","error":"navigate: boom"}` + "\n",
+			`{"v":1,"status":"failed","reason":"dns","message":"navigate: boom"}` + "\n",
 			1,
-			`{"v":1,"status":"failed","error":"navigate: boom"}` + "\n",
+			`{"v":1,"status":"failed","reason":"dns","message":"navigate: boom"}` + "\n",
 			"tokk: failed: navigate: boom\n",
 		},
 		{
 			"invalid_input from the daemon exits 2",
-			`{"v":1,"status":"invalid_input","error":"nope"}` + "\n",
+			`{"v":1,"status":"invalid_input","reason":"bad_page","message":"nope"}` + "\n",
 			2,
-			`{"v":1,"status":"invalid_input","error":"nope"}` + "\n",
+			`{"v":1,"status":"invalid_input","reason":"bad_page","message":"nope"}` + "\n",
 			"tokk: invalid_input: nope\n",
 		},
 		{
-			"an unknown status is a failure, never success",
+			"an unknown status is a failure, never success, and gets a reason",
 			`{"v":1,"status":"mystery"}` + "\n",
 			1,
-			`{"v":1,"status":"mystery"}` + "\n",
-			"tokk: mystery: \n",
+			`{"v":1,"status":"mystery","reason":"bad_reply","message":"daemon answered status \"mystery\" without a reason"}` + "\n",
+			"tokk: mystery: daemon answered status \"mystery\" without a reason\n",
+		},
+		{
+			"a known non-ok status without a reason is completed by the client",
+			`{"v":1,"status":"failed"}` + "\n",
+			1,
+			`{"v":1,"status":"failed","reason":"bad_reply","message":"daemon answered status \"failed\" without a reason"}` + "\n",
+			"tokk: failed: daemon answered status \"failed\" without a reason\n",
 		},
 	}
 	for _, tt := range tests {
@@ -170,16 +178,16 @@ func TestExitCodeFollowsDaemonStatus(t *testing.T) {
 }
 
 func TestBrokenDaemonRepliesExitSix(t *testing.T) {
-	tests := []struct{ name, reply string }{
-		{"daemon hangs up without replying", ""},
-		{"daemon replies with garbage", "not json\n"},
-		{"daemon speaks another protocol version", `{"v":2,"status":"ok"}` + "\n"},
+	tests := []struct{ name, reply, reason string }{
+		{"daemon hangs up without replying", "", "no_reply"},
+		{"daemon replies with garbage", "not json\n", "bad_reply"},
+		{"daemon speaks another protocol version", `{"v":2,"status":"ok"}` + "\n", "version_mismatch"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			sock, _ := fakeDaemon(t, tt.reply)
 			exit, stdout, stderr := run(map[string]string{"TOKK_ADDR": sock}, "read", "https://a.com")
-			if exit != 6 || !bytes.HasPrefix([]byte(stdout), []byte(`{"v":1,"status":"daemon_error","error":"read response: `)) || stderr == "" {
+			if exit != 6 || !bytes.HasPrefix([]byte(stdout), []byte(`{"v":1,"status":"daemon_error","reason":"`+tt.reason+`","message":"read response: `)) || stderr == "" {
 				t.Fatalf("exit=%d stdout=%q stderr=%q", exit, stdout, stderr)
 			}
 		})

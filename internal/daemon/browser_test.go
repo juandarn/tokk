@@ -133,7 +133,7 @@ func TestReadOutlineUnreachableURLIsFailedExit1(t *testing.T) {
 	if exit != 1 {
 		t.Fatalf("exit = %d, want 1; stdout=%s", exit, stdout)
 	}
-	if !strings.HasPrefix(stdout, `{"v":1,"status":"failed","error":"navigate:`) || !strings.HasSuffix(stdout, "}\n") {
+	if !strings.HasPrefix(stdout, `{"v":1,"status":"failed","reason":"outline_failed","message":"navigate:`) || !strings.HasSuffix(stdout, "}\n") {
 		t.Fatalf("stdout = %s", stdout)
 	}
 	if !strings.HasPrefix(stderr, "tokk: failed: navigate:") {
@@ -143,7 +143,7 @@ func TestReadOutlineUnreachableURLIsFailedExit1(t *testing.T) {
 
 func TestReadOutlineRejectsNonHTTPSchemeWithoutOpeningTheBrowser(t *testing.T) {
 	exit, stdout, _ := readOutline(t, "file:///etc/passwd")
-	want := `{"v":1,"status":"invalid_input","error":"url must be an absolute http or https URL"}` + "\n"
+	want := `{"v":1,"status":"invalid_input","reason":"unsupported_scheme","message":"url must be an absolute http or https URL"}` + "\n"
 	if exit != 2 || stdout != want {
 		t.Fatalf("exit=%d stdout=%s", exit, stdout)
 	}
