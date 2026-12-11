@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 64" width="168" height="64" role="img" aria-label="tokk">
+  <rect x="5" y="9" width="24" height="46" rx="3" fill="none" stroke="#1B1F24" stroke-width="2.5"/>
+  <circle cx="23" cy="33" r="2" fill="#1B1F24"/>
+  <g fill="none" stroke="#E8590C" stroke-width="3" stroke-linecap="round">
+    <path d="M36 25H41"/>
+    <path d="M36 37H41"/>
+  </g>
+  <text x="55" y="47" font-family="ui-sans-serif, -apple-system, 'SF Pro Text', Inter, Helvetica, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-1" fill="#1B1F24">tokk</text>
+</svg>

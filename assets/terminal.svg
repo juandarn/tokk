@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" height="480" role="img" aria-label="Terminal session: tokk read, then tokk act waiting for owner approval before an irreversible click.">
+  <style>
+    text { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 15px; fill: #E6EDF3; }
+    .g { fill: #8B949E; }
+    .a { fill: #E8590C; }
+    .t { font-family: ui-sans-serif, -apple-system, "SF Pro Text", Inter, Helvetica, Arial, sans-serif; font-size: 12px; fill: #8B949E; }
+  </style>
+  <rect x="0.75" y="0.75" width="998.5" height="478.5" rx="10" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
+  <path d="M1 44H999" stroke="#21262D" stroke-width="1.5"/>
+  <circle cx="26" cy="22" r="6" fill="#30363D"/>
+  <circle cx="48" cy="22" r="6" fill="#30363D"/>
+  <circle cx="70" cy="22" r="6" fill="#30363D"/>
+  <text class="t" x="500" y="26" text-anchor="middle">tokk</text>
+
+  <text x="28" y="90"><tspan class="g">$ </tspan>tokk read --mode outline https://shop.example</text>
+  <text x="28" y="120"><tspan class="g">{"v":1,"outline":[{"role":</tspan>"search"<tspan class="g">},{"role":</tspan>"button"<tspan class="g">,"name":</tspan>"Add to cart"<tspan class="g">}, ...],"tokens":</tspan>312<tspan class="g">}</tspan></text>
+
+  <text x="28" y="180"><tspan class="g">$ </tspan>tokk act -s s_1 <tspan class="g">\</tspan></text>
+  <text x="46" y="210">'<tspan class="g">[{"click":{"role":</tspan>"button"<tspan class="g">,"name":</tspan>"Add to cart"<tspan class="g">}},{"click":{"role":</tspan>"button"<tspan class="g">,"name":</tspan>"Pay now"<tspan class="g">}}]</tspan>'</text>
+  <text class="a" x="28" y="256">tokk: knock knock — "Pay now" is irreversible. Waiting for owner approval (Touch ID)…</text>
+  <text x="28" y="286"><tspan class="g">{"v":1,"status":</tspan>"ok"<tspan class="g">,"approved":true,"diff":{"added":[</tspan>"Order #1042 confirmed"<tspan class="g">]}}</tspan></text>
+
+  <text x="28" y="346" class="g">$</text>
+  <rect x="46" y="333" width="9" height="17" fill="#8B949E"/>
+</svg>

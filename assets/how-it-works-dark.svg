@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="Pipeline: agent, tokk client, Unix socket, daemon, approval gate with Touch ID, Chromium.">
+  <style>
+    text { font-family: ui-sans-serif, -apple-system, "SF Pro Text", Inter, Helvetica, Arial, sans-serif; text-anchor: middle; }
+    .n { font-size: 14px; fill: #E6EDF3; }
+    .c { font-size: 12px; fill: #8B949E; }
+    .k { font-size: 12px; fill: #E8590C; }
+    .box { fill: #0D1117; stroke: #30363D; stroke-width: 1.5; }
+    .ar { fill: none; stroke: #6E7681; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .gate { fill: none; stroke: #E8590C; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="1200" height="360" fill="#0D1117"/>
+
+  <rect class="box" x="40" y="120" width="150" height="64" rx="8"/>
+  <rect class="box" x="230" y="120" width="170" height="64" rx="8"/>
+  <rect class="box" x="440" y="120" width="150" height="64" rx="8"/>
+  <rect class="box" x="630" y="120" width="170" height="64" rx="8"/>
+  <rect class="box" x="960" y="120" width="200" height="64" rx="8"/>
+
+  <g class="n">
+    <text x="115" y="150">agent</text>
+    <text x="315" y="150">tokk</text>
+    <text x="515" y="150">Unix socket</text>
+    <text x="715" y="150">daemon</text>
+    <text x="1060" y="150">Chromium</text>
+  </g>
+  <g class="c">
+    <text x="115" y="170">any LLM</text>
+    <text x="315" y="170">Go client</text>
+    <text x="515" y="170">local only</text>
+    <text x="715" y="170">Go + CDP (rod)</text>
+    <text x="1060" y="170">the real page</text>
+  </g>
+
+  <g class="ar">
+    <path d="M190 152H222M216 147L222 152L216 157"/>
+    <path d="M400 152H432M426 147L432 152L426 157"/>
+    <path d="M590 152H622M616 147L622 152L616 157"/>
+    <path d="M800 152H854"/>
+    <path d="M906 152H952M946 147L952 152L946 157"/>
+  </g>
+
+  <g class="gate">
+    <rect x="862" y="120" width="36" height="64" rx="3"/>
+    <path d="M862 184L880 176V128L862 120"/>
+    <circle cx="890" cy="152" r="1.5" fill="#E8590C"/>
+  </g>
+  <text class="k" x="880" y="102">approval gate</text>
+  <text class="c" x="1060" y="102">irreversible step: pay, confirm, delete</text>
+
+  <path d="M880 184V248" stroke="#E8590C" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+  <rect x="780" y="248" width="200" height="48" rx="8" fill="#0D1117" stroke="#E8590C" stroke-width="1.5"/>
+  <text class="n" x="880" y="269">owner</text>
+  <text class="c" x="880" y="287">Touch ID or macOS password</text>
+
+  <text class="c" x="40" y="330" style="text-anchor:start">Reads and reversible steps pass straight through. An irreversible step waits at the door until the owner approves.</text>
+</svg>

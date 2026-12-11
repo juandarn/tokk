@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="tokk: a fast, token-efficient browser for AI agents. It knocks before it buys.">
+  <style>
+    text { font-family: ui-sans-serif, -apple-system, "SF Pro Text", Inter, Helvetica, Arial, sans-serif; }
+    .n { font-size: 14px; fill: #1B1F24; }
+    .c { font-size: 12px; fill: #57606A; }
+    .box { fill: #FFFFFF; stroke: #D0D7DE; stroke-width: 1.5; }
+    .ar { fill: none; stroke: #8C959F; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="1280" height="400" fill="#FBFBFC"/>
+  <g transform="translate(80 52) scale(1.5)">
+    <rect x="5" y="9" width="24" height="46" rx="3" fill="none" stroke="#1B1F24" stroke-width="2.5"/>
+    <circle cx="23" cy="33" r="2" fill="#1B1F24"/>
+    <g fill="none" stroke="#E8590C" stroke-width="3" stroke-linecap="round">
+      <path d="M36 25H41"/>
+      <path d="M36 37H41"/>
+    </g>
+    <text x="55" y="47" font-size="44" font-weight="700" letter-spacing="-1" fill="#1B1F24">tokk</text>
+  </g>
+  <text x="80" y="196" font-size="20" fill="#1B1F24">A fast, token-efficient browser for AI agents — it knocks before it buys.</text>
+
+  <rect class="box" x="80" y="262" width="180" height="48" rx="8"/>
+  <rect class="box" x="315" y="262" width="180" height="48" rx="8"/>
+  <rect class="box" x="550" y="262" width="180" height="48" rx="8"/>
+  <rect class="box" x="785" y="262" width="180" height="48" rx="8" style="stroke:#E8590C"/>
+  <rect class="box" x="1020" y="262" width="180" height="48" rx="8"/>
+
+  <g class="ar">
+    <path d="M268 286H307M301 281L307 286L301 291"/>
+    <path d="M503 286H542M536 281L542 286L536 291"/>
+    <path d="M738 286H777M771 281L777 286L771 291"/>
+    <path d="M973 286H1012M1006 281L1012 286L1006 291"/>
+  </g>
+
+  <g class="n" text-anchor="middle">
+    <text x="170" y="291">agent</text>
+    <text x="405" y="291">tokk act</text>
+    <text x="640" y="291">page</text>
+    <text x="875" y="291">knock</text>
+    <text x="1110" y="291">done</text>
+  </g>
+  <g class="c" text-anchor="middle">
+    <text x="170" y="334">calls tokk</text>
+    <text x="405" y="334">several steps per call</text>
+    <text x="640" y="334">outline, search, diff</text>
+    <text x="875" y="334">owner approves with Touch ID</text>
+    <text x="1110" y="334">diff returned</text>
+  </g>
+</svg>
