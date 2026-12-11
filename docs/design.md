@@ -186,7 +186,7 @@ They follow clig.dev, POSIX and XDG.
 | `wait` | `{"wait": "Booking confirmed"}` (text or role+name, with a cap) | Repeatable |
 | `read` | `{"read": "outline"}`, `{"read": {"search": "..."}}` | Repeatable |
 
-Any step can carry `"irreversible": true`. `type` also accepts `"keys": true` (section 7) and `"append": true`: by default `type` **replaces** the current value of the field (selects all and then `insertText`). Uploading files (`upload`) is out of v1 unless it turns out to be needed.
+Any step can carry `"irreversible": true`. `type` also accepts `"keys": true` (section 7) and `"append": true`: by default `type` **replaces** the current value of the field (selects all and then `insertText`). Uploading files (`upload`) is out of v1 unless it turns out to be needed. **Superseded:** `upload` is in v1 ([page-model.md](page-model.md) section 7).
 
 ### Output
 Always **one JSON on stdout**, also on errors. No loose text (diagnostics and event lines go to stderr).
@@ -243,6 +243,9 @@ The agent must read `status` in the JSON first; the exit code is a summary. Code
 
 ### Output budgets
 Every mode has a cap, so that a result never blows up the context:
+
+> **Superseded** for the model modes (`outline`, `actions`, `search`, diff): they use token budgets ([page-model.md](page-model.md) section 4), not line or element caps.
+
 | Mode | Default cap |
 |---|---|
 | `outline` | 60 lines |
@@ -430,6 +433,8 @@ flowchart LR
 The daemon does not ask for authentication: it records the intent and executes. It is documented in the `--help` as **not secure**; it is for tests, not for preventing anything.
 
 ### How an irreversible step is detected
+> **Superseded:** approvals gate payments only. Names such as `delete`, `send`, `enviar`, `eliminar`, `confirm` or `submit` no longer ask for approval on their own; the payment rule is in [page-model.md](page-model.md) section 7.
+
 First the **element is resolved**, then it is classified. Classification is **by effect**, not only by name:
 - Submission of a form with a method other than GET.
 - A name that matches an extended multilingual list (Spanish and English): `pagar`, `comprar`, `confirmar`, `reservar`, `enviar`, `finalizar`, `realizar pedido`, `eliminar`, `cancelar reserva`, `pay`, `buy`, `confirm`, `submit`, `place order`, `book now`, `delete`, `send`.
