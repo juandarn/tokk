@@ -225,9 +225,14 @@ func tokkPayload(bin, sock, url string) bench.SiteTokens {
 	total := 0
 	for page := 1; page <= maxPages; page++ {
 		s, rep, out := tokkRead(bin, sock, url, page)
+		if s.Outcome() != "ok" && s.Reason != "bad_page" { // one retry, recorded, for transient daemon or network failures
+			first := s.Outcome()
+			s, rep, out = tokkRead(bin, sock, url, page)
+			st.Note = strings.TrimSpace(st.Note + fmt.Sprintf(" page %d retried once after %s (second try: %s).", page, first, s.Outcome()))
+		}
 		if page > 1 && s.Reason == "bad_page" { // the outline shrank between reads; keep what was read
 			st.Pages = page - 1
-			st.Note = fmt.Sprintf("outline page count changed between reads; summed %d pages", page-1)
+			st.Note = strings.TrimSpace(st.Note + fmt.Sprintf(" outline page count changed between reads; summed %d pages.", page-1))
 			break
 		}
 		if s.Outcome() != "ok" {
@@ -315,6 +320,9 @@ func notes(res bench.Result) []string {
 		"Memory is RSS from `ps`: shared pages are counted once per process, so the Chrome sum overstates unique memory. Peak is the largest total seen by 100 ms polling during the concurrent passes.",
 		"tokk payload is the JSON stdout of `tokk read --mode outline --format json`, summed over every outline page (60 entries per page); page 1 alone is in the raw JSON. Baselines come from a separate headless Chrome, loaded to the same load event tokk waits for, with HTTP errors recorded as not measured.",
 		"Tokens are bytes / 4 everywhere. This is a rough estimator, not a real tokenizer.",
+		"Every `--page N` request makes the daemon load the URL again and cut page N from a fresh outline (server dispatch calls Outline per request), so reading a P-page outline costs P page loads and the outline can change between pages.",
+		"Round-to-round variance is high (real network, third-party sites); read the per-round rows, not just the median. A round with one slow site dominates both the sequential and the concurrent wall time.",
+		"Sites can serve different content to different clients: where Playwright MCP or agent-browser return a few dozen tokens while tokk or the raw HTML return thousands for the same URL, that tool most likely received a bot challenge or interstitial. This was not verified by looking at the pages.",
 	}
 	for _, s := range res.Tokens {
 		if s.Note != "" {
