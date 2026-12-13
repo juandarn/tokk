@@ -199,10 +199,15 @@ func (br *Browser) outlineOnce(ctx context.Context, url string) (Result, int, er
 	defer tab.Close()
 	nav := tab.Do(ctx, act.Step{Kind: act.Goto, URL: url}, page.StepOpts{Quiet: true})
 	if nav.Status != protocol.StatusOK {
-		if strings.HasPrefix(nav.Reason, "http_") {
+		switch {
+		case strings.HasPrefix(nav.Reason, "http_"):
 			res.URL = tab.ResponseURL()
+		case nav.Reason == protocol.ReasonWall:
+			if u := tab.URL(); strings.HasPrefix(u, "http") {
+				res.URL = u
+			}
 		}
-		return res, gen, &protocol.Error{Reason: nav.Reason, Message: nav.Message}
+		return res, gen, &protocol.Error{Reason: nav.Reason, Message: nav.Message, Kind: nav.Kind}
 	}
 	// The budget may be spent by now: what loaded is still outlined.
 	octx, cancel := context.WithTimeout(context.WithoutCancel(ctx), finalTimeout)

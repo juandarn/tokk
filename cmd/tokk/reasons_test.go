@@ -218,6 +218,7 @@ func TestEveryNonOKResponseCarriesADocumentedReason(t *testing.T) {
 		"empty_page":               "internal/daemon TestReadNeverReturnsAnEmptyOutlineAsOK",
 		"not_rendered":             "internal/daemon TestReadNeverReturnsAnEmptyOutlineAsOK",
 		"no_outline":               "internal/daemon TestReadNeverReturnsAnEmptyOutlineAsOK",
+		"wall":                     "internal/daemon TestReadOnAWallIsNotOKAndNamesTheKindAndTheFinalURL",
 		"response_too_large":       "internal/daemon TestServeFailsClearlyWhenTheResponseWouldExceedTheMessageLimit",
 		"outline_failed":           "internal/daemon TestServeReportsAnUnclassifiedReaderFailureAsFailedOutlineFailed",
 		"empty_message":            "internal/daemon TestServeAnswersAPeerThatClosesWithoutSendingAnything",

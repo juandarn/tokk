@@ -67,6 +67,9 @@ func (t *Tab) doGoto(ctx context.Context, s act.Step) Outcome {
 		status = t.tr.status
 	}
 	t.tr.mu.Unlock()
+	if status == 403 || status == 429 {
+		return wallOutcome(protocol.KindBlocked)
+	}
 	if status >= 400 {
 		return failed(fmt.Sprintf("http_%d", status), "main document answered HTTP %d", status)
 	}

@@ -46,6 +46,7 @@ func (r Response) marshalAct() ([]byte, error) {
 		V         int          `json:"v"`
 		Status    string       `json:"status"`
 		Reason    string       `json:"reason,omitempty"`
+		Kind      string       `json:"kind,omitempty"`
 		Message   string       `json:"message,omitempty"`
 		Session   string       `json:"session,omitempty"`
 		Change    string       `json:"change"`
@@ -55,7 +56,7 @@ func (r Response) marshalAct() ([]byte, error) {
 		Pages     int          `json:"pages,omitempty"`
 		NextPage  int          `json:"next_page,omitempty"`
 		Page      *pageView    `json:"page,omitempty"`
-	}{r.V, r.Status, r.Reason, r.Message, r.Session, change, r.Steps, notes, r.Truncated, r.Pages, r.NextPage, view})
+	}{r.V, r.Status, r.Reason, r.Kind, r.Message, r.Session, change, r.Steps, notes, r.Truncated, r.Pages, r.NextPage, view})
 }
 
 // UnmarshalJSON reads both response shapes; "page" is a number for a paged
