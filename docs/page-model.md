@@ -321,6 +321,8 @@ One rule for every site:
 | Captcha | reCAPTCHA, hCaptcha or Turnstile frames or challenge scripts covering main content | `failed`, reason `captcha_required`. tokk never solves it; the owner can, through the headed hand-off |
 | Blocked | 403 or 429 with a challenge page, or a known bot-wall interstitial with no content | `failed`, reason `blocked_by_site` |
 
+**Implemented for `goto` (read, `read -s <url>` and act):** a navigation that ends on a wall is `failed` with reason `wall` and `kind` (`captcha`, `login`, `verification`, `blocked`), the final URL (`url` on a read, `page.url` on an act) and a fixed message that says what happened and what to do. Signals, none per site: status 403 or 429 (`blocked`); the final host or path differs from the requested one and the final path holds a challenge word (`captcha`, `challenge`, `verify`, `verification`, `blocked`, `forbidden`, `access-denied`, `login`, `sign-in`); a page under 600 characters of text with a challenge title ("Just a moment", "Access denied"...) or a captcha widget (reCAPTCHA, hCaptcha, Turnstile); a redirect that ends on a page with a password field (`login`) or a one-time-code field (`verification`). Asking for a sign-in or verification URL yourself is never a wall. The overlay login wall and `consent_wall` notes below are not implemented yet.
+
 This turns #23's silent wall into either a dismissible overlay or a reason. Whether the three `http_403` sites and the MercadoLibre listings stop walling once the user agent is fixed is measured by the 2x2 of section 5. A 403 that survives honest defaults stays `blocked_by_site`: that is the correct answer, not a bug to evade.
 
 **Headed hand-off** (approved). The owner can take over a session to solve a captcha or a login with 2FA:

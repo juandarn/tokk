@@ -65,6 +65,7 @@ type Outcome struct {
 	CoveredBy  string
 	NotSettled bool
 	Navigated  bool
+	Kind       string // set with reason "wall"
 }
 
 func failed(reason, format string, args ...any) Outcome {
@@ -123,6 +124,11 @@ func (t *Tab) Do(ctx context.Context, s act.Step, o StepOpts) Outcome {
 	}
 	if after := t.docID(ctx); s.Kind == act.Goto || before != after {
 		out.Navigated = true
+	}
+	if s.Kind == act.Goto {
+		if kind := t.wall(ctx, s.URL); kind != "" {
+			return wallOutcome(kind)
+		}
 	}
 	if out.Navigated && o.Quiet {
 		t.awaitContent(ctx)

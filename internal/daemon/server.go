@@ -201,7 +201,7 @@ func (s *Server) dispatch(ctx context.Context, req protocol.Request) protocol.Re
 		resp := fail(protocol.StatusFailed, protocol.ReasonOutlineFailed, err.Error())
 		var pe *protocol.Error
 		if errors.As(err, &pe) {
-			resp.Reason, resp.Message = pe.Reason, pe.Message
+			resp.Reason, resp.Message, resp.Kind = pe.Reason, pe.Message, pe.Kind
 		}
 		resp.URL = res.URL
 		if errors.Is(err, ErrFatal) {

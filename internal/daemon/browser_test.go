@@ -105,6 +105,7 @@ func TestMain(m *testing.M) {
 		fmt.Fprint(w, "<!doctype html><h1>Order placed</h1>")
 	})
 	readinessRoutes(mux)
+	wallRoutes(mux)
 	site = httptest.NewServer(mux)
 
 	code := 0

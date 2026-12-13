@@ -536,8 +536,19 @@
     obs.observe(document, mutationInit);
   });
 
+  // wall reports the generic signals a verification, captcha or login page
+  // shows: its title, how much text it has, a challenge widget, a password
+  // field, a one-time-code field.
+  const wall = () => ({
+    title: clean(document.title).slice(0, 120),
+    text: document.body ? clean(document.body.innerText).length : 0,
+    widget: !!document.querySelector('.g-recaptcha,.h-captcha,.cf-turnstile,[data-sitekey],iframe[src*="recaptcha"],iframe[src*="hcaptcha"],iframe[src*="challenges.cloudflare.com"]'),
+    password: !!document.querySelector('input[type=password]'),
+    otp: !!document.querySelector('input[autocomplete~="one-time-code"]'),
+  });
+
   return (globalThis.__tokk = {
-    doc, outline, resolve, payName, payNamed, navigates, activated, check, stable, reaches, describe,
+    doc, outline, wall, resolve, payName, payNamed, navigates, activated, check, stable, reaches, describe,
     prepareText, chooseOption, quiet, content, waitFor, waitTarget, mark, diff,
   });
 })()

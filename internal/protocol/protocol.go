@@ -49,6 +49,7 @@ const (
 	ReasonResponseTooLarge   = "response_too_large"
 	ReasonBrowserUnavailable = "browser_unavailable"
 	ReasonOutlineFailed      = "outline_failed"
+	ReasonWall               = "wall" // navigation ended on a captcha, login, verification or block; see Kind
 
 	// failed (nothing to outline; partial when an act ran other steps)
 	ReasonEmptyPage   = "empty_page"
@@ -119,11 +120,19 @@ const (
 	ReasonStopFailed            = "stop_failed"
 )
 
+// Wall kinds: the "kind" of a failure with reason "wall".
+const (
+	KindCaptcha      = "captcha"
+	KindLogin        = "login"
+	KindVerification = "verification"
+	KindBlocked      = "blocked"
+)
+
 // Reasons lists every fixed reason code. http_<status> codes are matched by
 // IsReason instead of being listed.
 var Reasons = []string{
 	ReasonDNS, ReasonConnectionRefused, ReasonTLS, ReasonTimeout, ReasonNetworkError,
-	ReasonResponseTooLarge, ReasonBrowserUnavailable, ReasonOutlineFailed,
+	ReasonResponseTooLarge, ReasonBrowserUnavailable, ReasonOutlineFailed, ReasonWall,
 	ReasonEmptyPage, ReasonNotRendered, ReasonNoOutline,
 	ReasonMissingSubcommand, ReasonUnknownSubcommand, ReasonUsage, ReasonUnknownFlag,
 	ReasonMissingFlagValue, ReasonBadFlagValue, ReasonMissingURL, ReasonTooManyURLs,
@@ -160,6 +169,7 @@ func IsReason(r string) bool {
 type Error struct {
 	Reason  string
 	Message string
+	Kind    string // set with reason "wall"
 }
 
 func (e *Error) Error() string { return e.Message }
@@ -220,9 +230,11 @@ const NotePageNotSettled = "page_not_settled"
 // Response is returned by the daemon and printed by the client. Every
 // response with a status other than ok carries a Reason and a Message.
 type Response struct {
-	V       int    `json:"v"`
-	Status  string `json:"status"`
-	Reason  string `json:"reason,omitempty"`
+	V      int    `json:"v"`
+	Status string `json:"status"`
+	Reason string `json:"reason,omitempty"`
+	// Kind refines reason "wall": captcha, login, verification or blocked.
+	Kind    string `json:"kind,omitempty"`
 	Message string `json:"message,omitempty"`
 	URL     string `json:"url,omitempty"`
 	Outline []Node `json:"outline,omitempty"`
@@ -361,9 +373,9 @@ func Decode(r io.Reader, v any) error {
 		var typ *json.UnmarshalTypeError
 		switch {
 		case errors.Is(err, io.EOF):
-			return &Error{ReasonEmptyMessage, "empty message"}
+			return &Error{Reason: ReasonEmptyMessage, Message: "empty message"}
 		case errors.As(err, &syn), errors.As(err, &typ), errors.Is(err, io.ErrUnexpectedEOF):
-			return &Error{ReasonMalformedMessage, fmt.Sprintf("malformed message: %v", err)}
+			return &Error{Reason: ReasonMalformedMessage, Message: fmt.Sprintf("malformed message: %v", err)}
 		}
 		return fmt.Errorf("read message: %w", err) // transport failure, not the peer's content
 	}
@@ -377,7 +389,7 @@ func Decode(r io.Reader, v any) error {
 		return fmt.Errorf("unsupported target %T", v)
 	}
 	if ver != Version {
-		return &Error{ReasonVersionMismatch, fmt.Sprintf("unsupported protocol version %d", ver)}
+		return &Error{Reason: ReasonVersionMismatch, Message: fmt.Sprintf("unsupported protocol version %d", ver)}
 	}
 	return nil
 }

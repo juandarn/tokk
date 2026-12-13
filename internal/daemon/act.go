@@ -171,7 +171,7 @@ func (s *Server) act(ctx context.Context, req protocol.Request) protocol.Respons
 		}
 	}
 	if bad != nil {
-		resp.Reason, resp.Message = bad.Reason, bad.Message
+		resp.Reason, resp.Message, resp.Kind = bad.Reason, bad.Message, bad.Kind
 		resp.State.Candidates, resp.State.Closest, resp.State.CoveredBy = bad.Candidates, bad.Closest, bad.CoveredBy
 		switch bad.Status {
 		case protocol.StatusFailed:
@@ -264,6 +264,7 @@ func (s *Server) readSession(ctx context.Context, req protocol.Request) protocol
 				}
 			}
 			resp := fail(out.Status, out.Reason, out.Message)
+			resp.Kind = out.Kind
 			resp.Session, resp.URL = sess.id, sess.tab.URL()
 			return resp
 		}
