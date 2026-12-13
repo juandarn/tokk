@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -227,6 +228,19 @@ type Node struct {
 // NotePageNotSettled says the page was still loading or changing.
 const NotePageNotSettled = "page_not_settled"
 
+// HintPageNotSettled explains NotePageNotSettled to an agent that has never
+// seen the code. It is fixed text, never derived from the page.
+const HintPageNotSettled = "The page was still loading when it was read, so parts may be missing. " +
+	"If something you need is not there, read again with a larger --timeout (for example --timeout 60) or add a wait step for the text you expect."
+
+// hint is the plain-language line for the notes, or "" when none needs one.
+func hint(notes []string) string {
+	if slices.Contains(notes, NotePageNotSettled) {
+		return HintPageNotSettled
+	}
+	return ""
+}
+
 // Response is returned by the daemon and printed by the client. Every
 // response with a status other than ok carries a Reason and a Message.
 type Response struct {
@@ -342,6 +356,7 @@ func (r Response) MarshalJSON() ([]byte, error) {
 		Session   string   `json:"session,omitempty"`
 		URL       string   `json:"url,omitempty"`
 		Notes     []string `json:"notes,omitempty"`
+		Hint      string   `json:"hint,omitempty"`
 		Outline   []Node   `json:"outline"`
 		Tokens    int      `json:"tokens"`
 		Unnamed   int      `json:"unnamed,omitempty"`
@@ -349,7 +364,7 @@ func (r Response) MarshalJSON() ([]byte, error) {
 		Page      int      `json:"page,omitempty"`
 		Pages     int      `json:"pages,omitempty"`
 		NextPage  int      `json:"next_page,omitempty"`
-	}{V: r.V, Status: r.Status, Session: r.Session, URL: r.URL, Notes: r.Notes, Outline: nodes, Tokens: r.Tokens, Unnamed: r.Unnamed}
+	}{V: r.V, Status: r.Status, Session: r.Session, URL: r.URL, Notes: r.Notes, Hint: hint(r.Notes), Outline: nodes, Tokens: r.Tokens, Unnamed: r.Unnamed}
 	if r.Pages > 1 {
 		out.Truncated, out.Page, out.Pages, out.NextPage = &r.Truncated, r.Page, r.Pages, r.NextPage
 	}

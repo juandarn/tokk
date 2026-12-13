@@ -40,7 +40,8 @@ func readinessRoutes(mux *http.ServeMux) {
 	})
 }
 
-const notSettled = `"notes":["page_not_settled"],`
+const notSettledHint = `"hint":"The page was still loading when it was read, so parts may be missing. If something you need is not there, read again with a larger --timeout (for example --timeout 60) or add a wait step for the text you expect.",`
+const notSettled = `"notes":["page_not_settled"],` + notSettledHint
 
 // readOK is the exact stdout of a one page read.
 func readOK(url, notes, outline string) string {
@@ -138,7 +139,7 @@ func TestSessionReadAndActGotoFollowTheSameReadinessRule(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			id := openSession(t)
 			exit, stdout := act(t, id, tt.step, tt.extra...)
-			wantAct(t, exit, stdout, 0, fmt.Sprintf(`{"v":1,"status":"ok","session":%q,"change":"outline","steps":%s,"notes":["page_not_settled"],"truncated":false,"page":{"url":%q,"outline":%s}}`,
+			wantAct(t, exit, stdout, 0, fmt.Sprintf(`{"v":1,"status":"ok","session":%q,"change":"outline","steps":%s,"notes":["page_not_settled"],`+notSettledHint+`"truncated":false,"page":{"url":%q,"outline":%s}}`,
 				id, okSteps("goto"), target, outline))
 		})
 	}
