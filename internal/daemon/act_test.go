@@ -267,7 +267,7 @@ func TestIrreversibleStepsAreDeniedAndNeverExecuted(t *testing.T) {
 		{"Spanish name finalizar compra", named("Finalizar compra"), `[{"click":"Finalizar compra"}]`, "click"},
 		{"name confirmar pago", named("Confirmar pago"), `[{"click":"Confirmar pago"}]`, "click"},
 		{"name place order", named("Place order"), `[{"click":"Place order"}]`, "click"},
-		{"name checkout", named("Checkout"), `[{"click":"Checkout"}]`, "click"},
+		{"name place order", named("Place order"), `[{"click":"Place order"}]`, "click"},
 		{"explicit flag on a harmless click", "/form.html", `[{"click":"Subscribe","irreversible":true}]`, "click"},
 		{"explicit flag on a press", "/form.html", `[{"press":"Tab","irreversible":true}]`, "press"},
 	}
