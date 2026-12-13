@@ -5,6 +5,7 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"sync/atomic"
 
 	"github.com/go-rod/rod"
 	"github.com/go-rod/rod/lib/proto"
@@ -236,9 +237,25 @@ type session struct {
 func (s session) GetSessionID() proto.TargetSessionID { return s.id }
 func (s session) GetContext() context.Context         { return s.ctx }
 
+// attachFault, when set, fails every frame attach so a test can prove the
+// gate fails closed on a frame it cannot read.
+var attachFault atomic.Pointer[error]
+
+// SetAttachFault makes frame attaches fail with err; nil restores them.
+func SetAttachFault(err error) {
+	if err == nil {
+		attachFault.Store(nil)
+		return
+	}
+	attachFault.Store(&err)
+}
+
 // frameDocument reads an out-of-process frame's DOM. It attaches by hand: rod's
 // PageFromTarget sends commands only top-level targets accept.
 func (t *Tab) frameDocument(ctx context.Context, id proto.TargetTargetID) (*proto.DOMNode, error) {
+	if f := attachFault.Load(); f != nil {
+		return nil, *f
+	}
 	browser := t.inc.Context(ctx)
 	att, err := proto.TargetAttachToTarget{TargetID: id, Flatten: true}.Call(browser)
 	if err != nil {

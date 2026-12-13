@@ -23,25 +23,6 @@ func (br *Browser) HasIframeTarget() bool {
 	return false
 }
 
-// KillIframeProcesses kills the renderer of every out-of-process frame, which
-// leaves their iframe elements with no target to attach to.
-func (br *Browser) KillIframeProcesses() error {
-	b, _ := br.current()
-	res, err := proto.TargetGetTargets{}.Call(b)
-	if err != nil {
-		return err
-	}
-	for _, ti := range res.TargetInfos {
-		if ti.Type != "iframe" {
-			continue
-		}
-		if _, err := (proto.TargetCloseTarget{TargetID: ti.TargetID}).Call(b); err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
 // SetClock replaces the clock that stamps session use, so tests can age sessions.
 func (s *Server) SetClock(now func() time.Time) { s.now = now }
 
