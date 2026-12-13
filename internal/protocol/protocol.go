@@ -88,6 +88,8 @@ const (
 	ReasonSessionLimit     = "session_limit"
 	ReasonSessionLost      = "session_lost"
 	ReasonSessionBusy      = "session_busy"
+	ReasonHandoff          = "handoff" // busy: the owner has the session in a visible window
+	ReasonNoHandoff        = "no_handoff"
 	ReasonAmbiguousTarget  = "ambiguous_target"
 	ReasonApprovalNotReady = "approval_not_implemented"
 
@@ -148,7 +150,7 @@ var Reasons = []string{
 	ReasonUnknownStep, ReasonUnsupportedStep, ReasonBadStep, ReasonUnknownKey,
 	ReasonBadTimeout, ReasonMissingSession,
 	ReasonSessionNotFound, ReasonSessionExpired, ReasonSessionLimit, ReasonSessionLost,
-	ReasonSessionBusy, ReasonAmbiguousTarget, ReasonApprovalNotReady,
+	ReasonSessionBusy, ReasonHandoff, ReasonNoHandoff, ReasonAmbiguousTarget, ReasonApprovalNotReady,
 }
 
 // IsReason reports whether r is a documented reason code: one of Reasons or
@@ -183,7 +185,8 @@ type Request struct {
 	URL  string `json:"url,omitempty"`
 	Page int    `json:"page,omitempty"` // 1-based; 0 means the first page
 
-	// Session commands and act. Op is open, close or list for Cmd "session".
+	// Session commands and act. Op is open, close or list for Cmd "session",
+	// and open, done or cancel for Cmd "handoff".
 	Op        string  `json:"op,omitempty"`
 	Session   string  `json:"session,omitempty"`
 	Steps     RawJSON `json:"steps,omitempty"`
@@ -270,6 +273,8 @@ type Response struct {
 	Change   string        `json:"change,omitempty"`
 	Steps    []StepResult  `json:"steps,omitempty"`
 	Notes    []string      `json:"notes,omitempty"`
+	// Handoff is open, done or cancelled on the answer to a hand-off command.
+	Handoff string `json:"handoff,omitempty"`
 	// State is the act "page" object. Everything from the page goes in here.
 	State *PageState `json:"-"`
 }
@@ -326,6 +331,15 @@ func (r Response) MarshalJSON() ([]byte, error) {
 	switch {
 	case r.Steps != nil:
 		return r.marshalAct()
+	case r.Status == StatusOK && r.Handoff != "":
+		return json.Marshal(struct {
+			V       int    `json:"v"`
+			Status  string `json:"status"`
+			Session string `json:"session"`
+			Handoff string `json:"handoff"`
+			URL     string `json:"url"`
+			Message string `json:"message"`
+		}{r.V, r.Status, r.Session, r.Handoff, r.URL, r.Message})
 	case r.Status == StatusOK && r.Sessions != nil:
 		return json.Marshal(struct {
 			V        int           `json:"v"`

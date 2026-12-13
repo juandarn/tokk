@@ -30,8 +30,8 @@ type chromeProc struct {
 
 // chromeArgs is rod's default flag set without the TCP port and without the
 // flags that turn off site isolation, popup blocking or mark automation.
-func chromeArgs() (args []string, userDataDir string) {
-	l := launcher.New().Headless(true).
+func chromeArgs(headless bool) (args []string, userDataDir string) {
+	l := launcher.New().Headless(headless).
 		Delete(flags.RemoteDebuggingPort).
 		Delete("disable-site-isolation-trials").
 		Delete("disable-popup-blocking").
@@ -42,7 +42,7 @@ func chromeArgs() (args []string, userDataDir string) {
 	return l.FormatArgs(), l.Get(flags.UserDataDir)
 }
 
-func startChrome(bin string) (*chromeProc, error) {
+func startChrome(bin string, headless bool) (*chromeProc, error) {
 	childIn, in, err := os.Pipe()
 	if err != nil {
 		return nil, err
@@ -55,7 +55,7 @@ func startChrome(bin string) (*chromeProc, error) {
 	}
 	defer childOut.Close()
 
-	args, dir := chromeArgs()
+	args, dir := chromeArgs(headless)
 	cmd := exec.Command(bin, args...)
 	cmd.ExtraFiles = []*os.File{childIn, childOut} // fds 3 and 4
 	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
@@ -98,7 +98,12 @@ func (c *chromeProc) Cleanup() {
 
 // launchChromium starts Chromium. A locally installed Chrome is preferred;
 // rod downloads Chromium only when none is found.
-func launchChromium() (*chromeProc, *rod.Browser, error) {
+func launchChromium() (*chromeProc, *rod.Browser, error) { return launchChrome(true) }
+
+// launchWindow starts a visible Chrome with a profile of its own, for a hand-off.
+func launchWindow() (*chromeProc, *rod.Browser, error) { return launchChrome(false) }
+
+func launchChrome(headless bool) (*chromeProc, *rod.Browser, error) {
 	bin, ok := launcher.LookPath()
 	if !ok {
 		var err error
@@ -106,7 +111,7 @@ func launchChromium() (*chromeProc, *rod.Browser, error) {
 			return nil, nil, fmt.Errorf("download browser: %w", err)
 		}
 	}
-	c, err := startChrome(bin)
+	c, err := startChrome(bin, headless)
 	if err != nil {
 		return nil, nil, fmt.Errorf("launch browser: %w", err)
 	}

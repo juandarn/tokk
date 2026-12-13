@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"sort"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/juandarn/tokk/internal/page"
@@ -36,6 +37,16 @@ type session struct {
 	closed bool               // closed while an act was running
 	cancel context.CancelFunc // aborts the running act
 	diff   []protocol.DiffEntry
+	// handoff is the visible window the owner holds the session in, if any.
+	handoff atomic.Pointer[Window]
+}
+
+// discard closes the session's window and its tab.
+func (sess *session) discard() {
+	if w := sess.handoff.Swap(nil); w != nil {
+		w.Close()
+	}
+	sess.tab.Close()
 }
 
 type sessions struct {
@@ -98,15 +109,19 @@ func (s *Server) openSession(ctx context.Context) (*session, *protocol.Response)
 
 // acquire takes the session for one act or read: it must exist, be inside its
 // TTL, belong to the live browser and not be in use.
-func (s *Server) acquire(id string) (*session, *protocol.Response) {
+func (s *Server) acquire(id string) (*session, *protocol.Response) { return s.acquireFor(id, false) }
+
+// acquireFor is acquire; allowHandoff lets the hand-off commands take a
+// session whose window is open.
+func (s *Server) acquireFor(id string, allowHandoff bool) (*session, *protocol.Response) {
 	ss := s.sess
 	ss.mu.Lock()
 	sess := ss.byID[id]
-	if sess != nil && s.now().Sub(sess.last) >= s.cfg.SessionTTL && !sess.busy {
+	if sess != nil && s.now().Sub(sess.last) >= s.cfg.SessionTTL && !sess.busy && sess.handoff.Load() == nil {
 		delete(ss.byID, id)
 		ss.expired[id] = s.cfg.SessionTTL
 		ss.mu.Unlock()
-		sess.tab.Close()
+		sess.discard()
 		ss.mu.Lock()
 		sess = nil
 	}
@@ -119,6 +134,10 @@ func (s *Server) acquire(id string) (*session, *protocol.Response) {
 			r = sessionError(protocol.ReasonSessionExpired, id, "session %s was closed after %s idle", id, ttl)
 		}
 		return nil, &r
+	case sess.handoff.Load() != nil && !allowHandoff:
+		ss.mu.Unlock()
+		r := handoffBusy(id)
+		return nil, &r
 	case sess.busy:
 		ss.mu.Unlock()
 		r := fail(protocol.StatusBusy, protocol.ReasonSessionBusy, fmt.Sprintf("session %s already has an act or read in progress", id))
@@ -127,7 +146,7 @@ func (s *Server) acquire(id string) (*session, *protocol.Response) {
 	case sess.gen != s.backend.Generation():
 		delete(ss.byID, id)
 		ss.mu.Unlock()
-		sess.tab.Close()
+		sess.discard()
 		r := sessionError(protocol.ReasonSessionLost, id, "the browser restarted and session %s was lost; open a new one", id)
 		return nil, &r
 	}
@@ -150,7 +169,7 @@ func (s *Server) drop(sess *session) {
 	s.sess.mu.Lock()
 	delete(s.sess.byID, sess.id)
 	s.sess.mu.Unlock()
-	sess.tab.Close()
+	sess.discard()
 }
 
 func (s *Server) closeSession(id string) protocol.Response {
@@ -167,7 +186,7 @@ func (s *Server) closeSession(id string) protocol.Response {
 		sess.cancel()
 	}
 	ss.mu.Unlock()
-	sess.tab.Close()
+	sess.discard()
 	return protocol.Response{V: protocol.Version, Status: protocol.StatusOK, Session: id}
 }
 
@@ -203,7 +222,7 @@ func (s *Server) sweep() {
 	var stale []*session
 	ss.mu.Lock()
 	for id, sess := range ss.byID {
-		if !sess.busy && now.Sub(sess.last) >= s.cfg.SessionTTL {
+		if !sess.busy && sess.handoff.Load() == nil && now.Sub(sess.last) >= s.cfg.SessionTTL {
 			delete(ss.byID, id)
 			ss.expired[id] = s.cfg.SessionTTL
 			stale = append(stale, sess)
@@ -211,7 +230,7 @@ func (s *Server) sweep() {
 	}
 	ss.mu.Unlock()
 	for _, sess := range stale {
-		sess.tab.Close()
+		sess.discard()
 	}
 }
 
@@ -240,6 +259,6 @@ func (s *Server) closeAll() {
 		if sess.cancel != nil {
 			sess.cancel()
 		}
-		sess.tab.Close()
+		sess.discard()
 	}
 }

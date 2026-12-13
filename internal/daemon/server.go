@@ -163,6 +163,8 @@ func (s *Server) dispatch(ctx context.Context, req protocol.Request) protocol.Re
 		return s.act(ctx, req)
 	case req.Cmd == "session" && s.sess != nil:
 		return s.sessionCmd(ctx, req)
+	case req.Cmd == "handoff" && s.sess != nil:
+		return s.handoffCmd(ctx, req)
 	case req.Cmd != "read":
 		valid := "read"
 		if s.sess != nil {

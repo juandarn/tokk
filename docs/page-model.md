@@ -325,6 +325,8 @@ One rule for every site:
 
 This turns #23's silent wall into either a dismissible overlay or a reason. Whether the three `http_403` sites and the MercadoLibre listings stop walling once the user agent is fixed is measured by the 2x2 of section 5. A 403 that survives honest defaults stays `blocked_by_site`: that is the correct answer, not a bug to evade.
 
+**Headed hand-off, as built (M3.10, first cut).** `tokk handoff -s SESSION` opens a visible Chrome with a profile of its own, loaded with the session's cookies at the session's URL; `tokk handoff done -s SESSION` reads the window's final URL and cookies, closes the window and deletes its profile, copies the cookies into the session and loads that URL (a wall that is still up is reported as `wall`); `tokk handoff cancel -s SESSION` closes it and changes nothing. While a window is open, `read` and `act` on the session are `busy` with reason `handoff`, and the idle TTL does not close the session. The window keeps Chrome's own honest identity. **Not built yet:** the daemon-owned banner, localStorage and sessionStorage copy (cookies only), a done signal from the window itself (the owner or the agent runs `done`), and the owner-only guard (any local process that can reach the socket can run `done`).
+
 **Headed hand-off** (approved). The owner can take over a session to solve a captcha or a login with 2FA:
 - The daemon opens a **separate headed Chrome** loaded with the session's storage; the headless session is paused.
 - While the hand-off is open, every `act` and `read` on the session fails with `busy` reason `handoff`: the agent neither acts nor reads anything the owner types.

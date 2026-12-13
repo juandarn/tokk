@@ -87,6 +87,23 @@ func (t *Tab) Close() {
 	_ = t.inc.Context(ctx).Close()
 }
 
+// Cookies returns every cookie of the tab's context.
+func (t *Tab) Cookies(ctx context.Context) ([]*proto.NetworkCookie, error) {
+	ctx, done := bounded(ctx, t.life)
+	defer done()
+	return t.inc.Context(ctx).GetCookies()
+}
+
+// SetCookies adds cookies to the tab's context.
+func (t *Tab) SetCookies(ctx context.Context, cookies []*proto.NetworkCookieParam) error {
+	if len(cookies) == 0 {
+		return nil // rod clears the context on an empty list
+	}
+	ctx, done := bounded(ctx, t.life)
+	defer done()
+	return t.inc.Context(ctx).SetCookies(cookies)
+}
+
 // URL is the tab's current URL.
 func (t *Tab) URL() string {
 	ctx, cancel := context.WithTimeout(t.life, callTimeout)
