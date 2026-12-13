@@ -387,6 +387,14 @@
       && !el.hasAttribute('onclick') && norm(el.getAttribute('role')) !== 'button';
   };
 
+  // A checkbox, radio or switch only flips its own state and never submits, so
+  // its name ("Subscribe" to a newsletter) does not gate it.
+  const toggles = (el) => {
+    const role = norm(el.getAttribute('role'));
+    if (role) return ['checkbox', 'radio', 'switch'].includes(role);
+    return el.tagName === 'INPUT' && ['checkbox', 'radio'].includes(el.type);
+  };
+
   // The element Enter or Space would activate: for Enter in a form field, the
   // form's default submit button.
   const activated = (enter) => {
@@ -548,7 +556,7 @@
   });
 
   return (globalThis.__tokk = {
-    doc, outline, wall, resolve, payName, payNamed, navigates, activated, check, stable, reaches, describe,
+    doc, outline, wall, resolve, payName, payNamed, navigates, toggles, activated, check, stable, reaches, describe,
     prepareText, chooseOption, quiet, content, waitFor, waitTarget, mark, diff,
   });
 })()

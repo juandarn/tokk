@@ -39,6 +39,28 @@ func TestEveryPaymentNameOfTheDocIsGatedAndReservationsAreNot(t *testing.T) {
 	}
 }
 
+// A control that only toggles its own state cannot pay, whatever it is called:
+// the newsletter checkbox "Subscribe" must not be taken for a purchase.
+func TestAStateToggleWithAPaymentNameIsNotGated(t *testing.T) {
+	cases := map[string]string{
+		"checkbox":      `<label><input type="checkbox"> %s</label>`,
+		"radio":         `<label><input type="radio" name="r"> %s</label>`,
+		"role checkbox": `<div role="checkbox" aria-checked="false" tabindex="0" aria-label="%s">x</div>`,
+		"role switch":   `<div role="switch" aria-checked="false" tabindex="0" aria-label="%s">x</div>`,
+	}
+	id := openSession(t)
+	for kind, markup := range cases {
+		for _, name := range []string{"Subscribe", "Donate", "Pay now"} {
+			t.Run(kind+" "+name, func(t *testing.T) {
+				act(t, id, fmt.Sprintf(`[{"goto":%q}]`, snippetURL(fmt.Sprintf(markup, name))))
+				if exit, stdout := act(t, id, fmt.Sprintf(`[{"click":%q}]`, name)); exit != 0 {
+					t.Fatalf("a toggle is not a payment: exit=%d %s", exit, stdout)
+				}
+			})
+		}
+	}
+}
+
 func TestPaymentNamesIgnoreCaseAndAccents(t *testing.T) {
 	for _, name := range []string{"PAGAR AHORA", "Comprár", "Suscríbirse", "Finalizár compra"} {
 		t.Run(name, func(t *testing.T) {
