@@ -151,8 +151,20 @@ func TestQueryFoldsAccentsAndStemsLongWords(t *testing.T) {
 		d.Units = append(d.Units, Unit{Kind: "t", Parts: txt(fmt.Sprintf("bloque %d %s", i, strings.Repeat("relleno ", 20)))})
 	}
 	d.Units[17].Parts = txt("Política de cancelaciones del hotel")
-	got := Render("u", d, Options{Query: "cancelacion politica", Budget: 100})
+	got := Render("u", d, Options{Query: "cancelacion", Budget: 100})
 	if !strings.Contains(got.Text, "Política de cancelaciones del hotel") {
 		t.Fatalf("accent or stem miss\n%s", got.Text)
+	}
+}
+
+func TestQueryFoldsAccents(t *testing.T) {
+	d := Doc{Title: "x"}
+	for i := 0; i < 30; i++ {
+		d.Units = append(d.Units, Unit{Kind: "t", Parts: txt(fmt.Sprintf("bloque %d %s", i, strings.Repeat("relleno ", 20)))})
+	}
+	d.Units[17].Parts = txt("Menú del día")
+	got := Render("u", d, Options{Query: "menu", Budget: 100})
+	if !strings.Contains(got.Text, "Menú del día") {
+		t.Fatalf("accent miss\n%s", got.Text)
 	}
 }
