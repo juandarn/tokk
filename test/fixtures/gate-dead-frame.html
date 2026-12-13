@@ -1,0 +1,8 @@
+<!doctype html>
+<meta charset="utf-8">
+<iframe id="f" width="1" height="1"></iframe>
+<button type="button" onclick="fetch('/order')">Continue</button>
+<script>
+  // Another site than the page's own, so site isolation puts it in its own process.
+  document.getElementById('f').src = 'http://localhost:' + location.port + '/card.html';
+</script>
