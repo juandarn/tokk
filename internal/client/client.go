@@ -55,7 +55,8 @@ Steps: [{"goto":"https://..."},{"click":"Add to cart"},{"type":["Name","Juan"]},
 
 --timeout (or TOKK_TIMEOUT) is in seconds, default 30, at most 300. A page that
 responded is never a timeout: you get what loaded.
-Note page_not_settled: the page is still loading or changing; the result is usable; read again with -s if something is missing.
+Note page_not_settled (with a "hint"): the page was still loading when it was read, so parts may be missing.
+If something you need is absent, read again with a larger --timeout or add a wait step.
 
 The daemon starts automatically on the first command that needs it (its log is
 daemon.log next to the socket). Stop it with ` + "`tokk daemon stop`" + `.

@@ -52,11 +52,12 @@ func (r Response) marshalAct() ([]byte, error) {
 		Change    string       `json:"change"`
 		Steps     []StepResult `json:"steps"`
 		Notes     []string     `json:"notes"`
+		Hint      string       `json:"hint,omitempty"`
 		Truncated bool         `json:"truncated"`
 		Pages     int          `json:"pages,omitempty"`
 		NextPage  int          `json:"next_page,omitempty"`
 		Page      *pageView    `json:"page,omitempty"`
-	}{r.V, r.Status, r.Reason, r.Kind, r.Message, r.Session, change, r.Steps, notes, r.Truncated, r.Pages, r.NextPage, view})
+	}{r.V, r.Status, r.Reason, r.Kind, r.Message, r.Session, change, r.Steps, notes, hint(notes), r.Truncated, r.Pages, r.NextPage, view})
 }
 
 // UnmarshalJSON reads both response shapes; "page" is a number for a paged

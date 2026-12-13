@@ -100,7 +100,7 @@ func TestEncodeSessionAndActShapesExactly(t *testing.T) {
 				Steps:     []StepResult{{I: 0, Step: "goto", Status: StatusOK}},
 				Truncated: true, Pages: 2, NextPage: 2,
 				State: &PageState{URL: "u", Outline: []Node{{Role: "main"}}}},
-			`{"v":1,"status":"ok","session":"s_1","change":"outline","steps":[{"i":0,"step":"goto","status":"ok"}],"notes":["page_not_settled"],"truncated":true,"pages":2,"next_page":2,` +
+			`{"v":1,"status":"ok","session":"s_1","change":"outline","steps":[{"i":0,"step":"goto","status":"ok"}],"notes":["page_not_settled"],"hint":"The page was still loading when it was read, so parts may be missing. If something you need is not there, read again with a larger --timeout (for example --timeout 60) or add a wait step for the text you expect.","truncated":true,"pages":2,"next_page":2,` +
 				`"page":{"url":"u","outline":[{"role":"main"}]}}` + "\n",
 		},
 		{
