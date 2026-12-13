@@ -40,12 +40,11 @@ func (t *Tab) paymentReason(ctx context.Context, el proto.RuntimeRemoteObjectID,
 	return t.regionReason(ctx, el, enter)
 }
 
-// paymentNamed matches both names of the element: the page index's, which the
-// agent targets by, and Chrome's, which includes CSS content and spacing. A
-// plain navigation link never matches; its region is still classified.
+// paymentNamed matches the page index's name and Chrome's. Plain links and
+// state toggles never match; their region is still classified.
 func (t *Tab) paymentNamed(ctx context.Context, el proto.RuntimeRemoteObjectID) (bool, error) {
 	var nav, named bool
-	if err := t.call(ctx, el, "function(){return globalThis.__tokk.navigates(this)}", &nav); err != nil || nav {
+	if err := t.call(ctx, el, "function(){return globalThis.__tokk.navigates(this)||globalThis.__tokk.toggles(this)}", &nav); err != nil || nav {
 		return false, err
 	}
 	if err := t.call(ctx, el, "function(){return globalThis.__tokk.payNamed(this)}", &named); err != nil || named {
