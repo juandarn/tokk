@@ -2,10 +2,12 @@ package page
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/ysmood/gson"
 
 	"github.com/juandarn/tokk/internal/protocol"
+	"github.com/juandarn/tokk/internal/view"
 )
 
 func gsonValue(v any) gson.JSON { return gson.New(v) }
@@ -45,6 +47,20 @@ func (t *Tab) Final(ctx context.Context, navigated bool) (State, error) {
 	}
 	t.markDoc = doc
 	return st, nil
+}
+
+// Text reads the current page as text blocks with refs that act accepts. Refs
+// are never reused in a session: each read continues after the last one issued.
+func (t *Tab) Text(ctx context.Context, refs bool) (view.Doc, error) {
+	var doc view.Doc
+	ctx, done := bounded(ctx, t.life)
+	defer done()
+	expr := fmt.Sprintf("globalThis.__tokk.text({refs:%t,base:%d})", refs, t.refBase)
+	if err := t.value(ctx, expr, &doc); err != nil {
+		return doc, err
+	}
+	t.refBase = max(t.refBase, doc.Ref)
+	return doc, nil
 }
 
 // Outline reads the current page without touching the diff base, except when

@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"net/url"
 	"sort"
+	"strconv"
 	"strings"
 
 	"github.com/juandarn/tokk/internal/protocol"
@@ -32,6 +33,7 @@ type Target struct {
 	Name string
 	Role string
 	Nth  int
+	Ref  int // @N from the text view; Name is empty then
 }
 
 // Step is one parsed step.
@@ -170,6 +172,9 @@ func parseTarget(raw json.RawMessage, allowNth bool) (Target, *protocol.Error) {
 		if strings.TrimSpace(name) == "" {
 			return Target{}, bad(protocol.ReasonBadStep, "the target name is empty")
 		}
+		if n, ok := parseRef(name); ok && allowNth {
+			return Target{Ref: n}, nil
+		}
 		return Target{Name: name}, nil
 	}
 	var obj struct {
@@ -196,6 +201,13 @@ func parseTarget(raw json.RawMessage, allowNth bool) (Target, *protocol.Error) {
 		t.Nth = *obj.Nth
 	}
 	return t, nil
+}
+
+// parseRef reads "@12": the read views print @<digits> only for refs.
+func parseRef(s string) (int, bool) {
+	rest, ok := strings.CutPrefix(s, "@")
+	n, err := strconv.Atoi(rest)
+	return n, ok && err == nil && n > 0 && strconv.Itoa(n) == rest
 }
 
 func parsePair(raw json.RawMessage, s *Step, what, second string) *protocol.Error {
@@ -247,7 +259,17 @@ func parseGoto(raw json.RawMessage, s *Step) *protocol.Error {
 	if json.Unmarshal(raw, &s.URL) != nil {
 		return bad(protocol.ReasonBadStep, "goto takes a URL string")
 	}
+	if IsRootRelative(s.URL) {
+		return nil
+	}
 	return CheckURL(s.URL)
+}
+
+// IsRootRelative reports whether u is a path such as /search?q=x, the form the
+// read views print for a link on the same site. A goto resolves it against the
+// session's current page.
+func IsRootRelative(u string) bool {
+	return strings.HasPrefix(u, "/") && !strings.HasPrefix(u, "//") && !strings.HasPrefix(u, `/\`)
 }
 
 // CheckURL accepts only absolute http and https URLs.

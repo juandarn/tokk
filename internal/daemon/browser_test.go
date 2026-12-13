@@ -88,6 +88,11 @@ func TestMain(m *testing.M) {
 		}
 		fmt.Fprint(w, "</body>")
 	})
+	mux.HandleFunc("/cards", func(w http.ResponseWriter, r *http.Request) {
+		n, _ := strconv.Atoi(r.URL.Query().Get("n"))
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		fmt.Fprint(w, "<!doctype html><h1>Catalog</h1>"+cards(n))
+	})
 	mux.HandleFunc("/search", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		fmt.Fprintf(w, "<!doctype html><title>Results</title><h1>Results for %s</h1>", html.EscapeString(r.URL.Query().Get("q")))

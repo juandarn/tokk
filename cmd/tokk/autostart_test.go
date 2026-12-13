@@ -121,7 +121,7 @@ func TestFirstReadStartsADaemonThatStaysUntilStopped(t *testing.T) {
 	url, want := fixtureSite(t)
 	r := newRunDir(t)
 
-	exit, stdout, _ := r.tokk(t, nil, "read", url)
+	exit, stdout, _ := r.tokk(t, nil, "read", "--mode", "outline", url)
 	if exit != 0 || stdout != want {
 		t.Fatalf("exit=%d\n stdout=%q\nwant   =%q", exit, stdout, want)
 	}
@@ -137,7 +137,7 @@ func TestFirstReadStartsADaemonThatStaysUntilStopped(t *testing.T) {
 	}
 
 	// A second read reuses the same daemon.
-	if exit, stdout, _ := r.tokk(t, nil, "read", url); exit != 0 || stdout != want {
+	if exit, stdout, _ := r.tokk(t, nil, "read", "--mode", "outline", url); exit != 0 || stdout != want {
 		t.Fatalf("second read: exit=%d stdout=%q", exit, stdout)
 	}
 	if again, _ := r.pid(); again != pid {
@@ -188,7 +188,7 @@ func TestTwoClientsOnAFreshDirStartExactlyOneDaemon(t *testing.T) {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			e, o, _ := r.tokk(t, nil, "read", url)
+			e, o, _ := r.tokk(t, nil, "read", "--mode", "outline", url)
 			results[i] = result{e, o}
 		}()
 	}
@@ -227,7 +227,7 @@ func TestStaleSocketFileIsReplaced(t *testing.T) {
 		t.Fatalf("setup: stale socket missing: %v %v", fi, err)
 	}
 
-	exit, stdout, _ := r.tokk(t, nil, "read", url)
+	exit, stdout, _ := r.tokk(t, nil, "read", "--mode", "outline", url)
 	if exit != 0 || stdout != want {
 		t.Fatalf("exit=%d stdout=%q", exit, stdout)
 	}

@@ -185,6 +185,10 @@ type Request struct {
 	URL  string `json:"url,omitempty"`
 	Page int    `json:"page,omitempty"` // 1-based; 0 means the first page
 
+	// Query and Budget shape the text view: rank blocks by Query within Budget tokens.
+	Query  string `json:"query,omitempty"`
+	Budget int    `json:"budget,omitempty"`
+
 	// Session commands and act. Op is open, close or list for Cmd "session",
 	// and open, done or cancel for Cmd "handoff".
 	Op        string  `json:"op,omitempty"`
@@ -255,7 +259,11 @@ type Response struct {
 	Message string `json:"message,omitempty"`
 	URL     string `json:"url,omitempty"`
 	Outline []Node `json:"outline,omitempty"`
-	Tokens  int    `json:"tokens,omitempty"`
+	// Text is the text view of a page; Shown and Total count its blocks.
+	Text   string `json:"text,omitempty"`
+	Tokens int    `json:"tokens,omitempty"`
+	Shown  int    `json:"shown,omitempty"`
+	Total  int    `json:"total,omitempty"`
 	// Unnamed counts interactive elements dropped because they have no name.
 	Unnamed int `json:"unnamed,omitempty"`
 
@@ -359,6 +367,20 @@ func (r Response) MarshalJSON() ([]byte, error) {
 			plain
 			State *PageState `json:"page,omitempty"`
 		}{plain(r), r.State})
+	}
+	if r.Text != "" {
+		return json.Marshal(struct {
+			V         int      `json:"v"`
+			Status    string   `json:"status"`
+			Session   string   `json:"session,omitempty"`
+			URL       string   `json:"url,omitempty"`
+			Notes     []string `json:"notes,omitempty"`
+			Text      string   `json:"text"`
+			Tokens    int      `json:"tokens"`
+			Shown     int      `json:"shown"`
+			Total     int      `json:"total"`
+			Truncated bool     `json:"truncated"`
+		}{r.V, r.Status, r.Session, r.URL, r.Notes, r.Text, r.Tokens, r.Shown, r.Total, r.Truncated})
 	}
 	nodes := r.Outline
 	if nodes == nil {

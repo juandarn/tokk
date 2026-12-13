@@ -26,6 +26,7 @@ type Tab struct {
 	tr      *tracker
 	stop    context.CancelFunc
 	markDoc string          // document the diff base was taken on
+	refBase int             // highest ref issued in this session
 	life    context.Context // ends when the browser dies
 }
 

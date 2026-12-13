@@ -8,6 +8,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"net/url"
 	"strings"
 	"time"
 
@@ -39,6 +40,17 @@ func EmptyMessage(reason string) string {
 }
 
 func (t *Tab) doGoto(ctx context.Context, s act.Step) Outcome {
+	if act.IsRootRelative(s.URL) {
+		base, err := url.Parse(t.URL())
+		if err != nil || (base.Scheme != "http" && base.Scheme != "https") {
+			return failed(protocol.ReasonInvalidURL, "%q needs an open http or https page to resolve against; goto an absolute URL first", s.URL)
+		}
+		next, err := base.Parse(s.URL)
+		if err != nil {
+			return failed(protocol.ReasonInvalidURL, "%q is not a valid path", s.URL)
+		}
+		s.URL = next.String()
+	}
 	nav, err := proto.PageNavigate{URL: s.URL}.Call(t.p.Context(ctx))
 	if err != nil {
 		if errors.Is(ctx.Err(), context.DeadlineExceeded) {

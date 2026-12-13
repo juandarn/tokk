@@ -144,6 +144,7 @@ type spec struct {
 	Name string `json:"name"`
 	Role string `json:"role,omitempty"`
 	Nth  int    `json:"nth,omitempty"`
+	Ref  int    `json:"ref,omitempty"`
 }
 
 type resolution struct {
@@ -155,7 +156,7 @@ type resolution struct {
 // resolve finds the target through the page index. On success it returns the
 // element; otherwise the outcome says why not.
 func (t *Tab) resolve(ctx context.Context, tg act.Target, grace bool) (proto.RuntimeRemoteObjectID, *Outcome) {
-	sp := js(spec{Name: tg.Name, Role: tg.Role, Nth: tg.Nth})
+	sp := js(spec{Name: tg.Name, Role: tg.Role, Nth: tg.Nth, Ref: tg.Ref})
 	graced := !grace
 	for {
 		obj, err := t.evaluate(ctx, "globalThis.__tokk.resolve("+sp+")", false)
@@ -172,6 +173,11 @@ func (t *Tab) resolve(ctx context.Context, tg act.Target, grace bool) (proto.Run
 			return "", &o
 		}
 		switch r.Status {
+		case "stale":
+			return "", &Outcome{
+				Status: protocol.StatusFailed, Reason: protocol.ReasonStaleTarget,
+				Message: fmt.Sprintf("@%d is not on this page any more; read the page again for current refs", tg.Ref),
+			}
 		case "ambiguous":
 			return "", &Outcome{
 				Status: protocol.StatusAmbiguous, Reason: protocol.ReasonAmbiguousTarget,

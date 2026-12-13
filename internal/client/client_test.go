@@ -80,7 +80,7 @@ func TestInvalidInputExitsTwoWithJSONOnStdoutAndDiagnosticOnStderr(t *testing.T)
 		{"unknown flag after the url", []string{"read", "https://a.com", "--bogus"}, "unknown_flag", "flag provided but not defined: -bogus"},
 		{"missing url", []string{"read", "--mode", "outline"}, "missing_url", "expected exactly one URL argument"},
 		{"two urls", []string{"read", "https://a.com", "https://b.com"}, "too_many_urls", "expected exactly one URL argument"},
-		{"unsupported mode", []string{"read", "--mode", "actions", "https://a.com"}, "unsupported_mode", `unsupported mode "actions"; valid: outline`},
+		{"unsupported mode", []string{"read", "--mode", "actions", "https://a.com"}, "unsupported_mode", `unsupported mode "actions"; valid: text, outline`},
 		{"unsupported format", []string{"read", "--format", "xml", "https://a.com"}, "unsupported_format", `unsupported format "xml"; valid: json, text`},
 		{"daemon without run", []string{"daemon"}, "usage", "usage: tokk daemon run|stop"},
 		{"mode flag without value", []string{"read", "https://a.com", "--mode"}, "missing_flag_value", "flag needs an argument: -mode"},
@@ -244,7 +244,7 @@ func TestFlagsAreAcceptedBeforeAndAfterTheURL(t *testing.T) {
 		"flags first":       {"read", "--mode", "outline", "--format", "json", "https://a.com/"},
 		"flags last":        {"read", "https://a.com/", "--mode", "outline", "--format", "json"},
 		"flags around":      {"read", "--format", "json", "https://a.com/", "--mode", "outline"},
-		"after double dash": {"read", "--", "https://a.com/"},
+		"after double dash": {"read", "--mode", "outline", "--", "https://a.com/"},
 	}
 	for name, args := range argsets {
 		t.Run(name, func(t *testing.T) {
@@ -262,7 +262,7 @@ func TestFlagsAreAcceptedBeforeAndAfterTheURL(t *testing.T) {
 
 func TestPageFlagIsSentAndValidated(t *testing.T) {
 	sock, request := fakeDaemon(t, `{"v":1,"status":"ok","outline":[],"tokens":0}`+"\n")
-	exit, _, _ := run(map[string]string{"TOKK_ADDR": sock}, "read", "--page", "2", "https://a.com")
+	exit, _, _ := run(map[string]string{"TOKK_ADDR": sock}, "read", "--mode", "outline", "--page", "2", "https://a.com")
 	if exit != 0 {
 		t.Fatalf("exit = %d", exit)
 	}
@@ -276,7 +276,7 @@ func TestPageFlagIsSentAndValidated(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			exit, stdout, stderr := run(map[string]string{"TOKK_ADDR": "/nonexistent/tokk.sock"}, "read", "--page", tt.page, "https://a.com")
+			exit, stdout, stderr := run(map[string]string{"TOKK_ADDR": "/nonexistent/tokk.sock"}, "read", "--mode", "outline", "--page", tt.page, "https://a.com")
 			quoted, _ := json.Marshal(tt.msg)
 			want := `{"v":1,"status":"invalid_input","reason":"` + tt.reason + `","message":` + string(quoted) + `}` + "\n"
 			if exit != 2 || stdout != want || stderr != "tokk: "+tt.msg+"\n" {
@@ -286,9 +286,62 @@ func TestPageFlagIsSentAndValidated(t *testing.T) {
 	}
 }
 
+func TestReadDefaultsToTheTextViewAndSendsQueryAndBudget(t *testing.T) {
+	tests := []struct {
+		name string
+		args []string
+		want string
+	}{
+		{"default", []string{"https://a.com"}, `{"v":1,"cmd":"read","mode":"text","url":"https://a.com"}`},
+		{"query and budget", []string{"--query", "cancel policy", "--budget", "600", "https://a.com"}, `{"v":1,"cmd":"read","mode":"text","url":"https://a.com","query":"cancel policy","budget":600}`},
+		{"explicit outline", []string{"--mode", "outline", "https://a.com"}, `{"v":1,"cmd":"read","mode":"outline","url":"https://a.com"}`},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			sock, request := fakeDaemon(t, `{"v":1,"status":"ok","text":"x","tokens":1}`+"\n")
+			exit, _, _ := run(map[string]string{"TOKK_ADDR": sock}, append([]string{"read"}, tt.args...)...)
+			if got := <-request; exit != 0 || got != tt.want+"\n" {
+				t.Fatalf("exit=%d request = %q, want %q", exit, got, tt.want)
+			}
+		})
+	}
+}
+
+func TestReadFlagsThatDoNotApplyToTheModeAreRejected(t *testing.T) {
+	tests := []struct {
+		name, reason, msg string
+		args              []string
+	}{
+		{"page with the text view", "bad_page", "--page applies to the outline and diff views; the text view uses --query and --budget", []string{"--page", "2"}},
+		{"query with outline", "bad_flag_value", "--query and --budget apply to the text view only", []string{"--mode", "outline", "--query", "x"}},
+		{"budget with outline", "bad_flag_value", "--query and --budget apply to the text view only", []string{"--mode", "outline", "--budget", "100"}},
+		{"zero budget", "bad_flag_value", "budget must be between 1 and 50000 tokens, got 0", []string{"--budget", "0"}},
+		{"huge budget", "bad_flag_value", "budget must be between 1 and 50000 tokens, got 50001", []string{"--budget", "50001"}},
+		{"budget not a number", "bad_flag_value", `invalid value "abc" for flag -budget: parse error`, []string{"--budget", "abc"}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			exit, stdout, stderr := run(map[string]string{"TOKK_ADDR": "/nonexistent/tokk.sock"}, append(append([]string{"read"}, tt.args...), "https://a.com")...)
+			quoted, _ := json.Marshal(tt.msg)
+			want := `{"v":1,"status":"invalid_input","reason":"` + tt.reason + `","message":` + string(quoted) + `}` + "\n"
+			if exit != 2 || stdout != want || stderr != "tokk: "+tt.msg+"\n" {
+				t.Fatalf("exit=%d stdout=%q stderr=%q", exit, stdout, stderr)
+			}
+		})
+	}
+}
+
+func TestTextViewPrintsThePageTextAsIsInTextFormat(t *testing.T) {
+	sock, _ := fakeDaemon(t, `{"v":1,"status":"ok","url":"u","text":"# \"T\" \"u\"\nlink \"A\" @1\n","tokens":9}`+"\n")
+	exit, stdout, _ := run(map[string]string{"TOKK_ADDR": sock}, "read", "--format", "text", "https://a.com")
+	if want := "# \"T\" \"u\"\nlink \"A\" @1\n"; exit != 0 || stdout != want {
+		t.Fatalf("exit=%d stdout=%q want %q", exit, stdout, want)
+	}
+}
+
 func TestTextFormatSaysWhereToContinueWhenTruncated(t *testing.T) {
 	sock, _ := fakeDaemon(t, `{"v":1,"status":"ok","outline":[{"role":"link","name":"A"}],"tokens":9,"truncated":true,"page":1,"pages":84,"next_page":2}`+"\n")
-	exit, stdout, _ := run(map[string]string{"TOKK_ADDR": sock}, "read", "--format", "text", "https://a.com")
+	exit, stdout, _ := run(map[string]string{"TOKK_ADDR": sock}, "read", "--mode", "outline", "--format", "text", "https://a.com")
 	if want := "link \"A\"\n# truncated: page 1 of 84; next: --page 2\n"; exit != 0 || stdout != want {
 		t.Fatalf("exit=%d stdout=%q want %q", exit, stdout, want)
 	}
@@ -296,7 +349,7 @@ func TestTextFormatSaysWhereToContinueWhenTruncated(t *testing.T) {
 
 func TestTextFormat(t *testing.T) {
 	sock, _ := fakeDaemon(t, `{"v":1,"status":"ok","outline":[{"role":"heading","name":"Hi","level":1},{"role":"main"}],"tokens":9}`+"\n")
-	exit, stdout, _ := run(map[string]string{"TOKK_ADDR": sock}, "read", "--format", "text", "https://a.com")
+	exit, stdout, _ := run(map[string]string{"TOKK_ADDR": sock}, "read", "--mode", "outline", "--format", "text", "https://a.com")
 	if want := "heading[1] \"Hi\"\nmain \"\"\n"; exit != 0 || stdout != want {
 		t.Fatalf("exit=%d stdout=%q want %q", exit, stdout, want)
 	}
@@ -326,7 +379,7 @@ func TestFormatPrecedenceFlagThenEnvThenTerminalDetection(t *testing.T) {
 			isTerminal = func(io.Writer) bool { return tt.tty }
 			t.Cleanup(func() { isTerminal = old })
 			sock, _ := fakeDaemon(t, reply)
-			args := append([]string{"read"}, append(tt.args, "https://a.com")...)
+			args := append([]string{"read", "--mode", "outline"}, append(tt.args, "https://a.com")...)
 			exit, stdout, _ := run(map[string]string{"TOKK_ADDR": sock, "TOKK_FORMAT": tt.env}, args...)
 			if exit != 0 || stdout != tt.want {
 				t.Fatalf("exit=%d stdout=%q want %q", exit, stdout, tt.want)

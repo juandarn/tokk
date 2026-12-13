@@ -107,7 +107,7 @@ func TestReadNeverReturnsAnEmptyOutlineAsOK(t *testing.T) {
 				t.Fatalf("exit=%d\n stdout=%s\nwant   =%s\n stderr=%q", exit, stdout, want, stderr)
 			}
 			id := openSession(t)
-			exit, stdout, _ = tokk(t, "read", "-s", id, "--timeout", "2", target)
+			exit, stdout, _ = tokk(t, "read", "-s", id, "--mode", "outline", "--timeout", "2", target)
 			want = fmt.Sprintf(`{"v":1,"status":"failed","reason":%q,"message":%q,"url":%q,"session":%q}`+"\n", tt.reason, tt.message, target, id)
 			if exit != 1 || stdout != want {
 				t.Fatalf("session: exit=%d\n stdout=%s\nwant   =%s", exit, stdout, want)
@@ -121,7 +121,7 @@ func TestSessionReadAndActGotoFollowTheSameReadinessRule(t *testing.T) {
 	outline := `[{"role":"heading","name":"Above","level":1}]`
 
 	id := openSession(t)
-	exit, stdout, _ := tokk(t, "read", "-s", id, "--timeout", "2", target)
+	exit, stdout, _ := tokk(t, "read", "-s", id, "--mode", "outline", "--timeout", "2", target)
 	want := fmt.Sprintf(`{"v":1,"status":"ok","session":%q,"url":%q,%s"outline":%s,"tokens":%d}`+"\n", id, target, notSettled, outline, len(outline)/4)
 	if exit != 0 || stdout != want {
 		t.Fatalf("read -s: exit=%d\n stdout=%s\nwant   =%s", exit, stdout, want)

@@ -115,11 +115,11 @@ func TestSessionsKeepCookiesAndAreIsolatedFromEachOther(t *testing.T) {
 
 func TestReadInASessionShowsTheCurrentPageAndAcceptsAURL(t *testing.T) {
 	id := enter(t, "/form.html")
-	exit, stdout, _ := tokk(t, "read", "-s", id)
+	exit, stdout, _ := tokk(t, "read", "-s", id, "--mode", "outline")
 	if exit != 0 || !strings.HasPrefix(stdout, fmt.Sprintf(`{"v":1,"status":"ok","session":%q,"url":%q,"outline":[{"role":"main"},{"role":"heading","name":"Booking","level":1}`, id, site.URL+"/form.html")) {
 		t.Fatalf("read -s: exit=%d %s", exit, stdout)
 	}
-	exit, stdout, _ = tokk(t, "read", "--session", id, site.URL+"/overlay.html")
+	exit, stdout, _ = tokk(t, "read", "--session", id, "--mode", "outline", site.URL+"/overlay.html")
 	if exit != 0 || !strings.Contains(stdout, `"url":"`+site.URL+`/overlay.html"`) || !strings.Contains(stdout, `{"role":"button","name":"Behind"}`) {
 		t.Fatalf("read -s with a URL: exit=%d %s", exit, stdout)
 	}
@@ -132,7 +132,7 @@ func TestReadInASessionShowsTheCurrentPageAndAcceptsAURL(t *testing.T) {
 
 func TestReadAndActOnAnUnknownSessionAreSessionErrors(t *testing.T) {
 	for _, args := range [][]string{
-		{"read", "-s", "s_deadbeef"},
+		{"read", "-s", "s_deadbeef", "--mode", "outline"},
 		{"act", "-s", "s_deadbeef", `[{"goto":"` + site.URL + `/form.html"}]`},
 	} {
 		exit, stdout, _ := tokk(t, args...)
@@ -218,7 +218,7 @@ func TestIdleSessionsCloseAfterTheTTLAndSaySo(t *testing.T) {
 	if stdout != `{"v":1,"status":"ok","sessions":[]}`+"\n" {
 		t.Fatalf("after the TTL: %q", stdout)
 	}
-	exit, stdout, _ := tokkOn(t, sock, "read", "-s", id)
+	exit, stdout, _ := tokkOn(t, sock, "read", "-s", id, "--mode", "outline")
 	want := fmt.Sprintf(`{"v":1,"status":"session_error","reason":"session_expired","message":"session %s was closed after 10m0s idle","session":%q}`, id, id) + "\n"
 	if exit != 5 || stdout != want {
 		t.Fatalf("expired: exit=%d\n stdout=%q\nwant   =%q", exit, stdout, want)

@@ -10,3 +10,6 @@ var Core string
 
 // Outline is a JS expression that evaluates to the page outline.
 var Outline = Core + ".outline()"
+
+// Text is a JS expression that evaluates to the page text blocks, with no refs.
+var Text = Core + ".text({})"

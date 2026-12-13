@@ -99,7 +99,7 @@ func TestSessionFlowThroughTheRealBinary(t *testing.T) {
 		t.Fatalf("partial: exit=%d %s", exit, stdout)
 	}
 
-	exit, stdout, _ = tokk(t, sock, "read", "-s", id, "--format", "text")
+	exit, stdout, _ = tokk(t, sock, "read", "-s", id, "--mode", "outline", "--format", "text")
 	if exit != 0 || stdout != "heading[1] \"Hello\"\ncheckbox \"Agree\"\n" {
 		t.Fatalf("read -s: exit=%d %q", exit, stdout)
 	}

@@ -27,6 +27,10 @@ type fakeReader struct {
 	calls   []string
 }
 
+func (f *fakeReader) Text(ctx context.Context, url string) (Result, error) {
+	return f.Outline(ctx, url)
+}
+
 func (f *fakeReader) Outline(_ context.Context, url string) (Result, error) {
 	f.calls = append(f.calls, url)
 	if f.final != "" {
@@ -88,6 +92,10 @@ func (r slowReader) Outline(_ context.Context, url string) (Result, error) {
 	return Result{URL: url, Nodes: []protocol.Node{{Role: "main"}}}, nil
 }
 
+func (r slowReader) Text(ctx context.Context, url string) (Result, error) {
+	return r.Outline(ctx, url)
+}
+
 func TestServeAnswersARequestThatOutlivesTheConnectionDeadline(t *testing.T) {
 	path := sockPath(t)
 	l, err := socket.Listen(path)
@@ -142,8 +150,8 @@ func TestServeRejectsInvalidRequests(t *testing.T) {
 	}{
 		{"unknown command", `{"v":1,"cmd":"dance"}`, "unknown_command", `unknown command "dance"; valid: read`},
 		{"missing command", `{"v":1}`, "unknown_command", `unknown command ""; valid: read`},
-		{"unsupported mode", `{"v":1,"cmd":"read","mode":"actions","url":"https://a.com"}`, "unsupported_mode", `unsupported mode "actions"; valid: outline`},
-		{"missing mode", `{"v":1,"cmd":"read","url":"https://a.com"}`, "unsupported_mode", `unsupported mode ""; valid: outline`},
+		{"unsupported mode", `{"v":1,"cmd":"read","mode":"actions","url":"https://a.com"}`, "unsupported_mode", `unsupported mode "actions"; valid: text, outline`},
+		{"missing mode", `{"v":1,"cmd":"read","url":"https://a.com"}`, "unsupported_mode", `unsupported mode ""; valid: text, outline`},
 		{"missing url", `{"v":1,"cmd":"read","mode":"outline"}`, "missing_url", "url must be an absolute http or https URL"},
 		{"relative url", `{"v":1,"cmd":"read","mode":"outline","url":"/shop"}`, "invalid_url", "url must be an absolute http or https URL"},
 		{"file scheme", `{"v":1,"cmd":"read","mode":"outline","url":"file:///etc/passwd"}`, "unsupported_scheme", "url must be an absolute http or https URL"},
