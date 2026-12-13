@@ -66,7 +66,7 @@ func TestHandoffLetsTheOwnerSolveACaptchaAndTheSessionContinues(t *testing.T) {
 
 	busy := "session " + id + " is in a hand-off: the owner is working in the visible window. Wait for `tokk handoff done -s " + id + "`."
 	for name, args := range map[string][]string{
-		"read": {"read", "-s", id},
+		"read": {"read", "-s", id, "--mode", "outline"},
 		"act":  {"act", "-s", id, `[{"wait":"Members area"}]`},
 	} {
 		exit, stdout, _ := tokk(t, args...)
@@ -91,7 +91,7 @@ func TestHandoffLetsTheOwnerSolveACaptchaAndTheSessionContinues(t *testing.T) {
 	if want := handoffJSON(id, "done", site.URL+"/vault", handoffDoneMessage); exit != 0 || stdout != want || stderr != "" {
 		t.Fatalf("done: exit=%d\n stdout=%s\nwant   =%s\n stderr=%q", exit, stdout, want, stderr)
 	}
-	exit, stdout, _ = tokk(t, "read", "-s", id)
+	exit, stdout, _ = tokk(t, "read", "-s", id, "--mode", "outline")
 	want := fmt.Sprintf(`{"v":1,"status":"ok","session":%q,"url":%q,"outline":[{"role":"heading","name":"Members area","level":1},{"role":"button","name":"Open"}],"tokens":%d}`+"\n",
 		id, site.URL+"/vault", len(`[{"role":"heading","name":"Members area","level":1},{"role":"button","name":"Open"}]`)/4)
 	if exit != 0 || stdout != want {
@@ -127,7 +127,7 @@ func TestHandoffCancelLeavesTheSessionAsItWas(t *testing.T) {
 	if exit != 0 || stdout != want {
 		t.Fatalf("cancel: exit=%d\n stdout=%s\nwant   =%s", exit, stdout, want)
 	}
-	exit, stdout, _ = tokk(t, "read", "-s", id)
+	exit, stdout, _ = tokk(t, "read", "-s", id, "--mode", "outline")
 	if r := result(t, stdout); exit != 0 || len(r.Outline) == 0 || r.Outline[0].Name != "Prove it" {
 		t.Fatalf("read after cancel: exit=%d %s", exit, stdout)
 	}
