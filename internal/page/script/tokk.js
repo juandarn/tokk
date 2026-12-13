@@ -29,10 +29,13 @@
     file: 'button', color: 'button',
   };
   const EDITABLE_INPUTS = new Set(['text', 'search', 'email', 'url', 'tel', 'password', 'number', '']);
-  // Payment-only names (design section 5, in Spanish and English).
+  // Payment names of docs/page-model.md section 7, matched without accents.
+  // Reservations (checkout, book now, reservar, ordenar) are not payments.
   const IRREVERSIBLE_NAMES = [
-    'pay', 'buy', 'buy now', 'place order', 'complete purchase', 'checkout', 'pagar',
-    'comprar', 'finalizar compra', 'realizar pedido', 'confirmar compra', 'confirmar pago',
+    'pagar', 'pagar ahora', 'paga', 'comprar', 'comprar ahora', 'finalizar compra',
+    'realizar pedido', 'hacer pedido', 'confirmar pedido', 'confirmar pago', 'confirmar compra',
+    'suscribirse', 'donar', 'pay', 'pay now', 'buy', 'buy now', 'place order', 'complete order',
+    'complete purchase', 'confirm order', 'confirm payment', 'confirm purchase', 'subscribe', 'donate',
   ];
   const IRREVERSIBLE_RE = new RegExp(
     '(^|[^\\p{L}\\p{N}])(' + IRREVERSIBLE_NAMES.join('|') + ')($|[^\\p{L}\\p{N}])', 'u');
@@ -370,7 +373,7 @@
 
   // ---- irreversibility (design section 5) -------------------------------
   // The name half of the payment gate; card fields are probed over CDP.
-  const payName = (s) => IRREVERSIBLE_RE.test(norm(s));
+  const payName = (s) => IRREVERSIBLE_RE.test(norm(s).normalize('NFD').replace(/\p{M}/gu, ''));
 
   const payNamed = (el) => {
     const e = entryOf.get(el);
