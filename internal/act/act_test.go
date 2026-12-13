@@ -20,6 +20,7 @@ func TestParseBuildsExactSteps(t *testing.T) {
 		{"type into a ref", `[{"type":["@3","Juan"]}]`, Step{Kind: Type, Target: Target{Ref: 3}, Text: "Juan"}},
 		{"a name that only looks like a ref stays a name", `[{"click":"@0x"}]`, Step{Kind: Click, Target: Target{Name: "@0x"}}},
 		{"wait for text that starts with @", `[{"wait":"@5 left"}]`, Step{Kind: Wait, Text: "@5 left"}},
+		{"wait for text that is exactly a ref", `[{"wait":"@5"}]`, Step{Kind: Wait, Text: "@5"}},
 		{"click by name", `[{"click":"Add to cart"}]`, Step{Kind: Click, Target: Target{Name: "Add to cart"}}},
 		{"click by role and name, role lower-cased", `[{"click":{"role":"Button","name":"Add"}}]`, Step{Kind: Click, Target: Target{Role: "button", Name: "Add"}}},
 		{"click with nth", `[{"click":{"role":"button","name":"Add","nth":2}}]`, Step{Kind: Click, Target: Target{Role: "button", Name: "Add", Nth: 2}}},
