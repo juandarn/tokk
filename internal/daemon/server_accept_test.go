@@ -113,6 +113,8 @@ type gate struct {
 	max     atomic.Int32
 }
 
+func (g *gate) Text(ctx context.Context, url string) (Result, error) { return g.Outline(ctx, url) }
+
 func (g *gate) Outline(_ context.Context, url string) (Result, error) {
 	n := g.running.Add(1)
 	for {

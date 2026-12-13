@@ -15,6 +15,11 @@ func TestParseBuildsExactSteps(t *testing.T) {
 	}{
 		{"goto", `[{"goto":"https://a.com/x"}]`, Step{Kind: Goto, URL: "https://a.com/x"}},
 		{"goto with its own timeout", `[{"goto":"https://a.com","timeout":900}]`, Step{Kind: Goto, URL: "https://a.com", TimeoutMS: 900}},
+		{"goto a root-relative href from the text view", `[{"goto":"/search?q=x"}]`, Step{Kind: Goto, URL: "/search?q=x"}},
+		{"click a ref", `[{"click":"@12"}]`, Step{Kind: Click, Target: Target{Ref: 12}}},
+		{"type into a ref", `[{"type":["@3","Juan"]}]`, Step{Kind: Type, Target: Target{Ref: 3}, Text: "Juan"}},
+		{"a name that only looks like a ref stays a name", `[{"click":"@0x"}]`, Step{Kind: Click, Target: Target{Name: "@0x"}}},
+		{"wait for text that starts with @", `[{"wait":"@5 left"}]`, Step{Kind: Wait, Text: "@5 left"}},
 		{"click by name", `[{"click":"Add to cart"}]`, Step{Kind: Click, Target: Target{Name: "Add to cart"}}},
 		{"click by role and name, role lower-cased", `[{"click":{"role":"Button","name":"Add"}}]`, Step{Kind: Click, Target: Target{Role: "button", Name: "Add"}}},
 		{"click with nth", `[{"click":{"role":"button","name":"Add","nth":2}}]`, Step{Kind: Click, Target: Target{Role: "button", Name: "Add", Nth: 2}}},
@@ -40,6 +45,8 @@ func TestParseReportsTheStepAndTheReason(t *testing.T) {
 	tests := []struct {
 		in, reason, mentions string
 	}{
+		{`[{"goto":"//evil.test/x"}]`, "invalid_url", "absolute"},
+		{`[{"goto":"x/y"}]`, "invalid_url", "absolute"},
 		{`[{"click":"a"},{"click":"b"},{"jump":1}]`, "unknown_step", "step 2"},
 		{`[{"click":"a"},{"scroll":"down"}]`, "unsupported_step", "step 1"},
 		{`[{"click":{"name":"a","nth":0}}]`, "bad_step", "nth"},

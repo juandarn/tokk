@@ -61,6 +61,21 @@ func TestEncodeExactWireFormat(t *testing.T) {
 			`{"v":1,"cmd":"read","mode":"outline","url":"u","page":2}` + "\n",
 		},
 		{
+			"text request carries the query and the budget",
+			Request{V: 1, Cmd: "read", Mode: "text", URL: "u", Query: "cancel policy", Budget: 600},
+			`{"v":1,"cmd":"read","mode":"text","url":"u","query":"cancel policy","budget":600}` + "\n",
+		},
+		{
+			"text view always says whether it was cut",
+			Response{V: 1, Status: StatusOK, Session: "s_1", URL: "u", Text: "x\n", Tokens: 1, Shown: 3, Total: 9, Truncated: true},
+			`{"v":1,"status":"ok","session":"s_1","url":"u","text":"x\n","tokens":1,"shown":3,"total":9,"truncated":true}` + "\n",
+		},
+		{
+			"text view that fits",
+			Response{V: 1, Status: StatusOK, URL: "u", Text: "x\n", Tokens: 1, Shown: 2, Total: 2},
+			`{"v":1,"status":"ok","url":"u","text":"x\n","tokens":1,"shown":2,"total":2,"truncated":false}` + "\n",
+		},
+		{
 			"failed response keeps the final url after the reason and message",
 			Response{V: 1, Status: StatusFailed, Reason: "http_404", Message: "main document answered 404", URL: "https://a.com/x"},
 			`{"v":1,"status":"failed","reason":"http_404","message":"main document answered 404","url":"https://a.com/x"}` + "\n",

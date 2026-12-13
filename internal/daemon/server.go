@@ -14,12 +14,14 @@ import (
 
 	"github.com/juandarn/tokk/internal/page"
 	"github.com/juandarn/tokk/internal/protocol"
+	"github.com/juandarn/tokk/internal/view"
 )
 
 // Reader produces page outlines. The production implementation drives
 // Chromium; tests use fakes.
 type Reader interface {
 	Outline(ctx context.Context, url string) (Result, error)
+	Text(ctx context.Context, url string) (Result, error)
 }
 
 // Result is a successful read: the final URL after redirects and the nodes.
@@ -30,6 +32,7 @@ type Result struct {
 	Unnamed int // nameless interactive elements left out of Nodes
 	// NotSettled says the page was still loading or changing when outlined.
 	NotSettled bool
+	Doc        view.Doc // the text view of a Text read
 }
 
 // Server handles one request per connection.
@@ -172,8 +175,8 @@ func (s *Server) dispatch(ctx context.Context, req protocol.Request) protocol.Re
 		}
 		return fail(protocol.StatusInvalidInput, protocol.ReasonUnknownCommand, fmt.Sprintf("unknown command %q; valid: %s", req.Cmd, valid))
 	}
-	if req.Mode != "outline" {
-		return fail(protocol.StatusInvalidInput, protocol.ReasonUnsupportedMode, fmt.Sprintf("unsupported mode %q; valid: outline", req.Mode))
+	if req.Mode != "outline" && req.Mode != "text" {
+		return fail(protocol.StatusInvalidInput, protocol.ReasonUnsupportedMode, fmt.Sprintf("unsupported mode %q; valid: text, outline", req.Mode))
 	}
 	if req.URL == "" {
 		return fail(protocol.StatusInvalidInput, protocol.ReasonMissingURL, badURL)
@@ -198,7 +201,11 @@ func (s *Server) dispatch(ctx context.Context, req protocol.Request) protocol.Re
 	defer release()
 	rctx, cancel := context.WithTimeout(ctx, budget)
 	defer cancel()
-	res, err := s.reader.Outline(rctx, req.URL)
+	read := s.reader.Outline
+	if req.Mode == "text" {
+		read = s.reader.Text
+	}
+	res, err := read(rctx, req.URL)
 	if err != nil {
 		resp := fail(protocol.StatusFailed, protocol.ReasonOutlineFailed, err.Error())
 		var pe *protocol.Error
@@ -212,7 +219,30 @@ func (s *Server) dispatch(ctx context.Context, req protocol.Request) protocol.Re
 		}
 		return resp
 	}
+	if req.Mode == "text" {
+		return renderText(res, req)
+	}
 	return paginate(res, req.Page)
+}
+
+// renderText builds the response of a text read, failing with
+// response_too_large when the view cannot fit one message.
+func renderText(res Result, req protocol.Request) protocol.Response {
+	v := view.Render(res.URL, res.Doc, view.Options{Query: req.Query, Budget: req.Budget})
+	resp := protocol.Response{
+		V: protocol.Version, Status: protocol.StatusOK, URL: res.URL, Text: v.Text,
+		Tokens: v.Tokens, Shown: v.Shown, Total: v.Total, Truncated: v.Truncated,
+	}
+	if res.NotSettled {
+		resp.Notes = []string{protocol.NotePageNotSettled}
+	}
+	if b, _ := json.Marshal(resp); len(b)+1 > protocol.MaxMessage {
+		over := fail(protocol.StatusFailed, protocol.ReasonResponseTooLarge,
+			fmt.Sprintf("response is %d bytes, over the %d byte limit; request a smaller --budget", len(b)+1, protocol.MaxMessage))
+		over.URL = res.URL
+		return over
+	}
+	return resp
 }
 
 // slot takes one of the max_concurrent operation slots, waiting for one if

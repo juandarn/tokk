@@ -146,7 +146,7 @@ func TestAmbiguousTargetListsItsCandidatesAndNthPicksOne(t *testing.T) {
 
 	exit, stdout = act(t, id, `[{"click":{"role":"button","name":"Add","nth":2}}]`)
 	wantAct(t, exit, stdout, 0, diffOK(id, okSteps("click"), site.URL+"/buttons.html", `[{"op":"~","role":"button","name":"Added","was":"Add"}]`))
-	_, stdout, _ = tokk(t, "read", "-s", id)
+	_, stdout, _ = tokk(t, "read", "-s", id, "--mode", "outline")
 	if !strings.Contains(stdout, `{"role":"button","name":"Add"},{"role":"heading","name":"Mains","level":2},{"role":"button","name":"Added"}`) {
 		t.Fatalf("nth 2 must click the second button only: %s", stdout)
 	}
@@ -291,7 +291,7 @@ func TestIrreversibleStepsAreDeniedAndNeverExecuted(t *testing.T) {
 				t.Fatalf("the irreversible step reached the server (%d hits)", got-before)
 			}
 			// The page is unchanged by the denied step.
-			_, out, _ := tokk(t, "read", "-s", id)
+			_, out, _ := tokk(t, "read", "-s", id, "--mode", "outline")
 			if tt.name == "explicit flag on a harmless click" && strings.Contains(out, "checked") {
 				t.Fatalf("the denied click ran: %s", out)
 			}
@@ -357,7 +357,7 @@ func TestOutlinesAfterNavigationArePaged(t *testing.T) {
 	if exit != 0 || !r.Truncated || r.Pages != 3 || r.NextPage != 2 || len(r.State.Outline) != 60 || r.State.Outline[0].Name != "Link 1" {
 		t.Fatalf("page 1: exit=%d truncated=%v pages=%d next=%d len=%d", exit, r.Truncated, r.Pages, r.NextPage, len(r.State.Outline))
 	}
-	_, stdout, _ = tokk(t, "read", "-s", id, "--page", "3")
+	_, stdout, _ = tokk(t, "read", "-s", id, "--mode", "outline", "--page", "3")
 	var p3 protocol.Response
 	if err := json.Unmarshal([]byte(stdout), &p3); err != nil || len(p3.Outline) != 10 || p3.Outline[0].Name != "Link 121" || p3.Truncated || p3.Page != 3 {
 		t.Fatalf("page 3: %s", stdout)
@@ -401,7 +401,8 @@ func TestInvalidStepsAreRejectedBeforeAnythingRuns(t *testing.T) {
 		{"append on a click", `[{"click":"x","append":true}]`, "bad_step"},
 		{"secret values are not supported yet", `[{"type":["Card",{"secret":"card.number"}]}]`, "bad_step"},
 		{"unknown key", `[{"press":"Hyper"}]`, "unknown_key"},
-		{"relative goto", `[{"goto":"/relative"}]`, "invalid_url"},
+		{"goto without a leading slash", `[{"goto":"relative/path"}]`, "invalid_url"},
+		{"protocol-relative goto", `[{"goto":"//evil.test/x"}]`, "invalid_url"},
 		{"goto with a file url", `[{"goto":"file:///etc/passwd"}]`, "unsupported_scheme"},
 		{"a bad step after a good one", `[{"click":"Subscribe"},{"jump":1}]`, "unknown_step"},
 	}
@@ -414,7 +415,7 @@ func TestInvalidStepsAreRejectedBeforeAnythingRuns(t *testing.T) {
 				t.Fatalf("exit=%d, want invalid_input/%s with no steps run: %s", exit, tt.reason, stdout)
 			}
 			// Nothing ran, not even the valid first step.
-			_, out, _ := tokk(t, "read", "-s", id)
+			_, out, _ := tokk(t, "read", "-s", id, "--mode", "outline")
 			if strings.Contains(out, `"checked"`) {
 				t.Fatal("a step ran")
 			}
@@ -516,7 +517,7 @@ func TestALostBrowserReportsSessionLostAndANewSessionWorks(t *testing.T) {
 		t.Fatalf("exit=%d, want session_error/session_lost: %s", exit, stdout)
 	}
 	// The browser came back and the session is gone for good; a new one works.
-	exit, stdout, _ = tokk(t, "read", "-s", id)
+	exit, stdout, _ = tokk(t, "read", "-s", id, "--mode", "outline")
 	if r = result(t, stdout); exit != 5 || r.Reason != "session_not_found" {
 		t.Fatalf("lost session: exit=%d %s", exit, stdout)
 	}

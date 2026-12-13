@@ -228,8 +228,8 @@ func setPaging(resp *protocol.Response, page, pages int) {
 // readSession is read for a session: the outline of its current page (after
 // going to req.URL when one is given) or a page of the last act's diff.
 func (s *Server) readSession(ctx context.Context, req protocol.Request) protocol.Response {
-	if req.Mode != "outline" && req.Mode != "diff" {
-		return fail(protocol.StatusInvalidInput, protocol.ReasonUnsupportedMode, fmt.Sprintf("unsupported mode %q; valid: outline, diff", req.Mode))
+	if req.Mode != "outline" && req.Mode != "diff" && req.Mode != "text" {
+		return fail(protocol.StatusInvalidInput, protocol.ReasonUnsupportedMode, fmt.Sprintf("unsupported mode %q; valid: text, outline, diff", req.Mode))
 	}
 	if req.URL != "" {
 		if perr := act.CheckURL(req.URL); perr != nil {
@@ -273,6 +273,20 @@ func (s *Server) readSession(ctx context.Context, req protocol.Request) protocol
 	// The budget may be spent by now: what loaded is still outlined.
 	octx, ocancel := context.WithTimeout(ctx, finalTimeout)
 	defer ocancel()
+	if req.Mode == "text" {
+		doc, err := sess.tab.Text(octx, true)
+		if err != nil {
+			if r := s.reviveAfter(sess); r != nil {
+				return *r
+			}
+			resp := fail(protocol.StatusFailed, protocol.ReasonOutlineFailed, err.Error())
+			resp.Session = sess.id
+			return resp
+		}
+		resp := renderText(Result{URL: sess.tab.URL(), Doc: doc, NotSettled: notSettled}, req)
+		resp.Session = sess.id
+		return resp
+	}
 	res, err := sess.tab.Outline(octx)
 	if err != nil {
 		if r := s.reviveAfter(sess); r != nil {

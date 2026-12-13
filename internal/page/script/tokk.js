@@ -56,15 +56,27 @@
     return v === 'hidden' || v === 'collapse';
   };
 
-  const textOf = (node) => {
+  const inlineBox = (el) => {
+    const d = getComputedStyle(el).display;
+    return d.startsWith('inline') || d === 'contents';
+  };
+  const NO_TEXT = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE']);
+
+  // textOf is the visible text of a node. Block boundaries and <br> are spaces,
+  // so "Blanco" and "4.9 (113)" in two divs do not glue into "Blanco4.9 (113)".
+  const textOf = (node, alt = true) => {
     let s = '';
     const walk = (n) => {
       if (n.nodeType === 3) { s += n.nodeValue; return; }
-      if (n.nodeType !== 1) return;
+      if (n.nodeType !== 1 || NO_TEXT.has(n.tagName)) return;
       if (subtreeHidden(n)) return;
-      if (n.tagName === 'IMG') { s += ' ' + (n.getAttribute('alt') || '') + ' '; return; }
+      if (n.tagName === 'IMG') { if (alt) s += ' ' + (n.getAttribute('alt') || '') + ' '; return; }
+      if (n.tagName === 'BR') { s += ' '; return; }
+      const block = n !== node && !inlineBox(n);
+      if (block) s += ' ';
       if (n.shadowRoot) n.shadowRoot.childNodes.forEach(walk);
       n.childNodes.forEach(walk);
+      if (block) s += ' ';
     };
     walk(node);
     return clean(s);
@@ -360,8 +372,15 @@
   // resolve returns the element itself, or a plain object saying why not.
   const resolve = (spec) => {
     refresh();
-    const key = norm(spec.name);
-    const list = (spec.role ? byRoleName.get(spec.role + '\0' + key) : byName.get(key)) || [];
+    if (spec.ref) return byRef(spec.ref);
+    let key = norm(spec.name);
+    let list = (spec.role ? byRoleName.get(spec.role + '\0' + key) : byName.get(key)) || [];
+    // The outline view elides a long name with a trailing …; that prefix is a valid target.
+    if (list.length === 0 && key.endsWith('…')) {
+      const prefix = key.slice(0, -1).trimEnd();
+      list = entries.filter((e) => e.interactive && (!spec.role || e.role === spec.role) && norm(e.name).startsWith(prefix));
+      key = prefix;
+    }
     if (spec.nth) {
       const e = list[spec.nth - 1];
       return e ? e.el : { status: 'not_found', closest: closest(key) };
@@ -555,8 +574,288 @@
     otp: !!document.querySelector('input[autocomplete~="one-time-code"]'),
   });
 
+  // ---- the text view ----------------------------------------------------
+  // The page as blocks (headings, text with inline links, links, controls and
+  // items) from structure and visible text only.
+  const GROUP_MIN = 3; // siblings with one shape make a group of items
+  const SHAPE_DEPTH = 2; // levels of tags that make up a shape
+  const ITEM_MAX = 600; // characters of text; a longer block is prose, not a card
+  const TAG_FALLBACK = true; // a sibling with the tag of a grouped one is an item too
+  const MAX_UNITS = 20000;
+  const BLOCKS = 'h1,h2,h3,h4,h5,h6,p,div,ul,ol,li,table,tr,section,article,header,footer,nav,aside,main,form,dl,blockquote,pre,figure,details,fieldset';
+  const CONTROL_ROLES = /^(button|link|tab|menuitem|checkbox|radio|combobox|textbox|searchbox|switch|option|spinbutton|slider)$/;
+
+  // Refs are never reused in a session (base is the highest one issued), so a
+  // ref from an earlier page is stale, never another element.
+  const refOfEl = new WeakMap();
+  const refEls = new Map();
+  let refSeq = 0;
+  const refFor = (el, on) => {
+    if (!on) return 0;
+    let n = refOfEl.get(el);
+    if (!n) { n = ++refSeq; refOfEl.set(el, n); refEls.set(n, new WeakRef(el)); }
+    return n;
+  };
+  const byRef = (n) => {
+    const el = refEls.get(n) && refEls.get(n).deref();
+    return el && el.isConnected ? el : { status: 'stale' };
+  };
+
+  const hrefOf = (a) => {
+    try {
+      const u = new URL(a.href);
+      if (u.protocol !== 'http:' && u.protocol !== 'https:') return '';
+      if (u.origin !== location.origin) return u.href;
+      if (u.pathname === location.pathname && u.search === location.search && u.hash) return u.hash;
+      return u.pathname + u.search + u.hash;
+    } catch (e) { return ''; }
+  };
+
+  const ctrlRole = (el) => {
+    const r = (el.getAttribute('role') || '').split(/\s+/)[0];
+    if (CONTROL_ROLES.test(r)) return r;
+    const t = el.tagName;
+    if (t === 'A') return el.hasAttribute('href') ? 'link' : '';
+    if (t === 'BUTTON' || t === 'SUMMARY') return 'button';
+    if (t === 'SELECT') return 'combobox';
+    if (t === 'TEXTAREA') return 'textbox';
+    if (t === 'INPUT') {
+      const ty = (el.getAttribute('type') || 'text').toLowerCase();
+      if (ty === 'hidden') return '';
+      return INPUT_ROLES[ty] || 'textbox';
+    }
+    return '';
+  };
+
+  const kidsOf = (el) => {
+    if (el.tagName === 'SLOT') {
+      const a = el.assignedNodes({ flatten: true });
+      return a.length ? a : el.childNodes;
+    }
+    return el.shadowRoot ? el.shadowRoot.childNodes : el.childNodes;
+  };
+
+  const skipped = (n) => n.nodeType !== 1 || NO_TEXT.has(n.tagName) || n.tagName === 'IFRAME'
+    || n.tagName.toLowerCase() === 'svg' || subtreeHidden(n) || selfInvisible(n);
+
+  const valueOf = (el, role) => {
+    if (role !== 'textbox' && role !== 'searchbox' && role !== 'spinbutton' && role !== 'combobox') return '';
+    let v = '';
+    if (el.tagName === 'SELECT') v = el.selectedOptions.length ? el.selectedOptions[0].text : '';
+    else if ('value' in el) v = el.value;
+    else if (el.isContentEditable) v = el.textContent;
+    v = clean(v);
+    return v && secretField(el) ? '••••' : v;
+  };
+
+  const controlOf = (el, role, refs) => {
+    const label = nameOf(el, role);
+    if (!label) return null;
+    const c = { role, label, href: role === 'link' ? hrefOf(el) : '' };
+    const v = valueOf(el, role);
+    if (v) c.value = v;
+    c.ref = refFor(el, refs);
+    return c;
+  };
+
+  // flow turns the inline content of nodes into parts: text, and links with
+  // their label, href and ref. Non-link controls are left to the caller.
+  const flow = (nodes, refs) => {
+    const parts = [];
+    const text = (s) => { if (s) parts.push({ t: s }); };
+    const visit = (n) => {
+      if (n.nodeType === 3) { text(n.nodeValue); return; }
+      if (skipped(n)) return;
+      const role = ctrlRole(n);
+      if (role === 'link') {
+        const label = nameOf(n, 'link');
+        if (label) { parts.push({ t: label, h: hrefOf(n), r: refFor(n, refs), a: true }); }
+        return;
+      }
+      if (role) return;
+      if (n.tagName === 'IMG') { text(' ' + (n.getAttribute('alt') || '') + ' '); return; }
+      if (n.tagName === 'BR') { text(' '); return; }
+      const block = !inlineBox(n);
+      if (block) text(' ');
+      kidsOf(n).forEach(visit);
+      if (block) text(' ');
+    };
+    nodes.forEach(visit);
+    // Collapse whitespace across part boundaries and trim both ends.
+    const out = [];
+    for (const p of parts) {
+      if (p.a) { out.push({ ...p, t: clean(p.t) }); continue; }
+      const s = p.t.replace(/\s+/g, ' ');
+      const last = out[out.length - 1];
+      if (last && !last.a) last.t += s; else out.push({ t: s });
+    }
+    while (out.length && !out[0].a && !out[0].t.trim()) out.shift();
+    while (out.length && !out[out.length - 1].a && !out[out.length - 1].t.trim()) out.pop();
+    if (out.length && !out[0].a) out[0].t = out[0].t.trimStart();
+    if (out.length && !out[out.length - 1].a) out[out.length - 1].t = out[out.length - 1].t.trimEnd();
+    return out.filter((p) => p.a || p.t);
+  };
+
+  const shape = (el, d) => {
+    let s = el.tagName;
+    if (d > 0) { s += '('; for (const c of el.children) s += shape(c, d - 1) + ','; s += ')'; }
+    return s;
+  };
+
+  // groupOf: the children whose shape repeats GROUP_MIN times, plus siblings
+  // with the same tag (a card with one extra badge).
+  const groupOf = (el) => {
+    // A leaf such as a label or a one-line <li> is text, not a card.
+    const kids = [...el.children].filter((c) => c.children.length && !skipped(c));
+    if (el.tagName === 'TR' || kids.length < GROUP_MIN) return new Set();
+    const count = new Map();
+    const shapes = kids.map((c) => { const s = shape(c, SHAPE_DEPTH); count.set(s, (count.get(s) || 0) + 1); return s; });
+    const grouped = kids.filter((c, i) => count.get(shapes[i]) >= GROUP_MIN);
+    const tags = new Set(grouped.map((c) => c.tagName));
+    if (!TAG_FALLBACK) return new Set(grouped);
+    return new Set(grouped.length ? kids.filter((c) => tags.has(c.tagName)) : []);
+  };
+
+  const textView = (opts) => {
+    const refs = !!opts.refs;
+    if (opts.base > refSeq) refSeq = opts.base;
+    const units = [];
+    const title = clean(document.title);
+
+    // collect gathers the text, links and controls of a card.
+    const collect = (el, acc) => {
+      for (const n of kidsOf(el)) {
+        if (n.nodeType === 3) { acc.buf.push(n.nodeValue); continue; }
+        if (skipped(n)) continue;
+        const block = !inlineBox(n);
+        if (block) flushSeg(acc);
+        const role = ctrlRole(n);
+        if (role === 'link') {
+          const c = controlOf(n, 'link', false);
+          const seg = textOf(n, false);
+          if (seg) acc.buf.push(' ' + seg + ' ');
+          if (c) acc.links.push({ el: n, c, heading: !!n.closest('h1,h2,h3,h4,h5,h6') });
+          if (block) flushSeg(acc);
+          continue;
+        }
+        if (role) {
+          const c = controlOf(n, role, false);
+          if (c) acc.ctrls.push({ el: n, c });
+          continue;
+        }
+        if (n.tagName === 'IMG') continue;
+        collect(n, acc);
+        if (block) flushSeg(acc);
+      }
+    };
+    const flushSeg = (acc) => {
+      const s = clean(acc.buf.join(' '));
+      acc.buf = [];
+      if (s && !acc.segs.includes(s)) acc.segs.push(s);
+    };
+
+    const emitItem = (el) => {
+      const acc = { buf: [], segs: [], links: [], ctrls: [] };
+      const self = ctrlRole(el);
+      if (self === 'link') {
+        const c = controlOf(el, 'link', false);
+        const seg = textOf(el, false);
+        if (seg) acc.segs.push(seg);
+        if (c) acc.links.push({ el, c, heading: false });
+      } else {
+        collect(el, acc);
+        flushSeg(acc);
+      }
+      if (acc.segs.join('').length > ITEM_MAX) return false;
+      if (!acc.segs.length && !acc.links.length && !acc.ctrls.length) return true;
+      // The primary link is the one in a heading, else the one with the longest label.
+      const withHref = acc.links.filter((l) => l.c.href);
+      const primary = withHref.find((l) => l.heading)
+        || withHref.reduce((m, l) => (!m || l.c.label.length > m.c.label.length ? l : m), null);
+      const extra = [];
+      const seen = new Set();
+      const mine = [...acc.links.filter((l) => l !== primary), ...acc.ctrls];
+      mine.sort((a, b) => (a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+      for (const m of mine) {
+        if (m.c.role === 'link' && primary && m.c.href && m.c.href === primary.c.href) continue;
+        const key = m.c.role + '\0' + m.c.label + '\0' + m.c.href;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        extra.push(m);
+      }
+      const u = { k: 'i', s: acc.segs.map((s) => [{ t: s }]), c: {}, x: [] };
+      if (primary) { u.c = { href: primary.c.href, ref: refFor(primary.el, refs) }; }
+      for (const m of extra) u.x.push({ ...m.c, ref: refFor(m.el, refs) });
+      units.push(u);
+      return true;
+    };
+
+    const emitRun = (nodes) => {
+      const parts = flow(nodes, refs);
+      if (!parts.length) return;
+      if (parts.every((p) => p.a)) {
+        for (const p of parts) units.push({ k: 'l', c: { role: 'link', label: p.t, href: p.h, ref: p.r } });
+        return;
+      }
+      units.push({ k: 't', p: parts });
+    };
+
+    const emitted = new WeakSet();
+    const emitControl = (el, role) => {
+      if (emitted.has(el)) return;
+      emitted.add(el);
+      const c = controlOf(el, role, refs);
+      if (c) units.push({ k: 'c', c });
+    };
+
+    const walk = (el) => {
+      if (units.length >= MAX_UNITS) return;
+      const items = groupOf(el);
+      let run = [];
+      const flush = () => { if (run.length) emitRun(run); run = []; };
+      for (const n of kidsOf(el)) {
+        if (n.nodeType === 3) { run.push(n); continue; }
+        if (skipped(n)) continue;
+        if (items.has(n) || n.tagName === 'TR') {
+          flush();
+          if (!emitItem(n)) walk(n);
+          continue;
+        }
+        const tag = n.tagName;
+        if (/^H[1-6]$/.test(tag) || (n.getAttribute('role') === 'heading')) {
+          flush();
+          const parts = flow([n], refs);
+          if (parts.length) units.push({ k: 'h', l: /^H[1-6]$/.test(tag) ? Number(tag[1]) : Number(n.getAttribute('aria-level')) || 2, p: parts });
+          continue;
+        }
+        const role = ctrlRole(n);
+        if (role === 'link') { run.push(n); continue; }
+        if (role) {
+          flush();
+          emitControl(n, role);
+          continue;
+        }
+        if (tag === 'LABEL' && n.control && ctrlRole(n.control) && textOf(n) === nameOf(n.control, ctrlRole(n.control))) {
+          flush();
+          emitControl(n.control, ctrlRole(n.control));
+          continue;
+        }
+        if (inlineBox(n) && !n.querySelector(BLOCKS) && !n.querySelector('button,input,select,textarea,[role=button]') && !tag.includes('-')) {
+          run.push(n);
+          continue;
+        }
+        flush();
+        walk(n);
+      }
+      flush();
+    };
+
+    if (document.body) walk(document.body);
+    return { title, units, ref: refSeq };
+  };
+
   return (globalThis.__tokk = {
-    doc, outline, wall, resolve, payName, payNamed, navigates, toggles, activated, check, stable, reaches, describe,
+    doc, outline, wall, text: textView, resolve, payName, payNamed, navigates, toggles, activated, check, stable, reaches, describe,
     prepareText, chooseOption, quiet, content, waitFor, waitTarget, mark, diff,
   });
 })()

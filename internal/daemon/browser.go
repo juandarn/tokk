@@ -176,7 +176,16 @@ func suspectsBrowser(err error) bool {
 // requests never share cookies. Result.URL is the post-redirect URL. If the
 // browser turns out to be dead, it is relaunched and the read retried once.
 func (br *Browser) Outline(ctx context.Context, url string) (Result, error) {
-	res, gen, err := br.outlineOnce(ctx, url)
+	return br.read(ctx, url, false)
+}
+
+// Text reads url the same way and returns its text blocks.
+func (br *Browser) Text(ctx context.Context, url string) (Result, error) {
+	return br.read(ctx, url, true)
+}
+
+func (br *Browser) read(ctx context.Context, url string, text bool) (Result, error) {
+	res, gen, err := br.outlineOnce(ctx, url, text)
 	if err == nil || !suspectsBrowser(err) {
 		return res, err
 	}
@@ -187,11 +196,11 @@ func (br *Browser) Outline(ctx context.Context, url string) (Result, error) {
 	if !lost {
 		return res, err
 	}
-	res, _, err = br.outlineOnce(ctx, url)
+	res, _, err = br.outlineOnce(ctx, url, text)
 	return res, err
 }
 
-func (br *Browser) outlineOnce(ctx context.Context, url string) (Result, int, error) {
+func (br *Browser) outlineOnce(ctx context.Context, url string, text bool) (Result, int, error) {
 	res := Result{URL: url}
 	tab, gen, err := br.NewTab(ctx)
 	if err != nil {
@@ -216,6 +225,17 @@ func (br *Browser) outlineOnce(ctx context.Context, url string) (Result, int, er
 	// The budget may be spent by now: what loaded is still outlined.
 	octx, cancel := context.WithTimeout(context.WithoutCancel(ctx), finalTimeout)
 	defer cancel()
+	if text {
+		doc, err := tab.Text(octx, false)
+		if err != nil {
+			return res, gen, &protocol.Error{Reason: protocol.ReasonOutlineFailed, Message: err.Error()}
+		}
+		if u := tab.URL(); strings.HasPrefix(u, "http") {
+			res.URL = u
+		}
+		res.Doc, res.NotSettled = doc, nav.NotSettled
+		return res, gen, nil
+	}
 	out, err := tab.Outline(octx)
 	if err != nil {
 		return res, gen, &protocol.Error{Reason: protocol.ReasonOutlineFailed, Message: err.Error()}
