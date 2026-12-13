@@ -44,6 +44,7 @@ Usage:
   tokk read -s <session> [--mode outline|diff] [--page N] [--timeout SECONDS] [<url>]
   tokk act [-s <session>] [--timeout SECONDS] [--steps <json>|@file|-] [<json>]
   tokk session open | close <id> | list
+  tokk handoff [open|done|cancel] -s <session>
   tokk daemon run | stop
   tokk --version
 
@@ -57,6 +58,10 @@ Steps: [{"goto":"https://..."},{"click":"Add to cart"},{"type":["Name","Juan"]},
 responded is never a timeout: you get what loaded.
 Note page_not_settled (with a "hint"): the page was still loading when it was read, so parts may be missing.
 If something you need is absent, read again with a larger --timeout or add a wait step.
+
+Reason wall (kind captcha, login, verification or blocked): a goto ended on a wall; tokk never bypasses it.
+Ask the owner to run: tokk handoff -s <session>   (a visible Chrome opens; they solve it there)
+then: tokk handoff done -s <session>   (cookies come back, the session loads the window's final URL).
 
 The daemon starts automatically on the first command that needs it (its log is
 daemon.log next to the socket). Stop it with ` + "`tokk daemon stop`" + `.
@@ -87,6 +92,8 @@ func Run(args []string, getenv func(string) string, stdout, stderr io.Writer) in
 		return actCmd(args[1:], getenv, stdout, stderr)
 	case "session":
 		return sessionCmd(args[1:], getenv, stdout, stderr)
+	case "handoff":
+		return handoffCmd(args[1:], getenv, stdout, stderr)
 	case "daemon":
 		if len(args) == 2 && args[1] == "stop" {
 			return stop(getenv, stdout, stderr)
@@ -301,6 +308,10 @@ func daemonError(reason, msg string) protocol.Response {
 func render(w io.Writer, format string, resp protocol.Response) {
 	if format == "text" && resp.Steps != nil {
 		renderAct(w, resp)
+		return
+	}
+	if format == "text" && resp.Handoff != "" {
+		fmt.Fprintf(w, "handoff %s session=%s url=%s\n%s\n", resp.Handoff, resp.Session, resp.URL, resp.Message)
 		return
 	}
 	if format == "text" && resp.Sessions != nil {

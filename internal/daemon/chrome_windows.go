@@ -14,6 +14,8 @@ func (*chromeProc) PID() int { return 0 }
 func (*chromeProc) Kill()    {}
 func (*chromeProc) Cleanup() {}
 
+func launchWindow() (*chromeProc, *rod.Browser, error) { return launchChromium() }
+
 func launchChromium() (*chromeProc, *rod.Browser, error) {
 	return nil, nil, errors.New("launch browser: not supported on Windows yet")
 }

@@ -239,6 +239,8 @@ func TestEveryNonOKResponseCarriesADocumentedReason(t *testing.T) {
 		"session_expired":          "internal/daemon TestIdleSessionsCloseAfterTheTTLAndSaySo",
 		"session_limit":            "internal/daemon TestSessionCap",
 		"session_lost":             "internal/daemon TestALostBrowserReportsSessionLostAndANewSessionWorks",
+		"handoff":                  "internal/daemon TestHandoffLetsTheOwnerSolveACaptchaAndTheSessionContinues",
+		"no_handoff":               "internal/daemon TestHandoffClosingTheSessionClosesTheWindowAndBadCallsAreRefused",
 		"session_busy":             "internal/daemon TestSecondActOnABusySessionIsBusy",
 		"network_error":            "defensive default for an unclassified Chromium net error",
 		"browser_unavailable":      "defensive: Chromium refused a context or page, or the daemon is shutting down",

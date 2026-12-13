@@ -44,6 +44,10 @@ type Browser struct {
 	b      *rod.Browser
 	gen    int // bumped on every relaunch
 	launch func() (*chromeProc, *rod.Browser, error)
+
+	// Test seam: run hand-off windows headless and hand their page to onWindow.
+	windowHeadless bool
+	onWindow       func(*rod.Page)
 }
 
 // NewBrowser launches Chromium.

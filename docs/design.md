@@ -247,7 +247,8 @@ Codes added by milestone 2 (sessions and `act`):
 | `partial` (8) | A step failed after earlier steps ran: the `reason` is the failing step's. A first-step failure is `failed` (1). `ambiguous`, `denied`, `busy` and `session_error` keep their own status whatever ran before |
 | `invalid_input` | `missing_steps`, `unreadable_payload` (`@file` unreadable), `bad_steps` (not a JSON array), `empty_steps`, `unknown_step`, `unsupported_step` (in the design but not implemented yet: `scroll`, `switch`, `dialog`, `read`), `bad_step` (wrong shape or arguments), `unknown_key` (`press` key name), `bad_timeout`, `missing_session` (`session close` without an id) |
 | `session_error` (5) | `session_not_found` (unknown or closed), `session_expired` (closed by the idle TTL), `session_limit`, `session_lost` (the browser died and was relaunched) |
-| `busy` (9) | `session_busy` (the session already has an `act` or a `read` in progress) |
+| `busy` (9) | `session_busy` (the session already has an `act` or a `read` in progress), `handoff` (the owner has the session open in a visible window: `tokk handoff done -s SESSION` ends it) |
+| `invalid_input` (hand-off) | `no_handoff` (`handoff done` or `cancel` on a session with no window open). `tokk handoff [open\|done\|cancel] -s SESSION` answers `{"status":"ok","session","handoff":"open\|done\|cancelled","url","message"}` |
 | `ambiguous` (4) | `ambiguous_target` (candidates in `page.candidates`) |
 | `denied` (3) | `approval_not_implemented`: the step is irreversible and the approval flow of section 5 does not exist yet. The step is never executed |
 

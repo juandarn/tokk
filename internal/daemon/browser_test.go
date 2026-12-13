@@ -106,6 +106,7 @@ func TestMain(m *testing.M) {
 	})
 	readinessRoutes(mux)
 	wallRoutes(mux)
+	handoffRoutes(mux)
 	site = httptest.NewServer(mux)
 
 	code := 0

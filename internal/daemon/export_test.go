@@ -45,6 +45,14 @@ func (br *Browser) Rod() *rod.Browser {
 	return b
 }
 
+// HandoffForTest runs hand-off windows headless and gives each window's page to
+// onWindow, so a test can play the owner. A nil onWindow restores the default.
+func (br *Browser) HandoffForTest(onWindow func(*rod.Page)) {
+	br.mu.Lock()
+	defer br.mu.Unlock()
+	br.windowHeadless, br.onWindow = onWindow != nil, onWindow
+}
+
 // ForcedKills is how many stops had to fall back to Kill.
 func ForcedKills() int64 { return forcedKills.Load() }
 
